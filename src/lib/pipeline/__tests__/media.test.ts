@@ -1,0 +1,595 @@
+import { describe, expect, it, vi } from "vitest";
+import type { FalMediaClient } from "@/lib/clients/fal";
+import {
+  buildMediaStoragePath,
+  generateLifestyleImage,
+  generateMediaPrompts,
+  MediaPipelineError,
+  pollVideoGeneration,
+  runMediaPipeline,
+  SALES_KITS_BUCKET,
+  saveMediaToStorage,
+  startVideoGeneration,
+  type StorageClientLike,
+  type WiroPromptRunner,
+} from "@/lib/pipeline/media";
+import { mediaAssetsSchema } from "@/lib/schemas/sales-kit";
+import type { ProductIdentity } from "@/types/sales-kit";
+
+const sampleProduct: ProductIdentity = {
+  name: "AeroBrew Pro Espresso Machine",
+  brand: "AeroBrew",
+  category: "Kitchen Appliances",
+  sku: "AB-900",
+  variants: ["Matte Black", "Brushed Steel"],
+  imageUrls: ["https://cdn.example.com/products/aerobrew-pro.jpg"],
+  specs: { pressure: "15 bar", tank: "1.8L" },
+  sourceUrl: "https://shop.example.com/aerobrew-pro",
+};
+
+function createMockFalClient(): FalMediaClient {
+  return {
+    generateImage: vi.fn(),
+    submitVideo: vi.fn(),
+    getVideoStatus: vi.fn(),
+    getVideoResult: vi.fn(),
+  };
+}
+
+function createMockSupabase(uploadResult: {
+  data: { path: string } | null;
+  error: { message: string } | null;
+} = { data: { path: "u1/k1/file.png" }, error: null }): {
+  supabase: StorageClientLike;
+  uploadMock: ReturnType<typeof vi.fn>;
+  fromMock: ReturnType<typeof vi.fn>;
+} {
+  const uploadMock = vi.fn().mockResolvedValue(uploadResult);
+  const fromMock = vi.fn().mockReturnValue({ upload: uploadMock });
+  return {
+    supabase: {
+      storage: {
+        from: fromMock,
+      },
+    },
+    uploadMock,
+    fromMock,
+  };
+}
+
+describe("media pipeline (BE-23..BE-27)", () => {
+  describe("BE-23: generateMediaPrompts", () => {
+    it("generates validated lifestyle image & 5-8s video prompts via Wiro runner", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt:
+          "AeroBrew Pro Espresso Machine on a warm sunlit oak kitchen counter with morning steam",
+        videoPrompt:
+          "Smooth 6-second slow dolly-in around the AeroBrew Pro pouring rich espresso",
+        durationSeconds: 6,
+      });
+
+      const prompts = await generateMediaPrompts(sampleProduct, wiro);
+
+      expect(wiro).toHaveBeenCalledTimes(1);
+      const callArg = vi.mocked(wiro).mock.calls[0][0];
+      expect(callArg.userPrompt).toContain("AeroBrew Pro Espresso Machine");
+      expect(callArg.userPrompt).toContain("15 bar");
+      expect(prompts).toEqual({
+        lifestyleImagePrompt:
+          "AeroBrew Pro Espresso Machine on a warm sunlit oak kitchen counter with morning steam",
+        videoPrompt:
+          "Smooth 6-second slow dolly-in around the AeroBrew Pro pouring rich espresso",
+        durationSeconds: 6,
+      });
+    });
+
+    it("rejects out-of-range video duration from Wiro output", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Nice lifestyle photo",
+        videoPrompt: "Nice video prompt",
+        durationSeconds: 15,
+      });
+
+      await expect(
+        generateMediaPrompts(sampleProduct, wiro),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "INVALID_PROMPTS",
+      });
+    });
+
+    it("wraps Wiro runner errors in MediaPipelineError", async () => {
+      const wiro: WiroPromptRunner = vi
+        .fn()
+        .mockRejectedValue(new Error("Wiro timeout"));
+
+      await expect(
+        generateMediaPrompts(sampleProduct, wiro),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "PROMPT_GENERATION_FAILED",
+      });
+    });
+  });
+
+  describe("BE-24: generateLifestyleImage", () => {
+    it("generates a lifestyle image from the product's real photo via falClient", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "fal-img-1",
+      });
+
+      const result = await generateLifestyleImage({
+        product: sampleProduct,
+        prompt: "Sunlit kitchen counter lifestyle shot",
+        falClient,
+      });
+
+      expect(falClient.generateImage).toHaveBeenCalledWith({
+        prompt: "Sunlit kitchen counter lifestyle shot",
+        imageUrl: "https://cdn.example.com/products/aerobrew-pro.jpg",
+        strength: undefined,
+        timeoutMs: undefined,
+      });
+      expect(result).toEqual({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "fal-img-1",
+      });
+    });
+
+    it("throws MISSING_SOURCE_IMAGE if product has no imageUrls", async () => {
+      const falClient = createMockFalClient();
+      const noImgProduct: ProductIdentity = { ...sampleProduct, imageUrls: [] };
+
+      await expect(
+        generateLifestyleImage({
+          product: noImgProduct,
+          prompt: "Lifestyle shot",
+          falClient,
+        }),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "MISSING_SOURCE_IMAGE",
+      });
+    });
+
+    it("blocks unsafe internal source image URLs via url-guard", async () => {
+      const falClient = createMockFalClient();
+      const badProduct: ProductIdentity = {
+        ...sampleProduct,
+        imageUrls: ["http://127.0.0.1/secret.png"],
+      };
+
+      await expect(
+        generateLifestyleImage({
+          product: badProduct,
+          prompt: "Lifestyle shot",
+          falClient,
+        }),
+      ).rejects.toThrow(/Blocked/i);
+      expect(falClient.generateImage).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("BE-25: startVideoGeneration", () => {
+    it("submits async 5-8s video generation and returns requestId + processing status", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.submitVideo).mockResolvedValueOnce({
+        requestId: "vid-req-42",
+        model: "fal-ai/kling-video/v2/master/image-to-video",
+        status: "pending",
+      });
+
+      const result = await startVideoGeneration({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        prompt: "Slow 6s camera orbit",
+        durationSeconds: 6,
+        falClient,
+      });
+
+      expect(falClient.submitVideo).toHaveBeenCalledWith({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        prompt: "Slow 6s camera orbit",
+        durationSeconds: 6,
+        model: undefined,
+        webhookUrl: undefined,
+      });
+      expect(result).toEqual({
+        requestId: "vid-req-42",
+        model: "fal-ai/kling-video/v2/master/image-to-video",
+        status: "processing",
+      });
+    });
+
+    it("rejects unsafe imageUrl before calling falClient", async () => {
+      const falClient = createMockFalClient();
+
+      await expect(
+        startVideoGeneration({
+          imageUrl: "http://169.254.169.254/latest/meta-data",
+          prompt: "Orbit",
+          falClient,
+        }),
+      ).rejects.toThrow(/Blocked/i);
+      expect(falClient.submitVideo).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("BE-26: pollVideoGeneration", () => {
+    it("polls until COMPLETED and returns videoUrl", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus)
+        .mockResolvedValueOnce({
+          requestId: "vid-1",
+          model: "m",
+          rawStatus: "IN_QUEUE",
+          status: "pending",
+        })
+        .mockResolvedValueOnce({
+          requestId: "vid-1",
+          model: "m",
+          rawStatus: "IN_PROGRESS",
+          status: "processing",
+        })
+        .mockResolvedValueOnce({
+          requestId: "vid-1",
+          model: "m",
+          rawStatus: "COMPLETED",
+          status: "ready",
+        });
+      vi.mocked(falClient.getVideoResult).mockResolvedValueOnce({
+        videoUrl: "https://fal.media/files/vid-1.mp4",
+        contentType: "video/mp4",
+        requestId: "vid-1",
+      });
+
+      const sleep = vi.fn().mockResolvedValue(undefined);
+      let time = 0;
+      const now = () => {
+        time += 1000;
+        return time;
+      };
+
+      const outcome = await pollVideoGeneration({
+        requestId: "vid-1",
+        falClient,
+        pollIntervalMs: 500,
+        timeoutMs: 60_000,
+        sleep,
+        now,
+      });
+
+      expect(outcome).toEqual({
+        status: "ready",
+        requestId: "vid-1",
+        videoUrl: "https://fal.media/files/vid-1.mp4",
+        contentType: "video/mp4",
+      });
+      expect(falClient.getVideoStatus).toHaveBeenCalledTimes(3);
+      expect(sleep).toHaveBeenCalledTimes(2);
+    });
+
+    it("returns failed outcome when fal reports failed status", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-fail",
+        model: "m",
+        rawStatus: "FAILED",
+        status: "failed",
+      });
+
+      const outcome = await pollVideoGeneration({
+        requestId: "vid-fail",
+        falClient,
+        sleep: vi.fn().mockResolvedValue(undefined),
+      });
+
+      expect(outcome).toMatchObject({
+        status: "failed",
+        requestId: "vid-fail",
+        reason: "FAILED",
+      });
+      expect(falClient.getVideoResult).not.toHaveBeenCalled();
+    });
+
+    it("returns TIMEOUT outcome when timeoutMs is exceeded", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValue({
+        requestId: "vid-slow",
+        model: "m",
+        rawStatus: "IN_PROGRESS",
+        status: "processing",
+      });
+
+      let currentTime = 0;
+      const sleep = vi.fn().mockImplementation(async (ms: number) => {
+        currentTime += ms;
+      });
+      const now = () => currentTime;
+
+      const outcome = await pollVideoGeneration({
+        requestId: "vid-slow",
+        falClient,
+        pollIntervalMs: 1000,
+        timeoutMs: 2500,
+        sleep,
+        now,
+      });
+
+      expect(outcome).toMatchObject({
+        status: "failed",
+        requestId: "vid-slow",
+        reason: "TIMEOUT",
+      });
+    });
+
+    it("returns ABORTED outcome when AbortSignal is already aborted", async () => {
+      const falClient = createMockFalClient();
+      const controller = new AbortController();
+      controller.abort();
+
+      const outcome = await pollVideoGeneration({
+        requestId: "vid-abort",
+        falClient,
+        signal: controller.signal,
+      });
+
+      expect(outcome).toMatchObject({
+        status: "failed",
+        requestId: "vid-abort",
+        reason: "ABORTED",
+      });
+      expect(falClient.getVideoStatus).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("BE-27: buildMediaStoragePath & saveMediaToStorage", () => {
+    it("builds <userId>/<kitId>/<filename> and rejects path traversal", () => {
+      expect(
+        buildMediaStoragePath("user-1", "kit-2", "lifestyle.png"),
+      ).toBe("user-1/kit-2/lifestyle.png");
+
+      expect(() =>
+        buildMediaStoragePath("../evil", "kit-2", "lifestyle.png"),
+      ).toThrowError(MediaPipelineError);
+      expect(() =>
+        buildMediaStoragePath("user-1", "kit/2", "lifestyle.png"),
+      ).toThrowError(MediaPipelineError);
+      expect(() =>
+        buildMediaStoragePath("user-1", "kit-2", "  "),
+      ).toThrowError(MediaPipelineError);
+    });
+
+    it("downloads media bytes and uploads to Supabase private bucket sales-kits", async () => {
+      const bytes = new Uint8Array([137, 80, 78, 71, 13, 10]);
+      const fetchFn = vi.fn().mockResolvedValue(
+        new Response(bytes, {
+          status: 200,
+          headers: { "content-type": "image/png" },
+        }),
+      );
+      const { supabase, fromMock, uploadMock } = createMockSupabase({
+        data: { path: "user-1/kit-9/lifestyle.png" },
+        error: null,
+      });
+
+      const saved = await saveMediaToStorage({
+        url: "https://fal.media/files/lifestyle.png",
+        userId: "user-1",
+        kitId: "kit-9",
+        filename: "lifestyle.png",
+        supabase,
+        fetchFn,
+      });
+
+      expect(fromMock).toHaveBeenCalledWith(SALES_KITS_BUCKET);
+      expect(uploadMock).toHaveBeenCalledWith(
+        "user-1/kit-9/lifestyle.png",
+        expect.any(Uint8Array),
+        {
+          contentType: "image/png",
+          upsert: true,
+        },
+      );
+      expect(saved).toEqual({
+        bucket: "sales-kits",
+        path: "user-1/kit-9/lifestyle.png",
+        contentType: "image/png",
+        size: bytes.byteLength,
+      });
+    });
+
+    it("throws MediaPipelineError when download fails or exceeds maxBytes", async () => {
+      const { supabase } = createMockSupabase();
+      const failedFetch = vi
+        .fn()
+        .mockResolvedValue(new Response("Not Found", { status: 404 }));
+
+      await expect(
+        saveMediaToStorage({
+          url: "https://fal.media/files/missing.png",
+          userId: "user-1",
+          kitId: "kit-9",
+          filename: "lifestyle.png",
+          supabase,
+          fetchFn: failedFetch,
+        }),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "DOWNLOAD_FAILED",
+      });
+
+      const bigFetch = vi.fn().mockResolvedValue(
+        new Response(new Uint8Array(100), {
+          status: 200,
+          headers: { "content-type": "image/png" },
+        }),
+      );
+      await expect(
+        saveMediaToStorage({
+          url: "https://fal.media/files/big.png",
+          userId: "user-1",
+          kitId: "kit-9",
+          filename: "lifestyle.png",
+          supabase,
+          fetchFn: bigFetch,
+          maxBytes: 10,
+        }),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "MEDIA_TOO_LARGE",
+      });
+    });
+
+    it("throws MediaPipelineError when Supabase upload returns an error", async () => {
+      const { supabase } = createMockSupabase({
+        data: null,
+        error: { message: "Bucket policy denied" },
+      });
+      const fetchFn = vi.fn().mockResolvedValue(
+        new Response(new Uint8Array([1, 2, 3]), {
+          status: 200,
+          headers: { "content-type": "video/mp4" },
+        }),
+      );
+
+      await expect(
+        saveMediaToStorage({
+          url: "https://fal.media/files/video.mp4",
+          userId: "user-1",
+          kitId: "kit-9",
+          filename: "showcase.mp4",
+          supabase,
+          fetchFn,
+        }),
+      ).rejects.toMatchObject({
+        name: "MediaPipelineError",
+        code: "STORAGE_UPLOAD_FAILED",
+      });
+    });
+  });
+
+  describe("runMediaPipeline (end-to-end orchestration)", () => {
+    it("runs prompts -> lifestyle image -> storage -> async video submit (non-blocking)", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Sunlit counter shot",
+        videoPrompt: "Slow orbit around machine",
+        durationSeconds: 7,
+      });
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "img-1",
+      });
+      vi.mocked(falClient.submitVideo).mockResolvedValueOnce({
+        requestId: "vid-async-1",
+        model: "fal-ai/kling-video/v2/master/image-to-video",
+        status: "pending",
+      });
+
+      const { supabase } = createMockSupabase({
+        data: { path: "u1/k1/lifestyle.png" },
+        error: null,
+      });
+      const fetchFn = vi.fn().mockResolvedValue(
+        new Response(new Uint8Array([1, 2, 3, 4]), {
+          status: 200,
+          headers: { "content-type": "image/png" },
+        }),
+      );
+
+      const assets = await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+      });
+
+      expect(() => mediaAssetsSchema.parse(assets)).not.toThrow();
+      expect(assets).toEqual({
+        lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoRequestId: "vid-async-1",
+        videoUrl: null,
+        videoPath: null,
+        status: "processing",
+      });
+    });
+
+    it("awaits video completion and saves video bytes when awaitVideo is true", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Sunlit counter shot",
+        videoPrompt: "Slow orbit around machine",
+        durationSeconds: 5,
+      });
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "img-1",
+      });
+      vi.mocked(falClient.submitVideo).mockResolvedValueOnce({
+        requestId: "vid-sync-1",
+        model: "m",
+        status: "pending",
+      });
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-sync-1",
+        model: "m",
+        rawStatus: "COMPLETED",
+        status: "ready",
+      });
+      vi.mocked(falClient.getVideoResult).mockResolvedValueOnce({
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        contentType: "video/mp4",
+        requestId: "vid-sync-1",
+      });
+
+      const { supabase, uploadMock } = createMockSupabase();
+      const fetchFn = vi
+        .fn()
+        .mockResolvedValueOnce(
+          new Response(new Uint8Array([1, 2]), {
+            status: 200,
+            headers: { "content-type": "image/png" },
+          }),
+        )
+        .mockResolvedValueOnce(
+          new Response(new Uint8Array([3, 4, 5]), {
+            status: 200,
+            headers: { "content-type": "video/mp4" },
+          }),
+        );
+
+      const assets = await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+        awaitVideo: true,
+        pollOptions: { sleep: vi.fn().mockResolvedValue(undefined) },
+      });
+
+      expect(() => mediaAssetsSchema.parse(assets)).not.toThrow();
+      expect(uploadMock).toHaveBeenCalledTimes(2);
+      expect(assets).toEqual({
+        lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoRequestId: "vid-sync-1",
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        videoPath: "u1/k1/showcase.mp4",
+        status: "ready",
+      });
+    });
+  });
+});

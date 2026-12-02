@@ -1,0 +1,527 @@
+import { z } from "zod";
+import type {
+  FalImageGenerationResult,
+  FalMediaClient,
+  VideoDurationSeconds,
+} from "@/lib/clients/fal";
+import { mediaAssetsSchema } from "@/lib/schemas/sales-kit";
+import { assertSafeExternalUrl } from "@/lib/security/url-guard";
+import { createClient } from "@/lib/supabase/server";
+import type {
+  MediaAssets,
+  MediaStatus,
+  ProductIdentity,
+} from "@/types/sales-kit";
+
+export const SALES_KITS_BUCKET = "sales-kits";
+const DEFAULT_MAX_MEDIA_BYTES = 50 * 1024 * 1024; // 50 MB
+const DEFAULT_POLL_INTERVAL_MS = 3_000;
+const DEFAULT_POLL_TIMEOUT_MS = 5 * 60 * 1000; // 5 min
+
+export type MediaPipelineErrorCode =
+  | "PROMPT_GENERATION_FAILED"
+  | "INVALID_PROMPTS"
+  | "MISSING_SOURCE_IMAGE"
+  | "INVALID_STORAGE_PATH"
+  | "DOWNLOAD_FAILED"
+  | "MEDIA_TOO_LARGE"
+  | "STORAGE_UPLOAD_FAILED";
+
+export class MediaPipelineError extends Error {
+  readonly code: MediaPipelineErrorCode;
+
+  constructor(message: string, code: MediaPipelineErrorCode, cause?: unknown) {
+    super(message, cause !== undefined ? { cause } : undefined);
+    this.name = "MediaPipelineError";
+    this.code = code;
+  }
+}
+
+export const mediaPromptsSchema = z.object({
+  lifestyleImagePrompt: z.string().trim().min(1),
+  videoPrompt: z.string().trim().min(1),
+  durationSeconds: z
+    .number()
+    .int()
+    .min(5)
+    .max(8)
+    .default(6) as z.ZodType<VideoDurationSeconds>,
+});
+
+export type MediaPrompts = z.infer<typeof mediaPromptsSchema>;
+
+export type WiroPromptRunner = (input: {
+  systemPrompt: string;
+  userPrompt: string;
+}) => Promise<unknown>;
+
+export interface StorageBucketLike {
+  upload(
+    path: string,
+    fileBody: Uint8Array,
+    options?: { contentType?: string; upsert?: boolean },
+  ): Promise<{
+    data: { path: string } | null;
+    error: { message: string } | null;
+  }>;
+}
+
+export interface StorageClientLike {
+  storage: {
+    from(bucket: string): StorageBucketLike;
+  };
+}
+
+// BE-23: Generate lifestyle image prompt & 5-8s video prompt from ProductIdentity
+export async function generateMediaPrompts(
+  product: ProductIdentity,
+  wiro: WiroPromptRunner,
+): Promise<MediaPrompts> {
+  const specsSummary = Object.entries(product.specs)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join(", ");
+
+  const systemPrompt = [
+    "You are an e-commerce creative director.",
+    "Return ONLY a JSON object with keys: lifestyleImagePrompt (string), videoPrompt (string), durationSeconds (integer 5..8).",
+    "Keep the actual product visually faithful to the reference product photo.",
+  ].join(" ");
+
+  const userPrompt = [
+    `Product: ${product.name}`,
+    product.brand ? `Brand: ${product.brand}` : null,
+    product.category ? `Category: ${product.category}` : null,
+    product.variants.length > 0
+      ? `Variants: ${product.variants.join(", ")}`
+      : null,
+    specsSummary ? `Specs: ${specsSummary}` : null,
+    "Create: (1) a photorealistic lifestyle usage image prompt showing the product in a natural real-world setting, and (2) a 5-8 second product showcase video prompt with smooth camera motion.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  let raw: unknown;
+  try {
+    raw = await wiro({ systemPrompt, userPrompt });
+  } catch (error) {
+    throw new MediaPipelineError(
+      `Failed to generate media prompts via Wiro: ${error instanceof Error ? error.message : String(error)}`,
+      "PROMPT_GENERATION_FAILED",
+      error,
+    );
+  }
+
+  const parsed = mediaPromptsSchema.safeParse(raw);
+  if (!parsed.success) {
+    throw new MediaPipelineError(
+      `Invalid media prompts returned by Wiro: ${parsed.error.message}`,
+      "INVALID_PROMPTS",
+      parsed.error,
+    );
+  }
+
+  return parsed.data;
+}
+
+// BE-24: Generate lifestyle usage image from real product photo via fal.ai
+export async function generateLifestyleImage(params: {
+  product: ProductIdentity;
+  prompt: string;
+  falClient: FalMediaClient;
+  sourceImageUrl?: string;
+  strength?: number;
+  timeoutMs?: number;
+}): Promise<FalImageGenerationResult> {
+  const sourceImageUrl = (
+    params.sourceImageUrl ?? params.product.imageUrls[0]
+  )?.trim();
+
+  if (!sourceImageUrl) {
+    throw new MediaPipelineError(
+      "Product has no source image URL for lifestyle generation",
+      "MISSING_SOURCE_IMAGE",
+    );
+  }
+
+  assertSafeExternalUrl(sourceImageUrl);
+
+  return params.falClient.generateImage({
+    prompt: params.prompt,
+    imageUrl: sourceImageUrl,
+    strength: params.strength,
+    timeoutMs: params.timeoutMs,
+  });
+}
+
+// BE-25: Start async 5-8s video generation via fal.ai queue API
+export async function startVideoGeneration(params: {
+  imageUrl: string;
+  prompt: string;
+  durationSeconds?: VideoDurationSeconds;
+  falClient: FalMediaClient;
+  model?: string;
+  webhookUrl?: string;
+}): Promise<{ requestId: string; model: string; status: MediaStatus }> {
+  assertSafeExternalUrl(params.imageUrl);
+
+  const submitted = await params.falClient.submitVideo({
+    imageUrl: params.imageUrl,
+    prompt: params.prompt,
+    durationSeconds: params.durationSeconds,
+    model: params.model,
+    webhookUrl: params.webhookUrl,
+  });
+
+  return {
+    requestId: submitted.requestId,
+    model: submitted.model,
+    status: "processing",
+  };
+}
+
+// BE-26: Track/poll media generation status cleanly with timeout & failed handling
+export type VideoPollOutcome =
+  | {
+      status: "ready";
+      requestId: string;
+      videoUrl: string;
+      contentType?: string;
+    }
+  | {
+      status: "failed";
+      requestId: string;
+      reason: "FAILED" | "TIMEOUT" | "ABORTED";
+      error: string;
+    };
+
+export interface PollVideoOptions {
+  requestId: string;
+  falClient: FalMediaClient;
+  model?: string;
+  pollIntervalMs?: number;
+  timeoutMs?: number;
+  maxAttempts?: number;
+  sleep?: (ms: number) => Promise<void>;
+  now?: () => number;
+  signal?: AbortSignal;
+}
+
+const defaultSleep = (ms: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+export async function pollVideoGeneration(
+  options: PollVideoOptions,
+): Promise<VideoPollOutcome> {
+  const {
+    requestId,
+    falClient,
+    model,
+    pollIntervalMs = DEFAULT_POLL_INTERVAL_MS,
+    timeoutMs = DEFAULT_POLL_TIMEOUT_MS,
+    maxAttempts = Number.POSITIVE_INFINITY,
+    sleep = defaultSleep,
+    now = Date.now,
+    signal,
+  } = options;
+
+  const startedAt = now();
+  let attempts = 0;
+
+  while (attempts < maxAttempts) {
+    if (signal?.aborted) {
+      return {
+        status: "failed",
+        requestId,
+        reason: "ABORTED",
+        error: "Video polling was aborted",
+      };
+    }
+
+    if (attempts > 0 && now() - startedAt >= timeoutMs) {
+      return {
+        status: "failed",
+        requestId,
+        reason: "TIMEOUT",
+        error: `Video generation timed out after ${timeoutMs}ms`,
+      };
+    }
+
+    attempts += 1;
+
+    try {
+      const current = await falClient.getVideoStatus({ requestId, model });
+
+      if (current.status === "ready") {
+        const result = await falClient.getVideoResult({ requestId, model });
+        return {
+          status: "ready",
+          requestId,
+          videoUrl: result.videoUrl,
+          contentType: result.contentType,
+        };
+      }
+
+      if (current.status === "failed") {
+        return {
+          status: "failed",
+          requestId,
+          reason: "FAILED",
+          error: `Video generation failed with status: ${current.rawStatus}`,
+        };
+      }
+    } catch (error) {
+      return {
+        status: "failed",
+        requestId,
+        reason: "FAILED",
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+
+    if (now() - startedAt >= timeoutMs || attempts >= maxAttempts) {
+      return {
+        status: "failed",
+        requestId,
+        reason: "TIMEOUT",
+        error: `Video generation timed out after ${timeoutMs}ms`,
+      };
+    }
+
+    await sleep(pollIntervalMs);
+  }
+
+  return {
+    status: "failed",
+    requestId,
+    reason: "TIMEOUT",
+    error: `Video generation timed out after ${timeoutMs}ms`,
+  };
+}
+
+// BE-27: Save generated media bytes to Supabase Storage private bucket `sales-kits`
+function assertSafePathSegment(segment: string, label: string): string {
+  const trimmed = segment.trim();
+  if (
+    !trimmed ||
+    trimmed === "." ||
+    trimmed === ".." ||
+    trimmed.includes("/") ||
+    trimmed.includes("\\") ||
+    trimmed.includes("..")
+  ) {
+    throw new MediaPipelineError(
+      `Invalid storage path segment for ${label}`,
+      "INVALID_STORAGE_PATH",
+    );
+  }
+  return trimmed;
+}
+
+export function buildMediaStoragePath(
+  userId: string,
+  kitId: string,
+  filename: string,
+): string {
+  const safeUser = assertSafePathSegment(userId, "userId");
+  const safeKit = assertSafePathSegment(kitId, "kitId");
+  const safeFile = assertSafePathSegment(filename, "filename");
+  return `${safeUser}/${safeKit}/${safeFile}`;
+}
+
+export interface SaveMediaResult {
+  bucket: string;
+  path: string;
+  contentType: string;
+  size: number;
+}
+
+export async function saveMediaToStorage(params: {
+  url: string;
+  userId: string;
+  kitId: string;
+  filename: string;
+  contentType?: string;
+  supabase?: StorageClientLike;
+  fetchFn?: typeof fetch;
+  maxBytes?: number;
+}): Promise<SaveMediaResult> {
+  assertSafeExternalUrl(params.url);
+
+  const path = buildMediaStoragePath(
+    params.userId,
+    params.kitId,
+    params.filename,
+  );
+  const maxBytes = params.maxBytes ?? DEFAULT_MAX_MEDIA_BYTES;
+  const fetchFn = params.fetchFn ?? fetch;
+
+  let response: Response;
+  try {
+    response = await fetchFn(params.url);
+  } catch (error) {
+    throw new MediaPipelineError(
+      `Failed to fetch generated media: ${error instanceof Error ? error.message : String(error)}`,
+      "DOWNLOAD_FAILED",
+      error,
+    );
+  }
+
+  if (!response.ok) {
+    throw new MediaPipelineError(
+      `Failed to download generated media (HTTP ${response.status})`,
+      "DOWNLOAD_FAILED",
+    );
+  }
+
+  const buffer = await response.arrayBuffer();
+  if (buffer.byteLength > maxBytes) {
+    throw new MediaPipelineError(
+      `Generated media exceeds max size of ${maxBytes} bytes`,
+      "MEDIA_TOO_LARGE",
+    );
+  }
+
+  const bytes = new Uint8Array(buffer);
+  const contentType =
+    params.contentType ??
+    response.headers.get("content-type")?.split(";")[0]?.trim() ??
+    "application/octet-stream";
+
+  const supabase =
+    params.supabase ?? ((await createClient()) as unknown as StorageClientLike);
+
+  const { error } = await supabase.storage
+    .from(SALES_KITS_BUCKET)
+    .upload(path, bytes, { contentType, upsert: true });
+
+  if (error) {
+    throw new MediaPipelineError(
+      `Supabase storage upload failed: ${error.message}`,
+      "STORAGE_UPLOAD_FAILED",
+      error,
+    );
+  }
+
+  return {
+    bucket: SALES_KITS_BUCKET,
+    path,
+    contentType,
+    size: bytes.byteLength,
+  };
+}
+
+function extensionForContentType(
+  contentType: string | undefined,
+  fallback: string,
+): string {
+  switch (contentType?.toLowerCase()) {
+    case "image/jpeg":
+    case "image/jpg":
+      return "jpg";
+    case "image/webp":
+      return "webp";
+    case "image/png":
+      return "png";
+    case "video/mp4":
+      return "mp4";
+    case "video/webm":
+      return "webm";
+    default:
+      return fallback;
+  }
+}
+
+export interface RunMediaPipelineOptions {
+  product: ProductIdentity;
+  userId: string;
+  kitId: string;
+  wiro: WiroPromptRunner;
+  falClient: FalMediaClient;
+  supabase?: StorageClientLike;
+  fetchFn?: typeof fetch;
+  awaitVideo?: boolean;
+  pollOptions?: Omit<PollVideoOptions, "requestId" | "falClient" | "model">;
+  webhookUrl?: string;
+}
+
+export async function runMediaPipeline(
+  options: RunMediaPipelineOptions,
+): Promise<MediaAssets> {
+  const prompts = await generateMediaPrompts(options.product, options.wiro);
+
+  const lifestyle = await generateLifestyleImage({
+    product: options.product,
+    prompt: prompts.lifestyleImagePrompt,
+    falClient: options.falClient,
+  });
+
+  const imageExt = extensionForContentType(lifestyle.contentType, "png");
+  const savedImage = await saveMediaToStorage({
+    url: lifestyle.imageUrl,
+    userId: options.userId,
+    kitId: options.kitId,
+    filename: `lifestyle.${imageExt}`,
+    contentType: lifestyle.contentType,
+    supabase: options.supabase,
+    fetchFn: options.fetchFn,
+  });
+
+  const videoJob = await startVideoGeneration({
+    imageUrl: lifestyle.imageUrl,
+    prompt: prompts.videoPrompt,
+    durationSeconds: prompts.durationSeconds,
+    falClient: options.falClient,
+    webhookUrl: options.webhookUrl,
+  });
+
+  if (!options.awaitVideo) {
+    return mediaAssetsSchema.parse({
+      lifestyleImageUrl: lifestyle.imageUrl,
+      lifestyleImagePath: savedImage.path,
+      videoRequestId: videoJob.requestId,
+      videoUrl: null,
+      videoPath: null,
+      status: "processing",
+    });
+  }
+
+  const outcome = await pollVideoGeneration({
+    ...options.pollOptions,
+    requestId: videoJob.requestId,
+    model: videoJob.model,
+    falClient: options.falClient,
+  });
+
+  if (outcome.status !== "ready") {
+    return mediaAssetsSchema.parse({
+      lifestyleImageUrl: lifestyle.imageUrl,
+      lifestyleImagePath: savedImage.path,
+      videoRequestId: videoJob.requestId,
+      videoUrl: null,
+      videoPath: null,
+      status: "failed",
+    });
+  }
+
+  const videoExt = extensionForContentType(outcome.contentType, "mp4");
+  const savedVideo = await saveMediaToStorage({
+    url: outcome.videoUrl,
+    userId: options.userId,
+    kitId: options.kitId,
+    filename: `showcase.${videoExt}`,
+    contentType: outcome.contentType,
+    supabase: options.supabase,
+    fetchFn: options.fetchFn,
+  });
+
+  return mediaAssetsSchema.parse({
+    lifestyleImageUrl: lifestyle.imageUrl,
+    lifestyleImagePath: savedImage.path,
+    videoRequestId: videoJob.requestId,
+    videoUrl: outcome.videoUrl,
+    videoPath: savedVideo.path,
+    status: "ready",
+  });
+}

@@ -1,0 +1,364 @@
+import { createHmac } from "node:crypto";
+import type { z } from "zod";
+
+const DEFAULT_BASE_URL = "https://api.wiro.ai";
+const DEFAULT_MODEL = "google/gemini-2.5-flash";
+const DEFAULT_TIMEOUT_MS = 60_000;
+const DEFAULT_POLL_INTERVAL_MS = 1_000;
+const MAX_POLL_ATTEMPTS = 120;
+
+const TERMINAL_ERROR_STATUSES = new Set([
+  "task_error",
+  "task_cancel",
+  "task_failed",
+]);
+
+export type WiroErrorCode =
+  | "MISSING_CREDENTIALS"
+  | "HTTP_ERROR"
+  | "TIMEOUT"
+  | "NETWORK_ERROR"
+  | "TASK_FAILED"
+  | "INVALID_JSON"
+  | "SCHEMA_VALIDATION_ERROR";
+
+export class WiroError extends Error {
+  readonly code: WiroErrorCode;
+  readonly status?: number;
+
+  constructor(
+    message: string,
+    code: WiroErrorCode,
+    options?: { status?: number; cause?: unknown },
+  ) {
+    super(message, { cause: options?.cause });
+    this.name = "WiroError";
+    this.code = code;
+    this.status = options?.status;
+  }
+}
+
+export interface WiroClientOptions {
+  apiKey?: string;
+  apiSecret?: string;
+  baseUrl?: string;
+  model?: string;
+  timeoutMs?: number;
+  pollIntervalMs?: number;
+  fetchFn?: typeof fetch;
+}
+
+export interface WiroRunOptions {
+  model?: string;
+  systemPrompt?: string;
+  timeoutMs?: number;
+  extraParams?: Record<string, unknown>;
+}
+
+export interface WiroClient {
+  generateText(prompt: string, options?: WiroRunOptions): Promise<string>;
+  generateJson<T>(
+    prompt: string,
+    schema: z.ZodType<T>,
+    options?: WiroRunOptions,
+  ): Promise<T>;
+}
+
+interface WiroRunResponse {
+  result?: boolean;
+  taskid?: string;
+  socketaccesstoken?: string;
+  output?: unknown;
+  text?: unknown;
+  errors?: unknown[];
+}
+
+interface WiroTaskItem {
+  id?: string;
+  status?: string;
+  pexit?: string | number;
+  debugoutput?: string;
+  debugerror?: string;
+  outputs?: Array<Record<string, unknown> | string>;
+}
+
+interface WiroTaskDetailResponse {
+  result?: boolean;
+  tasklist?: WiroTaskItem[];
+  errors?: unknown[];
+}
+
+export function createWiroAuthHeaders(
+  apiKey: string,
+  apiSecret: string,
+  nonce: string = String(Math.floor(Date.now() / 1000)),
+): Record<string, string> {
+  const signature = createHmac("sha256", apiKey)
+    .update(`${apiSecret}${nonce}`)
+    .digest("hex");
+
+  return {
+    "Content-Type": "application/json",
+    "x-api-key": apiKey,
+    "x-nonce": nonce,
+    "x-signature": signature,
+  };
+}
+
+function sleep(ms: number): Promise<void> {
+  if (ms <= 0) return Promise.resolve();
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function stripJsonCodeFence(raw: string): string {
+  const trimmed = raw.trim();
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
+  return fenced ? fenced[1].trim() : trimmed;
+}
+
+function extractTextFromTask(task: WiroTaskItem): string {
+  if (typeof task.debugoutput === "string" && task.debugoutput.trim()) {
+    return task.debugoutput.trim();
+  }
+
+  if (Array.isArray(task.outputs)) {
+    for (const item of task.outputs) {
+      if (typeof item === "string" && item.trim()) {
+        return item.trim();
+      }
+      if (item && typeof item === "object") {
+        for (const key of ["text", "content", "message", "output"]) {
+          const val = item[key];
+          if (typeof val === "string" && val.trim()) {
+            return val.trim();
+          }
+        }
+      }
+    }
+  }
+
+  return "";
+}
+
+async function fetchJsonWithTimeout<T>(
+  fetchFn: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetchFn(url, {
+      ...init,
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new WiroError(
+        `Wiro API request failed with HTTP ${response.status}`,
+        "HTTP_ERROR",
+        { status: response.status },
+      );
+    }
+
+    try {
+      return (await response.json()) as T;
+    } catch (err) {
+      throw new WiroError("Wiro API returned invalid JSON", "INVALID_JSON", {
+        cause: err,
+      });
+    }
+  } catch (err) {
+    if (err instanceof WiroError) throw err;
+    if (err instanceof Error && err.name === "AbortError") {
+      throw new WiroError(
+        `Wiro API request timed out after ${timeoutMs}ms`,
+        "TIMEOUT",
+        { cause: err },
+      );
+    }
+    throw new WiroError(
+      `Wiro API network error: ${err instanceof Error ? err.message : String(err)}`,
+      "NETWORK_ERROR",
+      { cause: err },
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function createWiroClient(
+  clientOptions: WiroClientOptions = {},
+): WiroClient {
+  const baseUrl = (clientOptions.baseUrl ?? DEFAULT_BASE_URL).replace(
+    /\/+$/,
+    "",
+  );
+  const defaultModel =
+    clientOptions.model ?? process.env.WIRO_LLM_MODEL ?? DEFAULT_MODEL;
+  const defaultTimeoutMs = clientOptions.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const pollIntervalMs =
+    clientOptions.pollIntervalMs ?? DEFAULT_POLL_INTERVAL_MS;
+  const fetchFn = clientOptions.fetchFn ?? globalThis.fetch;
+
+  function resolveCredentials(): { apiKey: string; apiSecret: string } {
+    const apiKey = (
+      clientOptions.apiKey ?? process.env.WIRO_API_KEY ?? ""
+    ).trim();
+    const apiSecret = (
+      clientOptions.apiSecret ?? process.env.WIRO_API_SECRET ?? ""
+    ).trim();
+
+    if (!apiKey || !apiSecret) {
+      throw new WiroError(
+        "WIRO_API_KEY and WIRO_API_SECRET must be configured",
+        "MISSING_CREDENTIALS",
+      );
+    }
+
+    return { apiKey, apiSecret };
+  }
+
+  async function generateText(
+    prompt: string,
+    options: WiroRunOptions = {},
+  ): Promise<string> {
+    const { apiKey, apiSecret } = resolveCredentials();
+    const model = options.model ?? defaultModel;
+    const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+    const deadline = Date.now() + timeoutMs;
+
+    const payload: Record<string, unknown> = {
+      prompt,
+      ...(options.systemPrompt ? { systemPrompt: options.systemPrompt } : {}),
+      ...(options.extraParams ?? {}),
+    };
+
+    const runUrl = `${baseUrl}/v1/Run/${model}`;
+    const runData = await fetchJsonWithTimeout<WiroRunResponse>(
+      fetchFn,
+      runUrl,
+      {
+        method: "POST",
+        headers: createWiroAuthHeaders(apiKey, apiSecret),
+        body: JSON.stringify(payload),
+      },
+      timeoutMs,
+    );
+
+    if (runData.result === false) {
+      throw new WiroError(
+        `Wiro run rejected: ${JSON.stringify(runData.errors ?? [])}`,
+        "TASK_FAILED",
+      );
+    }
+
+    if (typeof runData.output === "string") {
+      return runData.output.trim();
+    }
+    if (typeof runData.text === "string") {
+      return runData.text.trim();
+    }
+
+    const taskToken = runData.socketaccesstoken;
+    if (!taskToken) {
+      throw new WiroError(
+        "Wiro run response did not include output or socketaccesstoken",
+        "TASK_FAILED",
+      );
+    }
+
+    const detailUrl = `${baseUrl}/v1/Task/Detail`;
+    for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        throw new WiroError(
+          `Wiro task timed out after ${timeoutMs}ms`,
+          "TIMEOUT",
+        );
+      }
+
+      const detail = await fetchJsonWithTimeout<WiroTaskDetailResponse>(
+        fetchFn,
+        detailUrl,
+        {
+          method: "POST",
+          headers: createWiroAuthHeaders(apiKey, apiSecret),
+          body: JSON.stringify({ tasktoken: taskToken }),
+        },
+        remainingMs,
+      );
+
+      const task = detail.tasklist?.[0];
+      if (!task) {
+        await sleep(pollIntervalMs);
+        continue;
+      }
+
+      const status = task.status ?? "";
+      if (TERMINAL_ERROR_STATUSES.has(status)) {
+        throw new WiroError(
+          task.debugerror || `Wiro task failed with status ${status}`,
+          "TASK_FAILED",
+        );
+      }
+
+      if (status === "task_postprocess_end") {
+        if (task.pexit !== undefined && String(task.pexit) !== "0") {
+          throw new WiroError(
+            task.debugerror ||
+              `Wiro task exited with non-zero code ${task.pexit}`,
+            "TASK_FAILED",
+          );
+        }
+        return extractTextFromTask(task);
+      }
+
+      await sleep(pollIntervalMs);
+    }
+
+    throw new WiroError(
+      `Wiro task exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
+      "TIMEOUT",
+    );
+  }
+
+  async function generateJson<T>(
+    prompt: string,
+    schema: z.ZodType<T>,
+    options: WiroRunOptions = {},
+  ): Promise<T> {
+    const jsonPrompt = `${prompt}\n\nRespond ONLY with valid JSON matching the requested schema. Do not include commentary.`;
+    const raw = await generateText(jsonPrompt, options);
+    const cleaned = stripJsonCodeFence(raw);
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch (err) {
+      throw new WiroError(
+        "Wiro model response was not valid JSON",
+        "INVALID_JSON",
+        { cause: err },
+      );
+    }
+
+    const result = schema.safeParse(parsed);
+    if (!result.success) {
+      throw new WiroError(
+        `Wiro JSON response failed schema validation: ${result.error.message}`,
+        "SCHEMA_VALIDATION_ERROR",
+        { cause: result.error },
+      );
+    }
+
+    return result.data;
+  }
+
+  return {
+    generateText,
+    generateJson,
+  };
+}

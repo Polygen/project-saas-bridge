@@ -7,6 +7,92 @@ export const salesKitStatusSchema = z.enum([
   "failed",
 ]);
 
+export const pipelineStageSchema = z.enum([
+  "queued",
+  "acquiring",
+  "analyzing",
+  "generating_media",
+  "ready",
+  "failed",
+]);
+
+export const productIdentitySchema = z.object({
+  name: z.string().trim().min(1),
+  brand: z.string().trim().nullable().optional(),
+  category: z.string().trim().nullable().optional(),
+  sku: z.string().trim().nullable().optional(),
+  variants: z.array(z.string().trim().min(1)).default([]),
+  imageUrls: z.array(z.string().url()).default([]),
+  specs: z.record(z.string(), z.string()).default({}),
+  sourceUrl: z.string().url(),
+});
+
+export const competitorListingSchema = z.object({
+  sourceUrl: z.string().url(),
+  title: z.string().trim().min(1),
+  price: z.number().nonnegative().nullable(),
+  currency: z.string().trim().min(1).default("TRY"),
+  inStock: z.boolean().default(true),
+  variantMatch: z.boolean().default(true),
+  reviews: z.array(z.string().trim().min(1)).default([]),
+  questions: z.array(z.string().trim().min(1)).default([]),
+});
+
+export const pricingAnalysisSchema = z.object({
+  minPrice: z.number().nonnegative(),
+  maxPrice: z.number().nonnegative(),
+  medianPrice: z.number().nonnegative(),
+  currency: z.string().trim().min(1),
+  marketPosition: z.string().trim().min(1),
+  sourceUrls: z.array(z.string().url()).default([]),
+});
+
+export const insightItemSchema = z.object({
+  text: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  count: z.number().int().nonnegative().default(1),
+  sourceUrls: z.array(z.string().url()).default([]),
+});
+
+export const faqAnswerSchema = z.object({
+  question: z.string().trim().min(1),
+  answer: z.string().trim().min(1),
+  sourceUrls: z.array(z.string().url()).default([]),
+});
+
+export const generatedCopySchema = z.object({
+  salesTitle: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  faqAnswers: z.array(faqAnswerSchema).default([]),
+});
+
+export const mediaStatusSchema = z.enum([
+  "pending",
+  "processing",
+  "ready",
+  "failed",
+]);
+
+export const mediaAssetsSchema = z.object({
+  lifestyleImageUrl: z.string().url().nullable().optional(),
+  lifestyleImagePath: z.string().trim().min(1).nullable().optional(),
+  videoRequestId: z.string().trim().min(1).nullable().optional(),
+  videoUrl: z.string().url().nullable().optional(),
+  videoPath: z.string().trim().min(1).nullable().optional(),
+  status: mediaStatusSchema.default("pending"),
+});
+
+export const salesKitPayloadSchema = z.object({
+  stage: pipelineStageSchema.optional(),
+  error: z.string().nullable().optional(),
+  product: productIdentitySchema.optional(),
+  competitors: z.array(competitorListingSchema).default([]),
+  pricing: pricingAnalysisSchema.optional(),
+  insights: z.array(insightItemSchema).default([]),
+  copy: generatedCopySchema.optional(),
+  media: mediaAssetsSchema.optional(),
+});
+
 export const createSalesKitSchema = z.object({
   title: z.string().trim().min(1).max(200),
   source_url: z.string().url().nullable().optional(),

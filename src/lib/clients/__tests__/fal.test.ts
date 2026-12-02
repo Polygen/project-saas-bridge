@@ -1,0 +1,298 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  createFalMediaClient,
+  DEFAULT_IMAGE_MODEL,
+  DEFAULT_VIDEO_MODEL,
+  FalClientError,
+  type FalSdkLike,
+} from "@/lib/clients/fal";
+
+function createMockSdk(): FalSdkLike {
+  return {
+    subscribe: vi.fn(),
+    queue: {
+      submit: vi.fn(),
+      status: vi.fn(),
+      result: vi.fn(),
+    },
+  };
+}
+
+describe("createFalMediaClient", () => {
+  const originalFalKey = process.env.FAL_KEY;
+
+  afterEach(() => {
+    if (originalFalKey === undefined) {
+      delete process.env.FAL_KEY;
+    } else {
+      process.env.FAL_KEY = originalFalKey;
+    }
+    vi.restoreAllMocks();
+  });
+
+  it("throws FalClientError when FAL_KEY is missing and no sdk is injected", () => {
+    delete process.env.FAL_KEY;
+
+    expect(() => createFalMediaClient()).toThrowError(FalClientError);
+    try {
+      createFalMediaClient();
+    } catch (error) {
+      expect(error).toBeInstanceOf(FalClientError);
+      expect((error as FalClientError).code).toBe("MISSING_API_KEY");
+    }
+  });
+
+  it("initializes with FAL_KEY from environment when no sdk is injected", () => {
+    process.env.FAL_KEY = "test-fal-key";
+
+    const client = createFalMediaClient();
+    expect(client).toBeDefined();
+    expect(typeof client.generateImage).toBe("function");
+    expect(typeof client.submitVideo).toBe("function");
+    expect(typeof client.getVideoStatus).toBe("function");
+    expect(typeof client.getVideoResult).toBe("function");
+  });
+
+  describe("generateImage", () => {
+    it("generates an image via sdk.subscribe using default model and returns URL + requestId", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe).mockResolvedValueOnce({
+        requestId: "img-req-1",
+        data: {
+          images: [
+            {
+              url: "https://fal.media/files/lifestyle-1.png",
+              content_type: "image/png",
+            },
+          ],
+        },
+      });
+
+      const client = createFalMediaClient({ sdk });
+      const result = await client.generateImage({
+        prompt: "Minimalist espresso machine on sunlit marble counter",
+        imageUrl: "https://cdn.example.com/product.jpg",
+        strength: 0.75,
+        timeoutMs: 30_000,
+      });
+
+      expect(sdk.subscribe).toHaveBeenCalledWith(DEFAULT_IMAGE_MODEL, {
+        input: {
+          prompt: "Minimalist espresso machine on sunlit marble counter",
+          image_url: "https://cdn.example.com/product.jpg",
+          strength: 0.75,
+        },
+        timeout: 30_000,
+      });
+      expect(result).toEqual({
+        imageUrl: "https://fal.media/files/lifestyle-1.png",
+        contentType: "image/png",
+        requestId: "img-req-1",
+      });
+    });
+
+    it("supports single image response shape ({ image: { url } })", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe).mockResolvedValueOnce({
+        requestId: "img-req-2",
+        data: {
+          image: {
+            url: "https://fal.media/files/single.webp",
+            content_type: "image/webp",
+          },
+        },
+      });
+
+      const client = createFalMediaClient({ sdk });
+      const result = await client.generateImage({
+        prompt: "Product lifestyle photo",
+        model: "fal-ai/custom-image",
+      });
+
+      expect(sdk.subscribe).toHaveBeenCalledWith("fal-ai/custom-image", {
+        input: { prompt: "Product lifestyle photo" },
+        timeout: undefined,
+      });
+      expect(result.imageUrl).toBe("https://fal.media/files/single.webp");
+      expect(result.contentType).toBe("image/webp");
+    });
+
+    it("throws INVALID_INPUT for empty prompt", async () => {
+      const sdk = createMockSdk();
+      const client = createFalMediaClient({ sdk });
+
+      await expect(
+        client.generateImage({ prompt: "   " }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "INVALID_INPUT",
+      });
+      expect(sdk.subscribe).not.toHaveBeenCalled();
+    });
+
+    it("throws INVALID_RESPONSE when response contains no image URL", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe).mockResolvedValueOnce({
+        requestId: "img-req-empty",
+        data: { images: [] },
+      });
+
+      const client = createFalMediaClient({ sdk });
+      await expect(
+        client.generateImage({ prompt: "Valid prompt" }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "INVALID_RESPONSE",
+      });
+    });
+
+    it("wraps SDK errors in FalClientError with REQUEST_FAILED", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe).mockRejectedValueOnce(new Error("503 upstream"));
+
+      const client = createFalMediaClient({ sdk });
+      await expect(
+        client.generateImage({ prompt: "Valid prompt" }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "REQUEST_FAILED",
+      });
+    });
+  });
+
+  describe("video queue lifecycle", () => {
+    it("submits async video generation job and returns requestId", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.queue.submit).mockResolvedValueOnce({
+        request_id: "vid-req-123",
+        status: "IN_QUEUE",
+      });
+
+      const client = createFalMediaClient({ sdk });
+      const result = await client.submitVideo({
+        prompt: "Slow cinematic pan around espresso machine",
+        imageUrl: "https://fal.media/files/lifestyle-1.png",
+        durationSeconds: 6,
+        webhookUrl: "https://app.example.com/api/webhooks/fal",
+      });
+
+      expect(sdk.queue.submit).toHaveBeenCalledWith(DEFAULT_VIDEO_MODEL, {
+        input: {
+          prompt: "Slow cinematic pan around espresso machine",
+          image_url: "https://fal.media/files/lifestyle-1.png",
+          duration: "6",
+        },
+        webhookUrl: "https://app.example.com/api/webhooks/fal",
+      });
+      expect(result).toEqual({
+        requestId: "vid-req-123",
+        model: DEFAULT_VIDEO_MODEL,
+        status: "pending",
+      });
+    });
+
+    it("rejects submitVideo with invalid duration or empty inputs", async () => {
+      const sdk = createMockSdk();
+      const client = createFalMediaClient({ sdk });
+
+      await expect(
+        client.submitVideo({
+          prompt: "",
+          imageUrl: "https://fal.media/files/img.png",
+        }),
+      ).rejects.toMatchObject({ code: "INVALID_INPUT" });
+
+      await expect(
+        client.submitVideo({
+          prompt: "Pan shot",
+          imageUrl: "   ",
+        }),
+      ).rejects.toMatchObject({ code: "INVALID_INPUT" });
+
+      await expect(
+        client.submitVideo({
+          prompt: "Pan shot",
+          imageUrl: "https://fal.media/files/img.png",
+          durationSeconds: 12 as 5,
+        }),
+      ).rejects.toMatchObject({ code: "INVALID_INPUT" });
+    });
+
+    it("maps queue status values to MediaStatus cleanly", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.queue.status)
+        .mockResolvedValueOnce({ request_id: "r1", status: "IN_QUEUE" })
+        .mockResolvedValueOnce({ request_id: "r1", status: "IN_PROGRESS" })
+        .mockResolvedValueOnce({ request_id: "r1", status: "COMPLETED" })
+        .mockResolvedValueOnce({ request_id: "r1", status: "FAILED" });
+
+      const client = createFalMediaClient({ sdk });
+
+      await expect(client.getVideoStatus({ requestId: "r1" })).resolves.toEqual({
+        requestId: "r1",
+        model: DEFAULT_VIDEO_MODEL,
+        rawStatus: "IN_QUEUE",
+        status: "pending",
+      });
+      await expect(client.getVideoStatus({ requestId: "r1" })).resolves.toEqual({
+        requestId: "r1",
+        model: DEFAULT_VIDEO_MODEL,
+        rawStatus: "IN_PROGRESS",
+        status: "processing",
+      });
+      await expect(client.getVideoStatus({ requestId: "r1" })).resolves.toEqual({
+        requestId: "r1",
+        model: DEFAULT_VIDEO_MODEL,
+        rawStatus: "COMPLETED",
+        status: "ready",
+      });
+      await expect(client.getVideoStatus({ requestId: "r1" })).resolves.toEqual({
+        requestId: "r1",
+        model: DEFAULT_VIDEO_MODEL,
+        rawStatus: "FAILED",
+        status: "failed",
+      });
+    });
+
+    it("fetches completed video result URL via queue.result", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.queue.result).mockResolvedValueOnce({
+        requestId: "vid-req-123",
+        data: {
+          video: {
+            url: "https://fal.media/files/showcase.mp4",
+            content_type: "video/mp4",
+          },
+        },
+      });
+
+      const client = createFalMediaClient({ sdk });
+      const result = await client.getVideoResult({ requestId: "vid-req-123" });
+
+      expect(sdk.queue.result).toHaveBeenCalledWith(DEFAULT_VIDEO_MODEL, {
+        requestId: "vid-req-123",
+      });
+      expect(result).toEqual({
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        contentType: "video/mp4",
+        requestId: "vid-req-123",
+      });
+    });
+
+    it("throws INVALID_RESPONSE if video result has no URL", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.queue.result).mockResolvedValueOnce({
+        requestId: "vid-req-123",
+        data: {},
+      });
+
+      const client = createFalMediaClient({ sdk });
+      await expect(
+        client.getVideoResult({ requestId: "vid-req-123" }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "INVALID_RESPONSE",
+      });
+    });
+  });
+});

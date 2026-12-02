@@ -1,0 +1,233 @@
+import { createFalMediaClient, type FalMediaClient } from "@/lib/clients/fal";
+import {
+  createScrapeDoClient,
+  type ScrapeDoClient,
+} from "@/lib/clients/scrape-do";
+import { createWiroClient, type WiroClient } from "@/lib/clients/wiro";
+import {
+  updateSalesKitStage,
+  type SalesKitDbClient,
+  type UpdateSalesKitStageOptions,
+} from "@/lib/db/sales-kits";
+import {
+  runAcquisition,
+  type AcquisitionDeps,
+  type AcquisitionOptions,
+  type AcquisitionResult,
+} from "@/lib/pipeline/acquisition";
+import {
+  runIntelligencePipeline,
+  type IntelligencePipelineResult,
+  type RunIntelligencePipelineInput,
+} from "@/lib/pipeline/intelligence";
+import {
+  mediaPromptsSchema,
+  runMediaPipeline,
+  type RunMediaPipelineOptions,
+  type StorageClientLike,
+  type WiroPromptRunner,
+} from "@/lib/pipeline/media";
+import type {
+  MediaAssets,
+  PipelineStage,
+  SalesKit,
+} from "@/types/sales-kit";
+
+const MAX_ERROR_LENGTH = 500;
+
+const SECRET_ENV_KEYS = [
+  "WIRO_API_KEY",
+  "WIRO_API_SECRET",
+  "FAL_KEY",
+  "SCRAPE_DO_API_KEY",
+  "SCRAPE_DO_TOKEN",
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_SERVICE_ROLE_KEY",
+] as const;
+
+const SECRET_PATTERNS: Array<[RegExp, string]> = [
+  [/\bBearer\s+[A-Za-z0-9._\-+/=]+/gi, "Bearer [REDACTED]"],
+  [/\bKey\s+[A-Za-z0-9._\-+/=:]+/gi, "Key [REDACTED]"],
+  [
+    /\b(api[_-]?key|api[_-]?secret|token|secret|password|x-api-key|x-signature)\s*([:=])\s*["']?[^\s"',;]+["']?/gi,
+    "$1$2[REDACTED]",
+  ],
+  [/\b(sk|fal|wiro)_[A-Za-z0-9_\-]{6,}/gi, "[REDACTED]"],
+];
+
+/**
+ * Redacts API keys, tokens, and secret env values from error messages before persistence.
+ */
+export function sanitizeErrorMessage(err: unknown): string {
+  let message =
+    err instanceof Error ? err.message : typeof err === "string" ? err : String(err);
+
+  if (!message.trim()) {
+    return "Unexpected pipeline error";
+  }
+
+  for (const envKey of SECRET_ENV_KEYS) {
+    const val = process.env[envKey];
+    if (val && val.length >= 4 && message.includes(val)) {
+      message = message.split(val).join("[REDACTED]");
+    }
+  }
+
+  for (const [pattern, replacement] of SECRET_PATTERNS) {
+    message = message.replace(pattern, replacement);
+  }
+
+  if (message.length > MAX_ERROR_LENGTH) {
+    return `${message.slice(0, MAX_ERROR_LENGTH)}...`;
+  }
+
+  return message;
+}
+
+export interface RunPipelineInput {
+  kitId: string;
+  userId: string;
+  sourceUrl: string;
+  acquisitionOptions?: AcquisitionOptions;
+  awaitVideo?: boolean;
+}
+
+export interface OrchestratorDeps {
+  supabase?: SalesKitDbClient;
+  scrapeClient?: ScrapeDoClient;
+  wiroClient?: WiroClient;
+  falClient?: FalMediaClient;
+  acquire?: (
+    sourceUrl: string,
+    deps?: AcquisitionDeps,
+    options?: AcquisitionOptions,
+  ) => Promise<AcquisitionResult>;
+  analyze?: (
+    input: RunIntelligencePipelineInput,
+  ) => Promise<IntelligencePipelineResult>;
+  generateMedia?: (options: RunMediaPipelineOptions) => Promise<MediaAssets>;
+  updateStage?: (
+    id: string,
+    stage: PipelineStage,
+    options?: UpdateSalesKitStageOptions,
+    supabase?: SalesKitDbClient,
+  ) => Promise<SalesKit>;
+}
+
+/**
+ * Orchestrates M02 (acquisition), M03 (intelligence), and M04 (media) with
+ * persisted stage transitions and graceful media failure degradation.
+ */
+export async function runSalesKitPipeline(
+  input: RunPipelineInput,
+  deps?: OrchestratorDeps,
+): Promise<SalesKit> {
+  const persistStage = deps?.updateStage ?? updateSalesKitStage;
+  const acquireFn = deps?.acquire ?? runAcquisition;
+  const analyzeFn = deps?.analyze ?? runIntelligencePipeline;
+  const generateMediaFn = deps?.generateMedia ?? runMediaPipeline;
+
+  const persist = (
+    stage: PipelineStage,
+    options?: UpdateSalesKitStageOptions,
+  ) => persistStage(input.kitId, stage, options, deps?.supabase);
+
+  try {
+    await persist("queued", { status: "processing", error: null });
+    await persist("acquiring", { status: "processing" });
+
+    const scrapeClient = deps?.scrapeClient ?? createScrapeDoClient();
+    const wiroClient = deps?.wiroClient ?? createWiroClient();
+
+    const acquisition = await acquireFn(
+      input.sourceUrl,
+      { scrapeClient, wiroClient },
+      input.acquisitionOptions,
+    );
+
+    await persist("analyzing", {
+      status: "processing",
+      payloadPatch: {
+        product: acquisition.product,
+        competitors: acquisition.competitors,
+      },
+    });
+
+    const wiroPromptRunner: WiroPromptRunner = async ({
+      systemPrompt,
+      userPrompt,
+    }) =>
+      wiroClient.generateJson(userPrompt, mediaPromptsSchema, {
+        systemPrompt,
+      });
+
+    const intelPromise = analyzeFn({
+      product: acquisition.product,
+      competitors: acquisition.competitors,
+      wiro: wiroClient,
+    });
+
+    const mediaPromise = (async () => {
+      const falClient = deps?.falClient ?? createFalMediaClient();
+      return generateMediaFn({
+        product: acquisition.product,
+        userId: input.userId,
+        kitId: input.kitId,
+        wiro: wiroPromptRunner,
+        falClient,
+        supabase: deps?.supabase as unknown as StorageClientLike | undefined,
+        awaitVideo: input.awaitVideo,
+      });
+    })();
+
+    const [intelOutcome, mediaOutcome] = await Promise.allSettled([
+      intelPromise,
+      mediaPromise,
+    ]);
+
+    if (intelOutcome.status === "rejected") {
+      const errorMessage = sanitizeErrorMessage(intelOutcome.reason);
+      const partialMedia =
+        mediaOutcome.status === "fulfilled"
+          ? { media: mediaOutcome.value }
+          : undefined;
+
+      return await persist("failed", {
+        status: "failed",
+        error: errorMessage,
+        payloadPatch: partialMedia,
+      });
+    }
+
+    await persist("generating_media", {
+      status: "processing",
+      payloadPatch: {
+        pricing: intelOutcome.value.pricing,
+        insights: intelOutcome.value.insights,
+        copy: intelOutcome.value.copy,
+      },
+    });
+
+    if (mediaOutcome.status === "fulfilled") {
+      return await persist("ready", {
+        status: "ready",
+        payloadPatch: {
+          media: mediaOutcome.value,
+        },
+      });
+    }
+
+    return await persist("ready", {
+      status: "ready",
+      payloadPatch: {
+        media: { status: "failed" },
+        mediaError: sanitizeErrorMessage(mediaOutcome.reason),
+      },
+    });
+  } catch (err) {
+    return persist("failed", {
+      status: "failed",
+      error: sanitizeErrorMessage(err),
+    });
+  }
+}
