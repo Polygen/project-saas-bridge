@@ -856,13 +856,52 @@ function selectTopShoppingCatalogItem(
   const productTokens = extractMeaningfulSlugTokens(
     `${product.brand ?? ""} ${shortenProductNameForSearch(product.name)}`,
   );
-  if (productTokens.length === 0) return withCatalog[0];
+  const brandNorm = product.brand ? normalizeForTokenMatch(product.brand) : "";
+  const primaryPrice = parseNumericPrice(product.specs?.price);
 
-  const matched = withCatalog.find((item) => {
+  let bestItem = withCatalog[0];
+  let bestScore = -Infinity;
+
+  for (const item of withCatalog) {
     const titleNorm = normalizeForTokenMatch(item.title);
-    return productTokens.some((tok) => titleNorm.includes(tok));
-  });
-  return matched ?? withCatalog[0];
+    let score = 0;
+
+    for (const tok of productTokens) {
+      if (titleNorm.includes(tok)) {
+        score += 2;
+      }
+    }
+
+    if (brandNorm && titleNorm.includes(brandNorm)) {
+      score += 4;
+    }
+
+    if (item.catalogId) {
+      score += 1;
+    }
+
+    if (
+      primaryPrice !== null &&
+      primaryPrice > 0 &&
+      typeof item.extractedPrice === "number" &&
+      Number.isFinite(item.extractedPrice) &&
+      item.extractedPrice > 0
+    ) {
+      const ratio = item.extractedPrice / primaryPrice;
+      if (ratio >= MIN_OUTLIER_PRICE_RATIO && ratio <= MAX_OUTLIER_PRICE_RATIO) {
+        score += 5;
+      } else {
+        score -= 10;
+      }
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestItem = item;
+    }
+  }
+
+  return bestItem;
 }
 
 function redactStrings(values: string[], limit = 25): string[] {

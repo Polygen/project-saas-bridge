@@ -1007,7 +1007,7 @@ export function createScrapeDoClient(
       const { payload } = await fetchPluginJson({
         endpoint,
         apiKey,
-        timeoutMs: Math.min(defaultTimeoutMs, 15_000),
+        timeoutMs: Math.min(defaultTimeoutMs, 25_000),
         signal: options.signal,
         fetchFn,
         onCost: recordCost,
@@ -1065,7 +1065,7 @@ export function createScrapeDoClient(
       const { payload } = await fetchPluginJson({
         endpoint,
         apiKey,
-        timeoutMs: Math.min(defaultTimeoutMs, 15_000),
+        timeoutMs: Math.min(defaultTimeoutMs, 25_000),
         signal: options.signal,
         fetchFn,
         onCost: recordCost,
