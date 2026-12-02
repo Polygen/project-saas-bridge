@@ -1,7 +1,7 @@
 import { createFalClient } from "@fal-ai/client";
 import type { MediaStatus } from "@/types/sales-kit";
 
-export const DEFAULT_IMAGE_MODEL = "fal-ai/nano-banana-2/edit";
+export const DEFAULT_IMAGE_MODEL = "openai/gpt-image-2/edit";
 export const DEFAULT_VIDEO_MODEL = "minimax/h3-max-turbo/image-to-video";
 
 export type FalErrorCode =
@@ -224,6 +224,13 @@ function buildImageInput(
   model: string,
   params: { prompt: string; imageUrl?: string; strength?: number },
 ): Record<string, unknown> {
+  if (model.includes("gpt-image-2")) {
+    return {
+      prompt: params.prompt,
+      ...(params.imageUrl ? { image_urls: [params.imageUrl] } : {}),
+      output_format: "jpeg",
+    };
+  }
   if (model.includes("nano-banana") || model.includes("seedream")) {
     return {
       prompt: params.prompt,

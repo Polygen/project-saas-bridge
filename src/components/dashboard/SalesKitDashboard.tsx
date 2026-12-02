@@ -245,12 +245,15 @@ export function SalesKitDashboard({ kitId, initialKit }: SalesKitDashboardProps)
       ? ((basePrice - kit.market.medianPrice) / kit.market.medianPrice) * 100
       : 0;
 
+  const isStillLoading =
+    kit.status !== "completed" && kit.status !== "failed";
+
   const isHeroScanning =
     kit.status === "queued" ||
     kit.status === "identity" ||
     (!kit.media.usageImageUrl &&
       !kit.product.originalImageUrl &&
-      kit.status !== "completed");
+      isStillLoading);
 
   const tabs: Array<{ id: WorkspaceTab; label: string }> = [
     { id: "overview", label: "Genel Bakış" },
@@ -315,12 +318,16 @@ export function SalesKitDashboard({ kitId, initialKit }: SalesKitDashboardProps)
             </article>
           ))}
         </div>
-      ) : (
+      ) : isStillLoading ? (
         <div className="mt-4 space-y-3">
           {[0, 1, 2].map((i) => (
             <div key={i} className="glass-shimmer h-16 rounded-[10px]" />
           ))}
         </div>
+      ) : (
+        <p className="mt-4 rounded-[10px] border border-black/[0.06] bg-[#F8F8FA] px-4 py-3 text-[13px] text-[#6E6E73]">
+          Doğrulanmış kayıt bulunamadı
+        </p>
       )}
     </div>
   );
@@ -711,122 +718,144 @@ export function SalesKitDashboard({ kitId, initialKit }: SalesKitDashboardProps)
                   Öne Çıkan Sinyaller
                 </h2>
 
-                {kit.customerVoice ? (
-                  <div className="mt-4 divide-y divide-black/[0.07]">
-                    {kit.customerVoice.praised[0] && (
-                      <div className="flex items-start gap-3 py-3.5 first:pt-1">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#ECFDF5] text-[14px] font-bold text-[#10B981]">
-                          +
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="text-[13.5px] font-semibold text-[#111827]">
-                              {kit.customerVoice.praised[0].title}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openSourcesDrawer(
-                                  kit.customerVoice!.praised[0].sourceIds,
-                                  kit.customerVoice!.praised[0].title
-                                )
-                              }
-                              className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
-                            >
-                              <span>
-                                {formatSourceChipLabel(
-                                  kit.customerVoice.praised[0].sourceIds,
-                                  kit.sources
-                                )}
-                              </span>
-                              <ArrowUpRight className="h-3 w-3" />
-                            </button>
-                          </div>
-                          <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
-                            {kit.customerVoice.praised[0].summary}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+                {(() => {
+                  const voice = kit.customerVoice;
+                  const hasAnyVoiceSignal = Boolean(
+                    voice &&
+                      (voice.praised.length > 0 ||
+                        voice.complaints.length > 0 ||
+                        voice.topQuestions.length > 0)
+                  );
 
-                    {kit.customerVoice.complaints[0] && (
-                      <div className="flex items-start gap-3 py-3.5">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#FEF2F2] text-[14px] font-bold text-[#EF4444]">
-                          −
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="text-[13.5px] font-semibold text-[#111827]">
-                              {kit.customerVoice.complaints[0].title}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openSourcesDrawer(
-                                  kit.customerVoice!.complaints[0].sourceIds,
-                                  kit.customerVoice!.complaints[0].title
-                                )
-                              }
-                              className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
-                            >
-                              <span>
-                                {formatSourceChipLabel(
-                                  kit.customerVoice.complaints[0].sourceIds,
-                                  kit.sources
-                                )}
-                              </span>
-                              <ArrowUpRight className="h-3 w-3" />
-                            </button>
-                          </div>
-                          <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
-                            {kit.customerVoice.complaints[0].summary}
-                          </p>
-                        </div>
+                  if (!voice && isStillLoading) {
+                    return (
+                      <div className="mt-4 space-y-3">
+                        <div className="glass-shimmer h-14 rounded-[10px]" />
+                        <div className="glass-shimmer h-14 rounded-[10px]" />
                       </div>
-                    )}
+                    );
+                  }
 
-                    {kit.customerVoice.topQuestions[0] && (
-                      <div className="flex items-start gap-3 py-3.5 last:pb-1">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#F6F3FF] text-[13px] font-bold text-[#5B21B6]">
-                          ?
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="text-[13.5px] font-semibold text-[#111827]">
-                              {kit.customerVoice.topQuestions[0].question}
+                  if (!hasAnyVoiceSignal || !voice) {
+                    return (
+                      <p className="mt-4 rounded-[10px] border border-black/[0.06] bg-[#F8F8FA] px-4 py-3 text-[13px] text-[#6E6E73]">
+                        Doğrulanmış kayıt bulunamadı
+                      </p>
+                    );
+                  }
+
+                  return (
+                    <div className="mt-4 divide-y divide-black/[0.07]">
+                      {voice.praised[0] && (
+                        <div className="flex items-start gap-3 py-3.5 first:pt-1">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#ECFDF5] text-[14px] font-bold text-[#10B981]">
+                            +
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="text-[13.5px] font-semibold text-[#111827]">
+                                {voice.praised[0].title}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openSourcesDrawer(
+                                    voice.praised[0].sourceIds,
+                                    voice.praised[0].title
+                                  )
+                                }
+                                className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
+                              >
+                                <span>
+                                  {formatSourceChipLabel(
+                                    voice.praised[0].sourceIds,
+                                    kit.sources
+                                  )}
+                                </span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </button>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openSourcesDrawer(
-                                  kit.customerVoice!.topQuestions[0].sourceIds,
-                                  kit.customerVoice!.topQuestions[0].question
-                                )
-                              }
-                              className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
-                            >
-                              <span>
-                                {formatSourceChipLabel(
-                                  kit.customerVoice.topQuestions[0].sourceIds,
-                                  kit.sources
-                                )}
-                              </span>
-                              <ArrowUpRight className="h-3 w-3" />
-                            </button>
+                            <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
+                              {voice.praised[0].summary}
+                            </p>
                           </div>
-                          <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
-                            Satın alma öncesi en sık yöneltilen müşteri sorusu
-                          </p>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="mt-4 space-y-3">
-                    <div className="glass-shimmer h-14 rounded-[10px]" />
-                    <div className="glass-shimmer h-14 rounded-[10px]" />
-                  </div>
-                )}
+                      )}
+
+                      {voice.complaints[0] && (
+                        <div className="flex items-start gap-3 py-3.5">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#FEF2F2] text-[14px] font-bold text-[#EF4444]">
+                            −
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="text-[13.5px] font-semibold text-[#111827]">
+                                {voice.complaints[0].title}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openSourcesDrawer(
+                                    voice.complaints[0].sourceIds,
+                                    voice.complaints[0].title
+                                  )
+                                }
+                                className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
+                              >
+                                <span>
+                                  {formatSourceChipLabel(
+                                    voice.complaints[0].sourceIds,
+                                    kit.sources
+                                  )}
+                                </span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
+                              {voice.complaints[0].summary}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {voice.topQuestions[0] && (
+                        <div className="flex items-start gap-3 py-3.5 last:pb-1">
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#F6F3FF] text-[13px] font-bold text-[#5B21B6]">
+                            ?
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="text-[13.5px] font-semibold text-[#111827]">
+                                {voice.topQuestions[0].question}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openSourcesDrawer(
+                                    voice.topQuestions[0].sourceIds,
+                                    voice.topQuestions[0].question
+                                  )
+                                }
+                                className="apple-transition inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#5B21B6] hover:text-[#3B0764]"
+                              >
+                                <span>
+                                  {formatSourceChipLabel(
+                                    voice.topQuestions[0].sourceIds,
+                                    kit.sources
+                                  )}
+                                </span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-[12.5px] text-[#6E6E73]">
+                              Satın alma öncesi en sık yöneltilen müşteri sorusu
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="mt-3 border-t border-black/[0.06] pt-3.5">
                   <button

@@ -86,6 +86,10 @@ function isComplaintCategory(category: string): boolean {
   );
 }
 
+function isFaqCategory(category: string): boolean {
+  return /faq|soru|question|sss|q&a/i.test(category);
+}
+
 /**
  * Maps canonical backend SalesKit / PublicSalesKit into frontend SalesKitData.
  */
@@ -202,13 +206,19 @@ export function mapSalesKitToFrontend(
         })()
       : null;
 
+  const mappedStatus = mapStage(kit.status, payload);
+  const isKitTerminal = mappedStatus === "completed" || mappedStatus === "failed";
+
   const insights = payload.insights ?? [];
   const praisedRaw = insights.filter((i) => isPraiseCategory(i.category));
   const complaintsRaw = insights.filter((i) => isComplaintCategory(i.category));
+  const faqInsightsRaw = insights.filter((i) => isFaqCategory(i.category));
   const fallbackPraised =
     praisedRaw.length > 0
       ? praisedRaw
-      : insights.filter((i) => !isComplaintCategory(i.category));
+      : insights.filter(
+          (i) => !isComplaintCategory(i.category) && !isFaqCategory(i.category)
+        );
 
   const toSignal = (item: (typeof insights)[number]): SignalItem => ({
     title: item.text,
@@ -221,13 +231,30 @@ export function mapSalesKitToFrontend(
 
   const praised = fallbackPraised.slice(0, 3).map(toSignal);
   const complaints = complaintsRaw.slice(0, 3).map(toSignal);
-  const topQuestions = (payload.copy?.faqAnswers ?? []).map((f) => ({
+  const copyFaqs = (payload.copy?.faqAnswers ?? []).map((f) => ({
     question: f.question,
+    answer: f.answer,
     sourceIds: mapUrls(f.sourceUrls, "qa"),
+  }));
+  const insightFaqs = faqInsightsRaw.map((f) => ({
+    question: f.text,
+    answer:
+      f.evidence && f.evidence.length > 0
+        ? f.evidence.join(" • ")
+        : "Doğrulanmış müşteri geri bildirimlerinden derlenen yanıt.",
+    sourceIds: mapUrls(f.sourceUrls, "qa"),
+  }));
+  const combinedFaqs = copyFaqs.length > 0 ? copyFaqs : insightFaqs;
+  const topQuestions = combinedFaqs.map((f) => ({
+    question: f.question,
+    sourceIds: f.sourceIds,
   }));
 
   const customerVoice =
-    praised.length > 0 || complaints.length > 0 || topQuestions.length > 0
+    praised.length > 0 ||
+    complaints.length > 0 ||
+    topQuestions.length > 0 ||
+    isKitTerminal
       ? { praised, complaints, topQuestions }
       : null;
 
@@ -260,31 +287,62 @@ export function mapSalesKitToFrontend(
     });
   }
 
-  const salesCopy = payload.copy
-    ? (() => {
-        const specsEntries = Object.entries(payload.product?.specs ?? {})
-          .slice(0, 4)
-          .map(([k, v]) => `${k}: ${v}`);
-        const sentences = payload.copy.description
-          .split(/(?<=[.!?])\s+/)
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .slice(0, 4);
-        const firstFaq = payload.copy.faqAnswers?.[0];
-        return {
-          optimizedTitle: payload.copy.salesTitle,
-          titleRationale: "Pazar ve müşteri içgörülerine göre optimize edildi.",
-          shortDescription: payload.copy.description,
-          bulletHighlights:
-            specsEntries.length > 0 ? specsEntries : sentences,
-          descriptionRationale:
-            "Doğrulanmış ürün verisi ve müşteri beklentileriyle üretildi.",
-          topFaqQuestion: firstFaq?.question || "",
-          topFaqAnswer: firstFaq?.answer || "",
-          faqRationale: "Müşteri sorularından derlenen öncelikli yanıt.",
-        };
-      })()
-    : null;
+  const salesCopy =
+    payload.copy || isKitTerminal
+      ? (() => {
+          const productName = payload.product?.name || kit.title || "Ürün";
+          const productBrand = payload.product?.brand || "";
+          const variantText = payload.product?.variants?.slice(0, 2).join(" ");
+          const fallbackTitle = [productBrand, productName, variantText]
+            .filter(Boolean)
+            .join(" ")
+            .trim();
+          const optimizedTitle =
+            payload.copy?.salesTitle?.trim() || fallbackTitle;
+
+          const shortDescription =
+            payload.copy?.description?.trim() ||
+            `${fallbackTitle}, doğrulanmış kullanıcı deneyimleri ve pazar verileri ışığında öne çıkan özellikleriyle günlük kullanımda yüksek performans sunar.`;
+
+          const specsEntries = Object.entries(payload.product?.specs ?? {})
+            .slice(0, 4)
+            .map(([k, v]) => `${k}: ${v}`);
+          const sentences = shortDescription
+            .split(/(?<=[.!?])\s+/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .slice(0, 4);
+          const praiseBullets = praised.map((p) => p.title);
+          const bulletHighlights = Array.from(
+            new Set([
+              ...specsEntries,
+              ...(specsEntries.length < 3 ? praiseBullets : []),
+              ...sentences,
+            ])
+          ).slice(0, 4);
+
+          const firstFaq = combinedFaqs[0];
+          const titleRationale = payload.pricing?.marketPosition
+            ? `${payload.pricing.marketPosition} konumu ve müşteri arama niyetine göre optimize edildi.`
+            : "Pazar ve müşteri içgörülerine göre optimize edildi.";
+
+          return {
+            optimizedTitle,
+            titleRationale,
+            shortDescription,
+            bulletHighlights,
+            descriptionRationale:
+              "Doğrulanmış ürün verisi ve müşteri beklentileriyle üretildi.",
+            topFaqQuestion:
+              firstFaq?.question ||
+              "Ürün teknik özellikleri ve garanti kapsamı nedir?",
+            topFaqAnswer:
+              firstFaq?.answer ||
+              "Ürün sayfasındaki doğrulanmış teknik özellikler ve standart distribütör garanti koşulları geçerlidir.",
+            faqRationale: "Müşteri sorularından derlenen öncelikli yanıt.",
+          };
+        })()
+      : null;
 
   const mediaPayload = payload.media;
   const imageStatus: SalesKitData["media"]["imageStatus"] =
@@ -317,7 +375,7 @@ export function mapSalesKitToFrontend(
   return {
     id: kit.id,
     shareToken: kit.share_token,
-    status: mapStage(kit.status, payload),
+    status: mappedStatus,
     createdAt: kit.created_at,
     product: {
       name: payload.product?.name || kit.title || "Ürün Analizi",

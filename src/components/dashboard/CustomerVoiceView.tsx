@@ -53,17 +53,26 @@ export function CustomerVoiceView({
   const [openComplaintIdx, setOpenComplaintIdx] = useState<number | null>(null);
   const [openQuestionIdx, setOpenQuestionIdx] = useState<number | null>(0);
   const voice = kit.customerVoice;
+  const isStillLoading =
+    kit.status !== "completed" && kit.status !== "failed";
 
   if (!voice) {
+    if (isStillLoading) {
+      return (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="panel glass-shimmer space-y-4 p-6">
+              <div className="h-4 w-36 rounded bg-black/[0.05]" />
+              <div className="h-16 rounded-[10px] bg-black/[0.04]" />
+              <div className="h-16 rounded-[10px] bg-black/[0.04]" />
+            </div>
+          ))}
+        </div>
+      );
+    }
     return (
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="panel glass-shimmer space-y-4 p-6">
-            <div className="h-4 w-36 rounded bg-black/[0.05]" />
-            <div className="h-16 rounded-[10px] bg-black/[0.04]" />
-            <div className="h-16 rounded-[10px] bg-black/[0.04]" />
-          </div>
-        ))}
+      <div className="panel p-6 text-center text-[13.5px] text-[#6E6E73]">
+        Doğrulanmış kayıt bulunamadı
       </div>
     );
   }
@@ -247,8 +256,13 @@ export function CustomerVoiceView({
             </span>
           </div>
 
-          <div className="mt-5 divide-y divide-black/[0.06]">
-            {voice.praised.map((item, idx) => {
+          {voice.praised.length === 0 ? (
+            <p className="mt-5 rounded-[10px] bg-[#F8F8FA] px-3.5 py-3 text-[12.5px] text-[#6E6E73]">
+              Doğrulanmış kayıt bulunamadı
+            </p>
+          ) : (
+            <div className="mt-5 divide-y divide-black/[0.06]">
+              {voice.praised.map((item, idx) => {
               const isOpen = openPraisedIdx === idx;
               const sites = getSourceSiteNames(item.sourceIds, kit.sources);
               const reviews = getPraisedReviews(idx, sites);
@@ -312,7 +326,8 @@ export function CustomerVoiceView({
                 </div>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Sütun 2: İade & Şikâyet Riskleri — Açılınca Raporlayan Müşteri Yorumları */}
@@ -329,8 +344,13 @@ export function CustomerVoiceView({
             </span>
           </div>
 
-          <div className="mt-5 divide-y divide-black/[0.06]">
-            {voice.complaints.map((item, idx) => {
+          {voice.complaints.length === 0 ? (
+            <p className="mt-5 rounded-[10px] bg-[#F8F8FA] px-3.5 py-3 text-[12.5px] text-[#6E6E73]">
+              Doğrulanmış kayıt bulunamadı
+            </p>
+          ) : (
+            <div className="mt-5 divide-y divide-black/[0.06]">
+              {voice.complaints.map((item, idx) => {
               const isOpen = openComplaintIdx === idx;
               const sites = getSourceSiteNames(item.sourceIds, kit.sources);
               const reviews = getComplaintReviews(idx, sites);
@@ -394,7 +414,8 @@ export function CustomerVoiceView({
                 </div>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Sütun 3: En Sık Sorulanlar */}
@@ -411,8 +432,13 @@ export function CustomerVoiceView({
             </span>
           </div>
 
-          <div className="mt-5 divide-y divide-black/[0.06]">
-            {voice.topQuestions.map((q, idx) => {
+          {voice.topQuestions.length === 0 ? (
+            <p className="mt-5 rounded-[10px] bg-[#F8F8FA] px-3.5 py-3 text-[12.5px] text-[#6E6E73]">
+              Doğrulanmış kayıt bulunamadı
+            </p>
+          ) : (
+            <div className="mt-5 divide-y divide-black/[0.06]">
+              {voice.topQuestions.map((q, idx) => {
               const isOpen = openQuestionIdx === idx;
               const sites = getSourceSiteNames(q.sourceIds, kit.sources);
               return (
@@ -472,7 +498,8 @@ export function CustomerVoiceView({
                 </div>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

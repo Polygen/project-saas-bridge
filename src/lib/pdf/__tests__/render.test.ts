@@ -151,7 +151,7 @@ describe("renderSalesKitPdf", () => {
     expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 
-  it("renders Turkish characters (ğĞşŞıİöÖüÜçÇ) cleanly using DejaVuSans", async () => {
+  it("renders Turkish characters (ğĞşŞıİöÖüÜçÇ) cleanly using BakbenceSans (SegoeUI)", async () => {
     const turkishKit: SalesKit = {
       ...BASE_IDS,
       title: "Türkçe Ürün Başlığı: ğĞşŞıİöÖüÜçÇ",
@@ -202,7 +202,7 @@ describe("renderSalesKitPdf", () => {
     expect(Buffer.isBuffer(buffer)).toBe(true);
     expect(buffer.length).toBeGreaterThan(100);
     expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
-    expect(buffer.toString("latin1")).toContain("DejaVuSans");
+    expect(buffer.toString("latin1")).toContain("SegoeUI");
   });
 
   it("embeds lifestyle image, video cover image, and clickable video link", async () => {
@@ -233,6 +233,30 @@ describe("renderSalesKitPdf", () => {
     expect(buffer.length).toBeGreaterThan(100);
     expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
     expect(buffer.toString("latin1")).toContain("https://cdn.example.com/promo.mp4");
+  });
+
+  it("generates and embeds a QR code image when videoLinkUrl is provided", async () => {
+    const qrKit: SalesKit = {
+      ...BASE_IDS,
+      title: "QR Kodlu Video Kiti",
+      status: "ready",
+      source_url: "https://example.com/item",
+      file_path: null,
+      payload: {},
+    };
+
+    const withQrBuffer = await renderSalesKitPdf(qrKit, {
+      media: {
+        videoLinkUrl: "https://bakbence.example.com/api/public/kits/abc/video",
+      },
+    });
+    const withoutQrBuffer = await renderSalesKitPdf(qrKit);
+
+    expect(withQrBuffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect(withQrBuffer.toString("latin1")).toContain(
+      "https://bakbence.example.com/api/public/kits/abc/video",
+    );
+    expect(withQrBuffer.length).toBeGreaterThan(withoutQrBuffer.length);
   });
 
   it("degrades gracefully when resolved media is omitted or partial", async () => {
