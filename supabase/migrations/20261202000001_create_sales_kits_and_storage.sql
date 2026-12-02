@@ -26,7 +26,6 @@ begin
 end;
 $$;
 
-drop trigger if exists trg_sales_kits_updated_at on public.sales_kits;
 create trigger trg_sales_kits_updated_at
   before update on public.sales_kits
   for each row
