@@ -6,6 +6,7 @@ import {
   discoverCompetitorOffers,
   extractProductIdentity,
   fetchProductPage,
+  filterOutlierCompetitors,
   identifyCompetitorUrls,
   matchCompetitorVariant,
   runAcquisition,
@@ -1446,5 +1447,169 @@ describe("SD-03..SD-15: Scrape.do acquisition optimizations", () => {
     expect(product.specs.price).toBe("3299");
     expect(product.specs.currency).toBe("TRY");
     expect(product.specs.inStock).toBe("true");
+  });
+
+  it("filterOutlierCompetitors drops replica/accessory price outliers (< 0.35x or > 3.0x) and keeps valid or null prices", () => {
+    const airpods: ProductIdentity = {
+      ...sampleProduct,
+      name: "Apple AirPods Pro 2",
+      specs: { price: "15300" },
+      sourceUrl: "https://shop.example.com/airpods-pro-2",
+    };
+
+    const filtered = filterOutlierCompetitors(
+      [
+        {
+          sourceUrl: "https://ciceksepeti.com/fake-clone",
+          title: "AirPods Pro 2 Clone",
+          price: 859,
+          currency: "TRY",
+          inStock: true,
+          variantMatch: true,
+          reviews: [],
+          questions: [],
+        },
+        {
+          sourceUrl: "https://comp-a.com/airpods",
+          title: "Apple AirPods Pro 2",
+          price: 14999,
+          currency: "TRY",
+          inStock: true,
+          variantMatch: true,
+          reviews: [],
+          questions: [],
+        },
+        {
+          sourceUrl: "https://comp-b.com/overpriced",
+          title: "Apple AirPods Pro 2 Bundle",
+          price: 49000,
+          currency: "TRY",
+          inStock: true,
+          variantMatch: true,
+          reviews: [],
+          questions: [],
+        },
+        {
+          sourceUrl: "https://comp-c.com/no-price",
+          title: "Apple AirPods Pro 2",
+          price: null,
+          currency: "TRY",
+          inStock: true,
+          variantMatch: true,
+          reviews: ["Harika ses"],
+          questions: [],
+        },
+      ],
+      airpods,
+    );
+
+    expect(filtered.map((c) => c.sourceUrl)).toEqual([
+      "https://comp-a.com/airpods",
+      "https://comp-c.com/no-price",
+    ]);
+  });
+
+  it("filterOutlierCompetitors keeps all competitors when primary product price is missing or non-positive", () => {
+    const noPriceProduct: ProductIdentity = {
+      ...sampleProduct,
+      specs: {},
+    };
+    const listings = [
+      {
+        sourceUrl: "https://comp-a.com/1",
+        title: "Item",
+        price: 100,
+        currency: "TRY",
+        inStock: true,
+        variantMatch: true,
+        reviews: [],
+        questions: [],
+      },
+    ];
+
+    expect(filterOutlierCompetitors(listings, noPriceProduct)).toHaveLength(1);
+  });
+
+  it("runAcquisition populates primaryReviews and primaryQuestions and filters outlier competitors", async () => {
+    const scrapeMock = vi.fn().mockResolvedValueOnce({
+      url: "https://shop.example.com/airpods-pro-2",
+      status: 200,
+      html: `
+        <html><head><title>Apple AirPods Pro 2</title></head><body>
+          <script type="application/ld+json">${JSON.stringify({
+            "@type": "Product",
+            name: "Apple AirPods Pro 2",
+            brand: "Apple",
+            offers: { price: 15300, priceCurrency: "TRY" },
+            review: [
+              {
+                "@type": "Review",
+                reviewBody: "Aktif gürültü engelleme mükemmel çalışıyor.",
+              },
+            ],
+          })}</script>
+          <script type="application/ld+json">${JSON.stringify({
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "MagSafe şarj kutusu dahil mi?",
+              },
+            ],
+          })}</script>
+        </body></html>
+      `,
+    });
+
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValueOnce({
+        name: "Apple AirPods Pro 2",
+        brand: "Apple",
+        category: "Kulaklık",
+        sku: null,
+        variants: ["Beyaz"],
+        imageUrls: ["https://cdn.example.com/airpods.jpg"],
+        specs: { price: "15300" },
+      }),
+    );
+
+    const result = await runAcquisition(
+      "https://shop.example.com/airpods-pro-2",
+      {
+        scrapeClient: {
+          scrape: scrapeMock,
+          searchGoogleShopping: vi.fn().mockResolvedValue([
+            {
+              title: "AirPods Pro 2 Clone",
+              url: "https://www.google.com/shopping/product/1",
+              link: "https://ciceksepeti.com/fake-clone",
+              extractedPrice: 859,
+              currency: "TRY",
+              source: "Ciceksepeti",
+            },
+            {
+              title: "Apple AirPods Pro 2",
+              url: "https://www.google.com/shopping/product/2",
+              link: "https://hepsiburada.com/airpods-pro-2",
+              extractedPrice: 14900,
+              currency: "TRY",
+              source: "Hepsiburada",
+            },
+          ]),
+          searchGoogle: vi.fn().mockResolvedValue([]),
+        },
+        wiroClient,
+      },
+      { maxCompetitors: 5 },
+    );
+
+    expect(result.primaryReviews).toEqual([
+      "Aktif gürültü engelleme mükemmel çalışıyor.",
+    ]);
+    expect(result.primaryQuestions).toEqual(["MagSafe şarj kutusu dahil mi?"]);
+    expect(result.competitors.map((c) => c.price)).toEqual([14900]);
+    expect(result.verifiedSourceUrls).not.toContain(
+      "https://ciceksepeti.com/fake-clone",
+    );
   });
 });

@@ -300,6 +300,12 @@ export async function runSalesKitPipeline(
     const intelPromise = analyzeFn({
       product: acquisition.product,
       competitors: acquisition.competitors,
+      ...(acquisition.primaryReviews !== undefined
+        ? { primaryReviews: acquisition.primaryReviews }
+        : {}),
+      ...(acquisition.primaryQuestions !== undefined
+        ? { primaryQuestions: acquisition.primaryQuestions }
+        : {}),
       wiro: wiroClient,
     });
 

@@ -1,7 +1,7 @@
 import { createFalClient } from "@fal-ai/client";
 import type { MediaStatus } from "@/types/sales-kit";
 
-export const DEFAULT_IMAGE_MODEL = "openai/gpt-image-2/edit";
+export const DEFAULT_IMAGE_MODEL = "fal-ai/nano-banana-2/edit";
 export const DEFAULT_VIDEO_MODEL = "minimax/h3-max-turbo/image-to-video";
 
 export type FalErrorCode =

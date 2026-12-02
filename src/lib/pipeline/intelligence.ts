@@ -107,25 +107,66 @@ type InsightKind = "praise" | "complaint" | "faq";
 
 const INSIGHT_INSTRUCTIONS: Record<InsightKind, string> = {
   praise:
-    'Extract recurring customer praises/strengths from the competitor reviews. Set category to "praise".',
+    'Extract recurring customer praises/strengths from the competitor and primary product reviews. Set category to "praise". Write all insight "text" summaries in natural Turkish (Türkçe), while keeping verbatim "evidence" quotes in their original language.',
   complaint:
-    'Extract recurring customer complaints/pain points from the competitor reviews. Set category to "complaint".',
-  faq: 'Extract the most frequent customer questions from the competitor Q&A entries. Set category to "faq".',
+    'Extract recurring customer complaints/pain points from the competitor and primary product reviews. Set category to "complaint". Write all insight "text" summaries in natural Turkish (Türkçe), while keeping verbatim "evidence" quotes in their original language.',
+  faq: 'Extract the most frequent customer questions from the competitor and primary product Q&A entries. Set category to "faq". Write all insight "text" summaries in natural Turkish (Türkçe), while keeping verbatim "evidence" quotes in their original language.',
 };
+
+export interface PrimarySourceInput {
+  sourceUrl: string;
+  reviews?: string[];
+  questions?: string[];
+}
+
+function buildInsightSources(
+  field: "reviews" | "questions",
+  competitors: CompetitorListing[],
+  primarySource?: PrimarySourceInput,
+): Array<{ sourceUrl: string; items: string[] }> {
+  const sources: Array<{ sourceUrl: string; items: string[] }> = [];
+  const primaryItems =
+    field === "questions" ? primarySource?.questions : primarySource?.reviews;
+
+  if (primarySource?.sourceUrl && primaryItems && primaryItems.length > 0) {
+    sources.push({
+      sourceUrl: primarySource.sourceUrl,
+      items: primaryItems,
+    });
+  }
+
+  for (const competitor of competitors) {
+    const items = competitor[field];
+    if (items.length === 0) continue;
+    if (
+      primarySource?.sourceUrl &&
+      competitor.sourceUrl === primarySource.sourceUrl
+    ) {
+      continue;
+    }
+    sources.push({ sourceUrl: competitor.sourceUrl, items });
+  }
+
+  return sources;
+}
 
 async function extractInsights(
   kind: InsightKind,
   competitors: CompetitorListing[],
   wiro: WiroJsonRunner,
   product?: ProductIdentity,
+  primaryItems?: string[],
 ): Promise<InsightItem[]> {
   const field = kind === "faq" ? "questions" : "reviews";
-  const sources = competitors
-    .map((c) => ({
-      sourceUrl: c.sourceUrl,
-      items: c[field],
-    }))
-    .filter((entry) => entry.items.length > 0);
+  const primarySource: PrimarySourceInput | undefined = product?.sourceUrl
+    ? {
+        sourceUrl: product.sourceUrl,
+        ...(field === "questions"
+          ? { questions: primaryItems }
+          : { reviews: primaryItems }),
+      }
+    : undefined;
+  const sources = buildInsightSources(field, competitors, primarySource);
 
   if (sources.length === 0) {
     return [];
@@ -154,8 +195,9 @@ export async function analyzePraises(
   competitors: CompetitorListing[],
   wiro: WiroJsonRunner,
   product?: ProductIdentity,
+  primaryReviews?: string[],
 ): Promise<InsightItem[]> {
-  return extractInsights("praise", competitors, wiro, product);
+  return extractInsights("praise", competitors, wiro, product, primaryReviews);
 }
 
 /**
@@ -165,8 +207,15 @@ export async function analyzeComplaints(
   competitors: CompetitorListing[],
   wiro: WiroJsonRunner,
   product?: ProductIdentity,
+  primaryReviews?: string[],
 ): Promise<InsightItem[]> {
-  return extractInsights("complaint", competitors, wiro, product);
+  return extractInsights(
+    "complaint",
+    competitors,
+    wiro,
+    product,
+    primaryReviews,
+  );
 }
 
 /**
@@ -176,25 +225,42 @@ export async function extractFaqs(
   competitors: CompetitorListing[],
   wiro: WiroJsonRunner,
   product?: ProductIdentity,
+  primaryQuestions?: string[],
 ): Promise<InsightItem[]> {
-  return extractInsights("faq", competitors, wiro, product);
+  return extractInsights("faq", competitors, wiro, product, primaryQuestions);
 }
 
 function getEligibleSourceUrls(
   category: string,
   competitors: CompetitorListing[],
+  primarySource?: PrimarySourceInput,
 ): Set<string> {
+  const urls = new Set<string>();
   if (category === "faq") {
-    return new Set(
-      competitors.filter((c) => c.questions.length > 0).map((c) => c.sourceUrl),
-    );
+    for (const c of competitors) {
+      if (c.questions.length > 0) urls.add(c.sourceUrl);
+    }
+    if (primarySource?.questions && primarySource.questions.length > 0) {
+      urls.add(primarySource.sourceUrl);
+    }
+    return urls;
   }
   if (category === "praise" || category === "complaint") {
-    return new Set(
-      competitors.filter((c) => c.reviews.length > 0).map((c) => c.sourceUrl),
-    );
+    for (const c of competitors) {
+      if (c.reviews.length > 0) urls.add(c.sourceUrl);
+    }
+    if (primarySource?.reviews && primarySource.reviews.length > 0) {
+      urls.add(primarySource.sourceUrl);
+    }
+    return urls;
   }
-  return new Set(competitors.map((c) => c.sourceUrl));
+  for (const c of competitors) {
+    urls.add(c.sourceUrl);
+  }
+  if (primarySource?.sourceUrl) {
+    urls.add(primarySource.sourceUrl);
+  }
+  return urls;
 }
 
 function normalizeKnownSourceUrl(
@@ -217,11 +283,16 @@ function normalizeKnownSourceUrl(
 export function groundInsightsWithSources(
   insights: InsightItem[],
   competitors: CompetitorListing[],
+  primarySource?: PrimarySourceInput,
 ): InsightItem[] {
   const grounded: InsightItem[] = [];
 
   for (const insight of insights) {
-    const eligible = getEligibleSourceUrls(insight.category, competitors);
+    const eligible = getEligibleSourceUrls(
+      insight.category,
+      competitors,
+      primarySource,
+    );
     const validUrls = Array.from(
       new Set(
         insight.sourceUrls
@@ -267,6 +338,7 @@ export async function generateSalesCopy({
 }: GenerateSalesCopyInput): Promise<GeneratedCopy> {
   const prompt = [
     "Generate high-converting e-commerce sales copy as JSON matching { salesTitle, description, faqAnswers: [{ question, answer, sourceUrls }] }.",
+    "Write ALL output fields (salesTitle, description, faqAnswers) in natural, persuasive Turkish (Türkçe).",
     "Strictly ONLY state facts present in Product, Pricing, Praises, Complaints, and FAQs below. Never invent specs, warranty, price, or reviews.",
     faqs.length === 0
       ? "FAQs is empty, so you MUST return faqAnswers: []."
@@ -288,6 +360,8 @@ export async function generateSalesCopy({
 export interface RunIntelligencePipelineInput {
   product: ProductIdentity;
   competitors: CompetitorListing[];
+  primaryReviews?: string[];
+  primaryQuestions?: string[];
   wiro: WiroJsonRunner;
 }
 
@@ -333,6 +407,7 @@ async function tryRunSalesWorkflow(params: {
   product: ProductIdentity;
   pricing: PricingAnalysis;
   competitors: CompetitorListing[];
+  primarySource?: PrimarySourceInput;
   dataQuality: DataQuality;
   wiro: WiroJsonRunner;
 }): Promise<{
@@ -343,12 +418,16 @@ async function tryRunSalesWorkflow(params: {
 } | null> {
   if (!params.wiro.runWorkflow) return null;
 
-  const reviewsPayload = params.competitors
-    .map((c) => ({ sourceUrl: c.sourceUrl, items: c.reviews }))
-    .filter((entry) => entry.items.length > 0);
-  const questionsPayload = params.competitors
-    .map((c) => ({ sourceUrl: c.sourceUrl, items: c.questions }))
-    .filter((entry) => entry.items.length > 0);
+  const reviewsPayload = buildInsightSources(
+    "reviews",
+    params.competitors,
+    params.primarySource,
+  );
+  const questionsPayload = buildInsightSources(
+    "questions",
+    params.competitors,
+    params.primarySource,
+  );
 
   try {
     const outputs = await params.wiro.runWorkflow(WIRO_WORKFLOWS.sales, {
@@ -387,8 +466,15 @@ async function tryRunSalesWorkflow(params: {
 export async function runIntelligencePipeline({
   product,
   competitors,
+  primaryReviews,
+  primaryQuestions,
   wiro,
 }: RunIntelligencePipelineInput): Promise<IntelligencePipelineResult> {
+  const primarySource: PrimarySourceInput = {
+    sourceUrl: product.sourceUrl,
+    reviews: primaryReviews,
+    questions: primaryQuestions,
+  };
   const verifiedSourceCount = new Set([
     product.sourceUrl,
     ...competitors.map((c) => c.sourceUrl),
@@ -396,14 +482,12 @@ export async function runIntelligencePipeline({
   const pricedCount = competitors.filter(
     (c) => typeof c.price === "number" && Number.isFinite(c.price) && c.price >= 0,
   ).length;
-  const reviewCount = competitors.reduce(
-    (sum, c) => sum + c.reviews.length,
-    0,
-  );
-  const questionCount = competitors.reduce(
-    (sum, c) => sum + c.questions.length,
-    0,
-  );
+  const reviewCount =
+    (primaryReviews?.length ?? 0) +
+    competitors.reduce((sum, c) => sum + c.reviews.length, 0);
+  const questionCount =
+    (primaryQuestions?.length ?? 0) +
+    competitors.reduce((sum, c) => sum + c.questions.length, 0);
 
   const dataQuality: DataQuality = {
     verifiedSourceCount,
@@ -421,6 +505,7 @@ export async function runIntelligencePipeline({
           product,
           pricing,
           competitors,
+          primarySource,
           dataQuality,
           wiro,
         })
@@ -432,29 +517,42 @@ export async function runIntelligencePipeline({
   let rawCopy: GeneratedCopy;
 
   if (workflowResult) {
-    praises = groundInsightsWithSources(workflowResult.rawPraises, competitors);
+    praises = groundInsightsWithSources(
+      workflowResult.rawPraises,
+      competitors,
+      primarySource,
+    );
     complaints = groundInsightsWithSources(
       workflowResult.rawComplaints,
       competitors,
+      primarySource,
     );
-    faqs = groundInsightsWithSources(workflowResult.rawFaqs, competitors);
+    faqs = groundInsightsWithSources(
+      workflowResult.rawFaqs,
+      competitors,
+      primarySource,
+    );
     rawCopy = workflowResult.rawCopy;
   } else {
     const [rawPraises, rawComplaints, rawFaqs] = await Promise.all([
       dataQuality.hasReviews
-        ? analyzePraises(competitors, wiro, product)
+        ? analyzePraises(competitors, wiro, product, primaryReviews)
         : Promise.resolve([]),
       dataQuality.hasReviews
-        ? analyzeComplaints(competitors, wiro, product)
+        ? analyzeComplaints(competitors, wiro, product, primaryReviews)
         : Promise.resolve([]),
       dataQuality.hasQuestions
-        ? extractFaqs(competitors, wiro, product)
+        ? extractFaqs(competitors, wiro, product, primaryQuestions)
         : Promise.resolve([]),
     ]);
 
-    praises = groundInsightsWithSources(rawPraises, competitors);
-    complaints = groundInsightsWithSources(rawComplaints, competitors);
-    faqs = groundInsightsWithSources(rawFaqs, competitors);
+    praises = groundInsightsWithSources(rawPraises, competitors, primarySource);
+    complaints = groundInsightsWithSources(
+      rawComplaints,
+      competitors,
+      primarySource,
+    );
+    faqs = groundInsightsWithSources(rawFaqs, competitors, primarySource);
 
     rawCopy = await generateSalesCopy({
       product,
@@ -468,7 +566,11 @@ export async function runIntelligencePipeline({
 
   const insights = [...praises, ...complaints, ...faqs];
 
-  const validFaqSources = getEligibleSourceUrls("faq", competitors);
+  const validFaqSources = getEligibleSourceUrls(
+    "faq",
+    competitors,
+    primarySource,
+  );
   const groundedFaqAnswers =
     faqs.length === 0
       ? []

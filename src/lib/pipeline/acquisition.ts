@@ -118,6 +118,8 @@ export interface AcquisitionResult {
   failedCompetitors: CompetitorScrapeFailure[];
   verifiedSourceUrls: string[];
   hasMinimumSources: boolean;
+  primaryReviews?: string[];
+  primaryQuestions?: string[];
   acquisitionMetrics?: AcquisitionMetrics;
 }
 
@@ -1465,6 +1467,36 @@ async function scrapeAndAnalyzeCompetitors(
   }
 }
 
+const MIN_OUTLIER_PRICE_RATIO = 0.35;
+const MAX_OUTLIER_PRICE_RATIO = 3.0;
+
+/**
+ * Filters out competitor listings whose numeric price is an extreme outlier
+ * relative to the primary product price (e.g., fake replicas < 0.35x or bundles > 3.0x).
+ */
+export function filterOutlierCompetitors(
+  competitors: CompetitorListing[],
+  product: ProductIdentity,
+): CompetitorListing[] {
+  const primaryPrice = parseNumericPrice(product.specs?.price);
+  if (primaryPrice === null || primaryPrice <= 0) {
+    return competitors;
+  }
+
+  const minPrice = primaryPrice * MIN_OUTLIER_PRICE_RATIO;
+  const maxPrice = primaryPrice * MAX_OUTLIER_PRICE_RATIO;
+
+  return competitors.filter((competitor) => {
+    if (
+      typeof competitor.price !== "number" ||
+      !Number.isFinite(competitor.price)
+    ) {
+      return true;
+    }
+    return competitor.price >= minPrice && competitor.price <= maxPrice;
+  });
+}
+
 export async function runAcquisition(
   sourceUrl: string,
   deps?: AcquisitionDeps,
@@ -1511,7 +1543,8 @@ export async function runAcquisition(
 
   // SD-14: Adaptive re-discovery if round 1 yields < 2 verified sellers
   if (
-    competitors.length < MIN_VERIFIED_SELLERS &&
+    filterOutlierCompetitors(competitors, product).length <
+      MIN_VERIFIED_SELLERS &&
     !options?.signal?.aborted &&
     Date.now() - startTime < ACQUISITION_DEADLINE_MS - 4_000
   ) {
@@ -1547,36 +1580,53 @@ export async function runAcquisition(
     }
   }
 
+  const filteredCompetitors = filterOutlierCompetitors(competitors, product);
+
   const verifiedSourceUrls = Array.from(
-    new Set([product.sourceUrl, ...competitors.map((c) => c.sourceUrl)]),
+    new Set([
+      product.sourceUrl,
+      ...filteredCompetitors.map((c) => c.sourceUrl),
+    ]),
   );
   const hasMinimumSources = verifiedSourceUrls.length >= 2;
 
   const productNetExtracted = extractReviewsAndFaqsFromNetworkJson(
     productPage.networkJson ?? [],
   );
+  const primaryReviews = Array.from(
+    new Set<string>([
+      ...(productPage.cleaned.extractedReviews ?? []),
+      ...productNetExtracted.reviews,
+    ]),
+  );
+  const primaryQuestions = Array.from(
+    new Set<string>([
+      ...(productPage.cleaned.extractedQuestions ?? []),
+      ...productNetExtracted.questions,
+    ]),
+  );
   const allReviews = new Set<string>([
-    ...(productPage.cleaned.extractedReviews ?? []),
-    ...productNetExtracted.reviews,
-    ...competitors.flatMap((c) => c.reviews),
+    ...primaryReviews,
+    ...filteredCompetitors.flatMap((c) => c.reviews),
   ]);
   const allQuestions = new Set<string>([
-    ...(productPage.cleaned.extractedQuestions ?? []),
-    ...productNetExtracted.questions,
-    ...competitors.flatMap((c) => c.questions),
+    ...primaryQuestions,
+    ...filteredCompetitors.flatMap((c) => c.questions),
   ]);
   const endCredits = scrapeClient?.getSpentCredits?.() ?? 0;
 
   return {
     product,
-    competitors,
+    competitors: filteredCompetitors,
     failedCompetitors,
     verifiedSourceUrls,
     hasMinimumSources,
+    primaryReviews,
+    primaryQuestions,
     acquisitionMetrics: {
       durationMs: Date.now() - startTime,
       totalCredits: Math.max(0, endCredits - startCredits),
-      sellerCount: competitors.length,
+      sellerCount: filteredCompetitors.length,
       reviewCount: allReviews.size,
       questionCount: allQuestions.size,
       recoveredFrom404: Boolean(productPage.recoveredFrom404),

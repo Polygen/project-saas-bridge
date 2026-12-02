@@ -282,7 +282,7 @@ describe("Wiro client", () => {
     });
   });
 
-  it("defaults to google/gemini-3-pro when no model, WIRO_MODEL, or WIRO_LLM_MODEL is set", async () => {
+  it("defaults to google/gemini-3-flash when no model, WIRO_MODEL, or WIRO_LLM_MODEL is set", async () => {
     const prevWiroModel = process.env.WIRO_MODEL;
     const prevModel = process.env.WIRO_LLM_MODEL;
     delete process.env.WIRO_MODEL;
@@ -302,7 +302,7 @@ describe("Wiro client", () => {
 
       await expect(client.generateText("ping")).resolves.toBe("ok");
       const [runUrl] = fetchFn.mock.calls[0];
-      expect(runUrl).toBe("https://api.wiro.ai/v1/Run/google/gemini-3-pro");
+      expect(runUrl).toBe("https://api.wiro.ai/v1/Run/google/gemini-3-flash");
     } finally {
       if (prevWiroModel !== undefined) process.env.WIRO_MODEL = prevWiroModel;
       if (prevModel !== undefined) process.env.WIRO_LLM_MODEL = prevModel;
@@ -312,7 +312,7 @@ describe("Wiro client", () => {
   it("supports WIRO_MODEL env override", async () => {
     const prevWiroModel = process.env.WIRO_MODEL;
     const prevLlmModel = process.env.WIRO_LLM_MODEL;
-    process.env.WIRO_MODEL = "google/gemini-3-flash";
+    process.env.WIRO_MODEL = "google/gemini-3-pro";
     process.env.WIRO_LLM_MODEL = "google/gemini-2.5-flash";
     try {
       const fetchFn = vi.fn().mockResolvedValueOnce(
@@ -329,7 +329,7 @@ describe("Wiro client", () => {
 
       await expect(client.generateText("ping")).resolves.toBe("ok");
       const [runUrl] = fetchFn.mock.calls[0];
-      expect(runUrl).toBe("https://api.wiro.ai/v1/Run/google/gemini-3-flash");
+      expect(runUrl).toBe("https://api.wiro.ai/v1/Run/google/gemini-3-pro");
     } finally {
       if (prevWiroModel === undefined) {
         delete process.env.WIRO_MODEL;
@@ -344,7 +344,7 @@ describe("Wiro client", () => {
     }
   });
 
-  it("sends systemInstructions, default thinkingLevel=low, and temperature=0.2 for google/gemini-3-pro", async () => {
+  it("sends systemInstructions, default thinkingLevel=minimal, and temperature=0.2 for google/gemini-3-flash", async () => {
     const fetchFn = vi.fn().mockResolvedValueOnce(
       new Response(JSON.stringify({ result: true, output: '{"ok":true}' }), {
         status: 200,
@@ -364,7 +364,7 @@ describe("Wiro client", () => {
     const [, runInit] = fetchFn.mock.calls[0];
     const body = JSON.parse(String(runInit?.body)) as Record<string, unknown>;
     expect(body.systemInstructions).toBe("Return JSON with key ok.");
-    expect(body.thinkingLevel).toBe("low");
+    expect(body.thinkingLevel).toBe("minimal");
     expect(body.temperature).toBe(0.2);
     expect(body.prompt).toBe("User request");
   });

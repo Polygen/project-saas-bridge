@@ -98,7 +98,7 @@ describe("createFalMediaClient", () => {
   });
 
   describe("generateImage", () => {
-    it("generates an image via sdk.subscribe using default openai/gpt-image-2/edit model and returns URL + requestId", async () => {
+    it("generates an image via sdk.subscribe using default fal-ai/nano-banana-2/edit model and returns URL + requestId", async () => {
       const sdk = createMockSdk();
       vi.mocked(sdk.subscribe).mockResolvedValueOnce({
         requestId: "img-req-1",
@@ -120,12 +120,13 @@ describe("createFalMediaClient", () => {
         timeoutMs: 30_000,
       });
 
-      expect(DEFAULT_IMAGE_MODEL).toBe("openai/gpt-image-2/edit");
+      expect(DEFAULT_IMAGE_MODEL).toBe("fal-ai/nano-banana-2/edit");
       expect(sdk.subscribe).toHaveBeenCalledWith(DEFAULT_IMAGE_MODEL, {
         input: {
           prompt: "Minimalist espresso machine on sunlit marble counter",
           image_urls: ["https://cdn.example.com/product.jpg"],
           output_format: "jpeg",
+          resolution: "1K",
         },
         timeout: 30_000,
       });
@@ -136,12 +137,12 @@ describe("createFalMediaClient", () => {
       });
     });
 
-    it("supports nano-banana models with image_urls, jpeg output_format, and 1K resolution", async () => {
-      process.env.FAL_IMAGE_MODEL = "fal-ai/nano-banana-2/edit";
+    it("supports openai/gpt-image-2/edit models with image_urls and jpeg output_format", async () => {
+      process.env.FAL_IMAGE_MODEL = "openai/gpt-image-2/edit";
       const sdk = createMockSdk();
       vi.mocked(sdk.subscribe).mockResolvedValueOnce({
-        requestId: "img-nano",
-        data: { images: [{ url: "https://fal.media/files/nano.jpg" }] },
+        requestId: "img-gpt",
+        data: { images: [{ url: "https://fal.media/files/gpt.jpg" }] },
       });
 
       const client = createFalMediaClient({ sdk });
@@ -150,12 +151,11 @@ describe("createFalMediaClient", () => {
         imageUrl: "https://cdn.example.com/product.jpg",
       });
 
-      expect(sdk.subscribe).toHaveBeenCalledWith("fal-ai/nano-banana-2/edit", {
+      expect(sdk.subscribe).toHaveBeenCalledWith("openai/gpt-image-2/edit", {
         input: {
           prompt: "Product on oak desk",
           image_urls: ["https://cdn.example.com/product.jpg"],
           output_format: "jpeg",
-          resolution: "1K",
         },
         timeout: undefined,
       });

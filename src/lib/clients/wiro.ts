@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import type { z } from "zod";
 
 const DEFAULT_BASE_URL = "https://api.wiro.ai";
-const DEFAULT_MODEL = "google/gemini-3-pro";
+const DEFAULT_MODEL = "google/gemini-3-flash";
 const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_POLL_INTERVAL_MS = 1_000;
 const MAX_POLL_ATTEMPTS = 120;
@@ -624,7 +624,7 @@ export function createWiroClient(
 
     const payload: Record<string, unknown> = {
       prompt: effectivePrompt,
-      thinkingLevel: options.thinkingLevel ?? "low",
+      thinkingLevel: options.thinkingLevel ?? "minimal",
       temperature: options.temperature ?? 0.2,
       ...(options.systemPrompt
         ? { systemInstructions: options.systemPrompt }

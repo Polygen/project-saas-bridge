@@ -557,4 +557,100 @@ describe("runIntelligencePipeline", () => {
     expect(result.copy.salesTitle).toBe("Fallback Title");
     expect(result.insights).toHaveLength(1);
   });
+
+  it("includes primaryReviews and primaryQuestions as eligible grounded sources when competitors lack reviews/questions", async () => {
+    const competitors: CompetitorListing[] = [
+      makeCompetitor({
+        sourceUrl: "https://comp-a.com/1",
+        reviews: [],
+        questions: [],
+      }),
+    ];
+
+    const generateJson = vi
+      .fn()
+      .mockResolvedValueOnce([
+        {
+          text: "Gürültü engelleme çok başarılı",
+          category: "praise",
+          count: 1,
+          sourceUrls: [baseProduct.sourceUrl],
+          evidence: ["ANC performansı harika"],
+        },
+      ])
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([
+        {
+          text: "Kutu içeriği soruluyor",
+          category: "faq",
+          count: 1,
+          sourceUrls: [baseProduct.sourceUrl],
+          evidence: ["Şarj kablosu çıkıyor mu?"],
+        },
+      ])
+      .mockResolvedValueOnce({
+        salesTitle: "Akıllı Kahve Makinesi Pro - Üstün Performans",
+        description: "Müşterilerin övdüğü yüksek kaliteli deneyim.",
+        faqAnswers: [
+          {
+            question: "Şarj kablosu çıkıyor mu?",
+            answer: "Evet, kutu içeriğinde yer alır.",
+            sourceUrls: [baseProduct.sourceUrl],
+          },
+        ],
+      });
+
+    const result = await runIntelligencePipeline({
+      product: baseProduct,
+      competitors,
+      primaryReviews: ["ANC performansı harika"],
+      primaryQuestions: ["Şarj kablosu çıkıyor mu?"],
+      wiro: { generateJson },
+    });
+
+    expect(result.dataQuality.hasReviews).toBe(true);
+    expect(result.dataQuality.hasQuestions).toBe(true);
+    expect(result.insights).toHaveLength(2);
+    expect(result.insights[0]?.sourceUrls).toEqual([baseProduct.sourceUrl]);
+    expect(result.insights[1]?.sourceUrls).toEqual([baseProduct.sourceUrl]);
+    expect(result.copy.faqAnswers).toHaveLength(1);
+    expect(result.copy.faqAnswers[0]?.sourceUrls).toEqual([
+      baseProduct.sourceUrl,
+    ]);
+  });
+
+  it("instructs Turkish (Türkçe) output in insight prompts and generateSalesCopy", async () => {
+    const generateJson = vi
+      .fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce({
+        salesTitle: "Başlık",
+        description: "Açıklama",
+        faqAnswers: [],
+      });
+
+    await analyzePraises([makeCompetitor()], { generateJson }, baseProduct);
+    await generateSalesCopy({
+      product: baseProduct,
+      pricing: {
+        minPrice: 2000,
+        maxPrice: 3000,
+        medianPrice: 2500,
+        currency: "TRY",
+        marketPosition: "mid-market",
+        sourceUrls: ["https://competitor-a.com/item-1"],
+      },
+      praises: [],
+      complaints: [],
+      faqs: [],
+      wiro: { generateJson },
+    });
+
+    const insightPrompt = generateJson.mock.calls[0]?.[0] as string;
+    const copyPrompt = generateJson.mock.calls[1]?.[0] as string;
+    expect(insightPrompt).toContain("Türkçe");
+    expect(copyPrompt).toContain(
+      "Write ALL output fields (salesTitle, description, faqAnswers) in natural, persuasive Turkish (Türkçe).",
+    );
+  });
 });
