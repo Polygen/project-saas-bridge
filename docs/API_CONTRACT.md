@@ -15,6 +15,13 @@ Source of truth for schemas and types: [`src/lib/schemas/sales-kit.ts`](../src/l
   ```
 - **Signed Media URLs:** Storage bucket `sales-kits` is private. Read endpoints (`GET /api/kits/[id]`, `GET /api/public/kits/[token]`) generate fresh short-lived signed URLs (`3600s` TTL) on every request. Do **not** cache signed URLs long-term; re-fetch the kit if a URL expires.
 
+### V2 Pipeline Notes
+
+- **Adaptive Acquisition & Discovery:** Uses adaptive Scrape.do rendering/extraction paired with Google Shopping/Search discovery to locate and verify product and competitor sources.
+- **Default Media Models:** Lifestyle image editing defaults to `fal-ai/nano-banana-2/edit` and image-to-video generation defaults to `minimax/h3-max-turbo/image-to-video`.
+- **Wiro Workflows:** Supports Wiro workflow execution alongside the standard pipeline.
+- **Backwards Compatibility:** All existing API routes, request/response envelopes, and `SalesKit` / `PublicSalesKit` schemas remain 100% backwards-compatible.
+
 ---
 
 ## 1. Auth — `POST /api/auth/anonymous`

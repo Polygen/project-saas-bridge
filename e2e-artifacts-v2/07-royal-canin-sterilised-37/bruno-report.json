@@ -1,0 +1,1600 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:38:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "79003126-e471-4670-a1c0-1207db8788f1",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 770,
+          "duration": 770,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "S6FYApWTq7WtV90NaVXqy"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "SCR1wrbIMf99_cQGbpqA4"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "uiCIuc6ZTgHcOrk1UN0n1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.027378889,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:18 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:18.77945+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 780,
+          "duration": 780,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "s6muOlKJc_wqzl_q4HbbL"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "PXiMghIyz3ezsuLxvkQGE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.950840811,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:19.063161+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 330,
+          "duration": 330,
+          "size": 519
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "gXICYk-Dx26h-yKO5Ysz5"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.500925981,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:19.422227+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 1157,
+          "duration": 1157,
+          "size": 538
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "D4-gs64QuMp_Z88q9-2_r"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.340964168,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:32 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:19.422227+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 1942,
+          "duration": 1942,
+          "size": 538
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "IcSP3-uzL5zIneRFT94DY"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.131160127,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:34.950417+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 369,
+          "duration": 369,
+          "size": 3449
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Gr2FwqooePi5Bwulwbw4a"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.562366012,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:34.950417+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 955,
+          "duration": 955,
+          "size": 3449
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "lS1eiC9Yl9ByFa31XhLzw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.133246711,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:34.950417+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 340,
+          "duration": 340,
+          "size": 3449
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "9t7T4F49ttJY2hvQqRm8G"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.512714515,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:34.950417+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 613,
+          "duration": 613,
+          "size": 3449
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "3ctVYtImM8glNXPyS5y-F"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.795350802,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 395,
+                  "title": "Trendyol'da En Çok Satan Pet Shop Ürünleri (Aralık 2026) | Pazarbaz",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+                "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:59.915516+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 388,
+          "duration": 388,
+          "size": 3899
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "8zqjmjKIFUS89efUpGAlb"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.561596475,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "processing",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 395,
+                  "title": "Trendyol'da En Çok Satan Pet Shop Ürünleri (Aralık 2026) | Pazarbaz",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+                "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:38:59.915516+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 240,
+          "duration": 240,
+          "size": 3899
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Ul1WAxpOhoq8wo-Cv246A"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.399637677,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "ready",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Kedi Pet Shop Ürünleri ve Malzemeleri - Güvenli Alışveriş",
+                "description": "Kedinizin tüm ihtiyaçları için geniş ürün yelpazesi. Kedi maması, kedi kumu, kedi tuvaleti, konserve ve ödül mamaları, vitaminler, ek besinler ve kedi oyuncakları kategorilerinde aradığınız her şeyi bulabilirsiniz. Ayrıca bakım ve temizlik ürünleri, mama ve su kapları, kedi tarakları, tırmalama tahtaları, tasmalar, taşıma ekipmanları, kedi evleri, yatakları ve güvenlik kapıları mevcuttur. 256bit SSL ile %100 güvenli ödeme imkanıyla alışverişinizi tamamlayın."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4?[REDACTED]",
+                "videoPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368d-1bfd-7493-b364-787c1062d6e1",
+                "videoPosterPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 395,
+                "minPrice": 395,
+                "sourceUrls": [
+                  "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+                ],
+                "medianPrice": 395,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 395,
+                  "title": "Trendyol'da En Çok Satan Pet Shop Ürünleri (Aralık 2026) | Pazarbaz",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/",
+                  "variantMatch": false
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+                "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:39:38.185008+00:00"
+          },
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264",
+          "responseTime": 26513,
+          "duration": 26513,
+          "size": 6937
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "AKrxU0p07wZ4N7YnpVLO4"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "-QFcunAUNA7PnBxtqQEWh"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "OWoO3oJQDFPs1xIzVkvUa"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "pu1VgsTHy7RULW0c5Kb6a"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "BaiYRDSqrFzJnbIroIfnA"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "8ePZW8LE6FPEkVNmIv0YC"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "m36OqCl0paJMoKCenL9hl"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "Sa8VGNTt4JCx0kAJhPme8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 26.667180547,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:39 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+            "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+            "title": "www.petlebi.com",
+            "status": "ready",
+            "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Kedi Pet Shop Ürünleri ve Malzemeleri - Güvenli Alışveriş",
+                "description": "Kedinizin tüm ihtiyaçları için geniş ürün yelpazesi. Kedi maması, kedi kumu, kedi tuvaleti, konserve ve ödül mamaları, vitaminler, ek besinler ve kedi oyuncakları kategorilerinde aradığınız her şeyi bulabilirsiniz. Ayrıca bakım ve temizlik ürünleri, mama ve su kapları, kedi tarakları, tırmalama tahtaları, tasmalar, taşıma ekipmanları, kedi evleri, yatakları ve güvenlik kapıları mevcuttur. 256bit SSL ile %100 güvenli ödeme imkanıyla alışverişinizi tamamlayın."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4?[REDACTED]",
+                "videoPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368d-1bfd-7493-b364-787c1062d6e1",
+                "videoPosterPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 395,
+                "minPrice": 395,
+                "sourceUrls": [
+                  "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+                ],
+                "medianPrice": 395,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+                "brand": null,
+                "specs": {
+                  "page_type": "Category Listing / Pet Shop",
+                  "primary_animal": "Kedi (Cat)",
+                  "tertiary_animal": "Akvaryum (Fish)",
+                  "payment_security": "256bit SSL %100 Güvenli Ödeme",
+                  "secondary_animal": "Köpek (Dog)"
+                },
+                "category": "Kedi Ürünleri",
+                "variants": [
+                  "Kedi Maması",
+                  "Kedi Kumu",
+                  "Kedi Tuvaleti",
+                  "Kedi Konserve Maması",
+                  "Kedi Ödül Maması",
+                  "Vitaminler ve Ek Besinler",
+                  "Kedi Oyuncağı",
+                  "Bakım ve Temizlik",
+                  "Kedi Mama ve Su Kabı",
+                  "Kedi Tarağı ve Fırçası",
+                  "Tırmalama Tahtası",
+                  "Kedi Tasması",
+                  "Kedi Taşıma Ekipmanları",
+                  "Kedi Evleri ve Yatakları",
+                  "Kedi Kapıları ve Güvenlik"
+                ],
+                "imageUrls": [
+                  "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+                  "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+                  "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+                ],
+                "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 395,
+                  "title": "Trendyol'da En Çok Satan Pet Shop Ürünleri (Aralık 2026) | Pazarbaz",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/",
+                  "variantMatch": false
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+                "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+              ]
+            },
+            "created_at": "2026-12-02T11:38:18.77945+00:00",
+            "updated_at": "2026-12-02T11:39:38.185008+00:00"
+          },
+          "url": "http://localhost/api/public/kits/f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+          "responseTime": 574,
+          "duration": 574,
+          "size": 6871
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "UAYqGj6H7yoT9_5_-dr1v"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "XeitZX7ssDhAnJvXD3VvD"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "FhPm62-ieaFKI9chhoYWx"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.728306333,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-fa73fc2b-c851-4b84-af54-2260a05f5264.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:39:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_302996_CHARS]",
+          "url": "http://localhost/api/kits/fa73fc2b-c851-4b84-af54-2260a05f5264/pdf",
+          "responseTime": 2281,
+          "duration": 2281,
+          "size": 319330
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 595 to be above 10000",
+            "uid": "bPQWG-heqxD7TgIPwbIiT"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "FPrh9RFnbKn-RoHAp6R8H"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "31NSXakPLbrluMhow3ou8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 2.389618934,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:39:42 GMT",
+            "content-type": "video/mp4",
+            "content-length": "6326758",
+            "connection": "close",
+            "cf-ray": "a63a0d76affec259-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"1c360b71321b37a9414ae0ac9a9c5fb5\"",
+            "expires": "Wed, 02 Dec 2026 12:39:42 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:39:38 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368d-a631-7037-b117-59a99cc5bd8b",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_6014308_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4?[REDACTED]",
+          "responseTime": 9485,
+          "duration": 9485,
+          "size": 6326758
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "an5htPyPVbL4i_BhBW5Lt"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "jllKruRWcTIsLGhNIUxUW"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 10.512520912,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 15,
+      "passedRequests": 13,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 30,
+      "passedTests": 28,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

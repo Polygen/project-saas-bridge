@@ -1,8 +1,8 @@
 import { createFalClient } from "@fal-ai/client";
 import type { MediaStatus } from "@/types/sales-kit";
 
-export const DEFAULT_IMAGE_MODEL = "fal-ai/flux/dev/image-to-image";
-export const DEFAULT_VIDEO_MODEL = "fal-ai/ltx-video/image-to-video";
+export const DEFAULT_IMAGE_MODEL = "fal-ai/nano-banana-2/edit";
+export const DEFAULT_VIDEO_MODEL = "minimax/h3-max-turbo/image-to-video";
 
 export type FalErrorCode =
   | "MISSING_API_KEY"
@@ -203,6 +203,12 @@ function buildVideoInput(
     prompt,
     image_url: imageUrl,
   };
+  if (model.includes("minimax/h3")) {
+    input.duration = duration;
+    input.resolution = "768P";
+    input.prompt_expansion_mode = "disabled";
+    return input;
+  }
   if (model.includes("ltx-video")) {
     input.num_inference_steps = 24;
     input.guidance_scale = 3;
@@ -216,6 +222,14 @@ function buildImageInput(
   model: string,
   params: { prompt: string; imageUrl?: string; strength?: number },
 ): Record<string, unknown> {
+  if (model.includes("nano-banana") || model.includes("seedream")) {
+    return {
+      prompt: params.prompt,
+      ...(params.imageUrl ? { image_urls: [params.imageUrl] } : {}),
+      output_format: "jpeg",
+      resolution: "1K",
+    };
+  }
   const input: Record<string, unknown> = { prompt: params.prompt };
   if (params.imageUrl) {
     input.image_url = params.imageUrl;

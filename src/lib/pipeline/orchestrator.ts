@@ -21,8 +21,10 @@ import {
   type RunIntelligencePipelineInput,
 } from "@/lib/pipeline/intelligence";
 import {
+  creativeQcResultSchema,
   mediaPromptsSchema,
   runMediaPipeline,
+  type CreativeQcRunner,
   type RunMediaPipelineOptions,
   type StorageClientLike,
   type WiroPromptRunner,
@@ -35,6 +37,7 @@ import type {
 } from "@/types/sales-kit";
 
 const MAX_ERROR_LENGTH = 500;
+const DEFAULT_PIPELINE_DEADLINE_MS = 150_000;
 
 const SECRET_ENV_KEYS = [
   "WIRO_API_KEY",
@@ -91,6 +94,7 @@ export interface RunPipelineInput {
   sourceUrl: string;
   acquisitionOptions?: AcquisitionOptions;
   awaitVideo?: boolean;
+  deadlineMs?: number;
 }
 
 export interface OrchestratorDeps {
@@ -133,6 +137,14 @@ export async function runSalesKitPipeline(
     options?: UpdateSalesKitStageOptions,
   ) => persistStage(input.kitId, stage, options, deps?.supabase);
 
+  const deadlineMs = input.deadlineMs ?? DEFAULT_PIPELINE_DEADLINE_MS;
+  const pipelineController = new AbortController();
+  const pipelineTimer = setTimeout(() => {
+    pipelineController.abort(
+      new Error(`Pipeline deadline of ${deadlineMs}ms exceeded`),
+    );
+  }, deadlineMs);
+
   try {
     await persist("queued", {
       status: "processing",
@@ -156,10 +168,37 @@ export async function runSalesKitPipeline(
     const wiroPromptRunner: WiroPromptRunner = async ({
       systemPrompt,
       userPrompt,
+      referenceImageUrl,
     }) =>
       wiroClient.generateJson(userPrompt, mediaPromptsSchema, {
         systemPrompt,
+        ...(referenceImageUrl ? { inputAll: [referenceImageUrl] } : {}),
+        signal: pipelineController.signal,
       });
+
+    const creativeQc: CreativeQcRunner = async ({
+      product,
+      referenceImageUrl,
+      generatedImageUrl,
+    }) => {
+      const qcPrompt = [
+        `Product: ${product.name}`,
+        product.brand ? `Brand: ${product.brand}` : null,
+        product.category ? `Category: ${product.category}` : null,
+        "Compare the reference product photo (first image) with the generated lifestyle photo (second image).",
+        "Check whether the product's shape, proportions, logos, buttons, colors, or physical features are deformed, distorted, or replaced with misleading/hallucinated features.",
+        'Return ONLY a JSON object with keys: "passed" (boolean), "deformationDetected" (boolean), "misleadingFeatureDetected" (boolean), "issues" (array of strings).',
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      return wiroClient.generateJson(qcPrompt, creativeQcResultSchema, {
+        systemPrompt:
+          "You are a strict e-commerce visual quality control inspector. Return ONLY JSON.",
+        inputAll: [referenceImageUrl, generatedImageUrl],
+        signal: pipelineController.signal,
+      });
+    };
 
     let mediaPromise: Promise<MediaAssets> | null = null;
     const startMediaPipeline = (product: ProductIdentity): Promise<MediaAssets> => {
@@ -174,6 +213,7 @@ export async function runSalesKitPipeline(
             falClient,
             supabase: deps?.supabase as unknown as StorageClientLike | undefined,
             awaitVideo: input.awaitVideo,
+            creativeQc,
           });
         })();
         // Prevent unhandled rejection if acquisition fails before Promise.allSettled runs.
@@ -185,26 +225,60 @@ export async function runSalesKitPipeline(
     let productIdentifiedPersist: Promise<unknown> | null = null;
     const userOnProductIdentified = input.acquisitionOptions?.onProductIdentified;
 
-    const acquisition = await acquireFn(
-      input.sourceUrl,
-      { scrapeClient, wiroClient },
-      {
-        ...input.acquisitionOptions,
-        onProductIdentified: (product) => {
-          userOnProductIdentified?.(product);
-          startMediaPipeline(product);
-          productIdentifiedPersist = persist("acquiring", {
-            status: "processing",
-            payloadPatch: {
-              product,
-              progress: 35,
-              stageMessage:
-                "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı",
-            },
-          }).catch(() => {});
-        },
-      },
+    const acquisitionTimeoutMs = Math.min(
+      55_000,
+      Math.floor(deadlineMs * 0.45),
     );
+    const acquisitionController = new AbortController();
+    const onPipelineAbort = () =>
+      acquisitionController.abort(pipelineController.signal.reason);
+    pipelineController.signal.addEventListener("abort", onPipelineAbort, {
+      once: true,
+    });
+    const callerSignal = input.acquisitionOptions?.signal;
+    const onCallerAbort = () =>
+      acquisitionController.abort(callerSignal?.reason);
+    if (callerSignal) {
+      if (callerSignal.aborted) {
+        acquisitionController.abort(callerSignal.reason);
+      } else {
+        callerSignal.addEventListener("abort", onCallerAbort, { once: true });
+      }
+    }
+    const acquisitionTimer = setTimeout(() => {
+      acquisitionController.abort(
+        new Error(`Acquisition stage timed out after ${acquisitionTimeoutMs}ms`),
+      );
+    }, acquisitionTimeoutMs);
+
+    let acquisition: AcquisitionResult;
+    try {
+      acquisition = await acquireFn(
+        input.sourceUrl,
+        { scrapeClient, wiroClient },
+        {
+          ...input.acquisitionOptions,
+          signal: acquisitionController.signal,
+          onProductIdentified: (product) => {
+            userOnProductIdentified?.(product);
+            startMediaPipeline(product);
+            productIdentifiedPersist = persist("acquiring", {
+              status: "processing",
+              payloadPatch: {
+                product,
+                progress: 35,
+                stageMessage:
+                  "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı",
+              },
+            }).catch(() => {});
+          },
+        },
+      );
+    } finally {
+      clearTimeout(acquisitionTimer);
+      pipelineController.signal.removeEventListener("abort", onPipelineAbort);
+      callerSignal?.removeEventListener("abort", onCallerAbort);
+    }
 
     const activeMediaPromise = startMediaPipeline(acquisition.product);
 
@@ -291,5 +365,7 @@ export async function runSalesKitPipeline(
         stageMessage: "İşlem başarısız oldu",
       },
     });
+  } finally {
+    clearTimeout(pipelineTimer);
   }
 }

@@ -1,0 +1,96 @@
+{
+  "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+  "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+  "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+  "title": "www.amazon.com.tr",
+  "status": "ready",
+  "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+      "description": "Oral-B Pro3-3500 şarj edilebilir diş fırçası ile profesyonel temizlik deneyimini keşfedin. Yetişkinler için tasarlanan bu cihaz, 360° diş eti basınç kontrolü özelliği sayesinde diş etlerinizi korurken, yuvarlak başlık yapısı ve orta sertlikteki fırçasıyla etkili temizlik sunar. Lityum İyon batarya ile güçlendirilen bu model, 4 farklı fırçalama modu ve entegre zamanlayıcı özelliği ile ağız bakım rutininizi optimize eder. Paket içeriğinde bir adet beyaz renkli diş fırçası ve pratik kullanım için bir adet seyahat kabı bulunmaktadır."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4?[REDACTED]",
+      "videoPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a23690-7629-7310-b7bb-da64cda0292f",
+      "videoPosterPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "B09DGPF71X",
+      "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+      "brand": "Oral-B",
+      "specs": {
+        "Renk": "Beyaz",
+        "Boyutlar": "24.8 x 17 x 9.4 cm",
+        "Pil Tipi": "Lityum İyon",
+        "Ağırlık": "557.5 gram",
+        "Başlık Şekli": "Yuvarlak",
+        "Güç Kaynağı": "Batarya Enerjili",
+        "Yaş Aralığı": "Yetişkin",
+        "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+        "Ürün Sertliği": "Orta",
+        "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+        "Fırçalama Modu Sayısı": "4"
+      },
+      "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+      "variants": [
+        "Açık Pembe",
+        "Mavi",
+        "Siyah",
+        "Jet Beyazı"
+      ],
+      "imageUrls": [
+        "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+        "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+        "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+        "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+        "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+        "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+      ],
+      "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": false,
+      "verifiedSourceCount": 1
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:42:02.608116+00:00",
+  "updated_at": "2026-12-02T11:43:05.267466+00:00"
+}

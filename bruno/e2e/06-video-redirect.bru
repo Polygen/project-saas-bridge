@@ -20,13 +20,19 @@ tests {
     expect([200, 302]).to.include(res.getStatus());
   });
 
-  test("redirects to Supabase Storage video URL with video/mp4", function () {
+  test("redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)", function () {
     if (res.getStatus() === 302) {
       const location = String(res.getHeader("location") || "");
       expect(location).to.include("http");
     } else {
       const contentType = String(res.getHeader("content-type") || "");
       expect(contentType).to.include("video/mp4");
+
+      const body = res.getBody();
+      const sizeBytes = Buffer.isBuffer(body)
+        ? body.length
+        : Buffer.byteLength(String(body || ""), "utf8");
+      expect(sizeBytes).to.be.above(50000);
     }
   });
 }

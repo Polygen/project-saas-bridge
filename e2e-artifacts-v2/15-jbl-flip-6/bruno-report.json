@@ -1,0 +1,1742 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 241,
+          "duration": 241,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "A58R5batKSjRrAsP-GaH5"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "Zfbv8IYOfSwDKJlYSQ_wg"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "FhnkdJ1NUSxVB7r_MXhwn"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.522491322,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:02.586164+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 171,
+          "duration": 171,
+          "size": 485
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "1iOeurqTEslxY6PfwbJBt"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "xco_AYQKTotN7hW1tcq--"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.346468112,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:02.83599+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 189,
+          "duration": 189,
+          "size": 497
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "aE895R7479WltqhCsKVfy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.362158357,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:08 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 488,
+          "duration": 488,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "O8FvWSjDed_rVzDSyz0zV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.663578924,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 317,
+          "duration": 317,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "3egOpM3DkloJ8ryHrO280"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.505662671,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 421,
+          "duration": 421,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "3xZxvELqZ8_aUqLhLkKmm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.605922273,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 750,
+          "duration": 750,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "uglkQ9TQqx9Zt5f7vA6V3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.93902674,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 264,
+          "duration": 264,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "kvcqqi4f5JKiZkRzJAVch"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.449171381,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 444,
+          "duration": 444,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "IgvlY7C3BQnG3sLGhB4fz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.608820553,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 443,
+          "duration": 443,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "bYKPxK4qlnDUhJ7adQKDc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.63321832,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:48 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 459,
+          "duration": 459,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "avhABf-sZyHMBVoYhIqSf"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.635312034,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 441,
+          "duration": 441,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UC1ZGpMNNIpEC9Fe45xgz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.603876519,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 163,
+          "duration": 163,
+          "size": 517
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "RRLvgb0Nx6yO-__74Jkuc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.309228696,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "JBLFLIP6BLKEU",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Garanti": "24 Ay",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Hoparlör Gücü": "20 W",
+                  "Koruma Sınıfı": "IP67",
+                  "Suya/Tere Dayanıklılık": "Var"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:43:03.930049+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 408,
+          "duration": 408,
+          "size": 2621
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "x9znlMf4lP-Ae9vWpdW9O"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.580350786,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:09 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "JBLFLIP6BLKEU",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Garanti": "24 Ay",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Hoparlör Gücü": "20 W",
+                  "Koruma Sınıfı": "IP67",
+                  "Suya/Tere Dayanıklılık": "Var"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:43:03.930049+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 218,
+          "duration": 218,
+          "size": 2621
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "FRr1e3HopkXsQ39t-8c4r"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.381339599,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
+                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
+              },
+              "error": null,
+              "stage": "generating_media",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "JBLFLIP6BLKEU",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Garanti": "24 Ay",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Hoparlör Gücü": "20 W",
+                  "Koruma Sınıfı": "IP67",
+                  "Suya/Tere Dayanıklılık": "Var"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "insights": [],
+              "progress": 80,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış metni hazır, medya tamamlanıyor",
+              "verifiedSourceUrls": [
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:43:15.472985+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 1936,
+          "duration": 1936,
+          "size": 3443
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "QVH-u7ZZQt5cRqL4xjrFj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.093650964,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "ready",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
+                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
+              },
+              "error": null,
+              "media": {
+                "status": "failed",
+                "lifestyleImageUrl": null,
+                "videoPosterUrl": null,
+                "videoUrl": null
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "JBLFLIP6BLKEU",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Garanti": "24 Ay",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Hoparlör Gücü": "20 W",
+                  "Koruma Sınıfı": "IP67",
+                  "Suya/Tere Dayanıklılık": "Var"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "mediaError": "fal.ai image generation failed: ",
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:43:17.235891+00:00"
+          },
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "responseTime": 967,
+          "duration": 967,
+          "size": 3545
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "ONYiAcFgqji1z9X94WHRI"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "fail",
+            "error": "expected 'failed' to equal 'ready'",
+            "uid": "AjQovGS_N-3Od6seC45Od"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Yd2XOpfv7ZQuXY4XnabCZ"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "QpQaL5mi3-FlghP6aESZM"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "ABoez0zUdBk5ODdW0XKge"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "cZWfUULsXmmLRE3Fsz9xi"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "V9J6jKvfjZWHkPOfds8LT"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "uhA8z7R4Xx-mD6QI2oInT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.118760721,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "title": "www.vatanbilgisayar.com",
+            "status": "ready",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
+                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
+              },
+              "error": null,
+              "media": {
+                "status": "failed",
+                "lifestyleImageUrl": null,
+                "videoPosterUrl": null,
+                "videoUrl": null
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "JBLFLIP6BLKEU",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Garanti": "24 Ay",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Hoparlör Gücü": "20 W",
+                  "Koruma Sınıfı": "IP67",
+                  "Suya/Tere Dayanıklılık": "Var"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "mediaError": "fal.ai image generation failed: ",
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              ]
+            },
+            "created_at": "2026-12-02T11:42:02.586164+00:00",
+            "updated_at": "2026-12-02T11:43:17.235891+00:00"
+          },
+          "url": "http://localhost/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+          "responseTime": 376,
+          "duration": 376,
+          "size": 3479
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "x8bnYtyQIFC7KhfprJPZQ"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "NLJJ9m_mTS6vU_aVczJHF"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "mw-6pvGq1qHjzj3hXYzVG"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.524671345,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-657cb7b7-82bb-4cb3-92be-56c5f4aebb62.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:43:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_28987_CHARS]",
+          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62/pdf",
+          "responseTime": 688,
+          "duration": 688,
+          "size": 30183
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 586 to be above 10000",
+            "uid": "qPjbyM0DHCchW2RxgOZ0a"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "bqc7M9Gcxv6z2UW0avG88"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "PvWqU74LiETPFrAGEMZd1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.767147739,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Video not found"
+          },
+          "url": "http://localhost/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f/video",
+          "responseTime": 116,
+          "duration": 116,
+          "size": 27
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "fail",
+            "error": "expected [ 200, 302 ] to include 404",
+            "uid": "VBPB2PtER2QvaSXxfFQQS"
+          },
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected 'application/json' to include 'video/mp4'",
+            "uid": "j2Miof4CxNH3ZKXMpiQX3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.278372338,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 20,
+      "passedRequests": 16,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 35,
+      "passedTests": 29,
+      "failedTests": 6,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

@@ -1,0 +1,982 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "smoke/01-health.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/health",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "status": "ok",
+            "timestamp": "2026-12-02T11:33:41.840Z"
+          },
+          "url": "http://localhost/api/health",
+          "responseTime": 45,
+          "duration": 45,
+          "size": 54
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Mrq6VcTHykLsfz00UHr26"
+          },
+          {
+            "description": "returns ok status and timestamp string",
+            "status": "pass",
+            "uid": "I__yJAIDbi0n7sjMb25PI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.208200224,
+        "name": "01-health",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/01-health",
+        "path": "smoke/01-health",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/02-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:33:43 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "e9450ad0-3ea4-4988-be86-940c0088396a",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 1439,
+          "duration": 1439,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "HRGx8rsHnRsmOw9eLQZDl"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "jVblxK-P-GFE2xM1bi5Jj"
+          },
+          {
+            "description": "extracts sessionCookie",
+            "status": "pass",
+            "uid": "v8_QrBaB0TZqBVXBKGu6Q"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.590733892,
+        "name": "02-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/02-anonymous-auth",
+        "path": "smoke/02-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/03-neg-unauth-get-kit.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/00000000-0000-4000-8000-000000000001",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:43 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Unauthorized"
+          },
+          "url": "http://localhost/api/kits/00000000-0000-4000-8000-000000000001",
+          "responseTime": 31,
+          "duration": 31,
+          "size": 24
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 401 Unauthorized without cookie",
+            "status": "pass",
+            "uid": "WjtF7G9WP1Cuz40ML0Dq6"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.176484522,
+        "name": "03-neg-unauth-get-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/03-neg-unauth-get-kit",
+        "path": "smoke/03-neg-unauth-get-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/04-neg-unauth-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/00000000-0000-4000-8000-000000000001/pdf",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:43 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Unauthorized"
+          },
+          "url": "http://localhost/api/kits/00000000-0000-4000-8000-000000000001/pdf",
+          "responseTime": 133,
+          "duration": 133,
+          "size": 24
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 401 Unauthorized without cookie",
+            "status": "pass",
+            "uid": "3Rp4ebWYubaf0DJpBhG3f"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.281545645,
+        "name": "04-neg-unauth-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/04-neg-unauth-pdf",
+        "path": "smoke/04-neg-unauth-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/05-neg-invalid-uuid-kit.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/not-a-uuid",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Invalid kit ID"
+          },
+          "url": "http://localhost/api/kits/not-a-uuid",
+          "responseTime": 204,
+          "duration": 204,
+          "size": 26
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 400 Bad Request for invalid UUID",
+            "status": "pass",
+            "uid": "itmMlXVau2Rs8oNdMBlMD"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.274420633,
+        "name": "05-neg-invalid-uuid-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/05-neg-invalid-uuid-kit",
+        "path": "smoke/05-neg-invalid-uuid-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/06-neg-invalid-uuid-public.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/not-a-uuid",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Invalid share token"
+          },
+          "url": "http://localhost/api/public/kits/not-a-uuid",
+          "responseTime": 7,
+          "duration": 7,
+          "size": 31
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 400 Bad Request for invalid public token",
+            "status": "pass",
+            "uid": "rcfZs0eUJzBBNuZkLoclx"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.081460649,
+        "name": "06-neg-invalid-uuid-public",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/06-neg-invalid-uuid-public",
+        "path": "smoke/06-neg-invalid-uuid-public",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/07-neg-not-found-public.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/00000000-0000-4000-8000-000000000001",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Sales kit not found"
+          },
+          "url": "http://localhost/api/public/kits/00000000-0000-4000-8000-000000000001",
+          "responseTime": 429,
+          "duration": 429,
+          "size": 31
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 404 Not Found for nonexistent public token",
+            "status": "pass",
+            "uid": "iwniycQsOLFMWx4QNnzZe"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.500553161,
+        "name": "07-neg-not-found-public",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/07-neg-not-found-public",
+        "path": "smoke/07-neg-not-found-public",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/08-neg-ssrf-url.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/admin\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 132,
+          "duration": 132,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 400 Bad Request for SSRF loopback URL",
+            "status": "pass",
+            "uid": "DEFydVPjVrYT-XbNlvp8C"
+          },
+          {
+            "description": "returns error envelope with code",
+            "status": "pass",
+            "uid": "yirUDkEbsDi6QQ7rcP5Jr"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.206665505,
+        "name": "08-neg-ssrf-url",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/08-neg-ssrf-url",
+        "path": "smoke/08-neg-ssrf-url",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/09-neg-invalid-scheme.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"ftp://example.com/item\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Unsupported URL protocol: ftp:",
+            "code": "INVALID_PROTOCOL"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 112,
+          "duration": 112,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 400 Bad Request for non-http(s) scheme",
+            "status": "pass",
+            "uid": "QKEMqnzCKAinDXK_h-8eS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.256410586,
+        "name": "09-neg-invalid-scheme",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/09-neg-invalid-scheme",
+        "path": "smoke/09-neg-invalid-scheme",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 224,
+          "duration": 224,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "S8CowIFwjC88c7mKFcZdz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.363180995,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 94,
+          "duration": 94,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "7DDY3TSvFlbtT2AcdiToD"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.238930837,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 94,
+          "duration": 94,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "X2ZZld1b-vCIxg3di_vdE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.251335369,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 164,
+          "duration": 164,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "bQcjcEUxr81qWjhqaBL1u"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.307413168,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 116,
+          "duration": 116,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "FgIRgqF1hJwFTD1dWo91D"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.259562909,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 104,
+          "duration": 104,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "1xlrbVjikUzuNupR38C_t"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.263962495,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 95,
+          "duration": 95,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "Dyszv5xzv-r9uf-VFixc7"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.240122047,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 400,
+          "statusText": "Bad Request",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:33:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Blocked private or reserved IP: 127.0.0.1",
+            "code": "BLOCKED_IP"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 77,
+          "duration": 77,
+          "size": 73
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consumes rate limit quota before 429",
+            "status": "pass",
+            "uid": "WmELatuzoMy1GzOusPWPk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "10-neg-rate-limit",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.215067384,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "smoke/10-neg-rate-limit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"http://127.0.0.1/rate-limit\"\n}"
+        },
+        "response": {
+          "status": 429,
+          "statusText": "Too Many Requests",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "retry-after": "58",
+            "date": "Wed, 02 Dec 2026 11:33:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Rate limit exceeded"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 96,
+          "duration": 96,
+          "size": 31
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 429 Too Many Requests",
+            "status": "pass",
+            "uid": "n9r7zuMgeKBsb_i5OklHq"
+          },
+          {
+            "description": "includes Retry-After header",
+            "status": "pass",
+            "uid": "FWib60-yOIPpxZpEeLUFp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": null,
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.235957323,
+        "name": "10-neg-rate-limit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/smoke/10-neg-rate-limit",
+        "path": "smoke/10-neg-rate-limit",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 18,
+      "passedRequests": 18,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 23,
+      "passedTests": 23,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

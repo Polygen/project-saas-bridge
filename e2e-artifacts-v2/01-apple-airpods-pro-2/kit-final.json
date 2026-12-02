@@ -1,0 +1,83 @@
+{
+  "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+  "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+  "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+  "title": "www.hepsiburada.com",
+  "status": "ready",
+  "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Apple AirPods Pro 2. Nesil MagSafe Şarj Kutusu (USB-C) - MTJV3TU/A",
+      "description": "Apple AirPods Pro 2. Nesil, H2 Apple çip ile güçlendirilmiş üstün bir ses deneyimi sunar. Aktif Gürültü Önleme (ANC) özelliği ve dokunmatik kontrol imkanı sunan bu kulakiçi stereo kulaklık, Bluetooth 5.3 teknolojisi ile kesintisiz bağlantı sağlar. IP54 derecesi ile suya ve tere dayanıklı yapıdadır. MagSafe (USB-C) şarj kutusu ile birlikte gelen ürün, 24 ay garanti süresine sahiptir."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4?[REDACTED]",
+      "videoPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a2368a-6ea7-7ef0-ac39-28415345020c",
+      "videoPosterPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "MTJV3TU/A",
+      "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+      "brand": "Apple",
+      "specs": {
+        "Renk": "Beyaz",
+        "Çip": "H2 Apple çip",
+        "Stok Kodu": "HBCV00004XM0O8",
+        "IP Derecesi": "IP54",
+        "Şarj Kutusu": "MagSafe (USB-C)",
+        "Kulaklık Tipi": "Stereo",
+        "Kullanım Tipi": "Kulakiçi",
+        "Bluetooth Versiyon": "5.3",
+        "Dokunmatik Kontrol": "Var",
+        "Müzik Dinleyebilme": "Var",
+        "Garanti Süresi (Ay)": "24",
+        "Çift Telefon Desteği": "Yok",
+        "Suya & Tere Dayanıklı": "Evet",
+        "Aktif Gürültü Önleme (ANC)": "Var"
+      },
+      "category": "Bluetooth Kulaklıklar",
+      "variants": [
+        "Beyaz"
+      ],
+      "imageUrls": [
+        "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+        "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+      ],
+      "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": false,
+      "verifiedSourceCount": 1
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:34:26.63597+00:00",
+  "updated_at": "2026-12-02T11:36:29.44883+00:00"
+}

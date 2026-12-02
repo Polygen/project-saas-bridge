@@ -66,13 +66,39 @@ tests {
       expect(payload.progress).to.equal(100);
     });
 
-    test("dataQuality.hasMinimumSources is true", function () {
+    test("totalVideoMs is within 180s demo cap", function () {
+      const totalVideoMs = Number(bru.getVar("videoReadyMs"));
+      expect(totalVideoMs).to.be.a("number").and.not.NaN;
+      expect(totalVideoMs).to.be.at.most(180000);
+    });
+
+    test("payload.product.name is a non-empty string", function () {
+      expect(payload.product).to.be.an("object");
+      expect(payload.product.name).to.be.a("string").and.not.empty;
+    });
+
+    test("dataQuality meets minimum verified source threshold", function () {
       expect(payload.dataQuality).to.be.an("object");
+      expect(payload.dataQuality.verifiedSourceCount).to.be.at.least(2);
       expect(payload.dataQuality.hasMinimumSources).to.equal(true);
     });
 
-    test("payload.media.lifestyleImageUrl is present", function () {
-      expect(media.lifestyleImageUrl).to.be.a("string").and.not.empty;
+    test("payload.copy has non-empty salesTitle and description", function () {
+      expect(payload.copy).to.be.an("object");
+      expect(payload.copy.salesTitle).to.be.a("string").and.not.empty;
+      expect(payload.copy.description).to.be.a("string").and.not.empty;
+    });
+
+    test("payload.media is ready with lifestyleImageUrl and videoUrl", function () {
+      expect(media.status).to.equal("ready");
+      expect(media.lifestyleImageUrl).to.be.a("string").and.match(/^https?:\/\/.+/i);
+      expect(media.videoUrl).to.be.a("string").and.match(/^https?:\/\/.+/i);
+    });
+
+    test("every insight item has a non-empty sourceUrls array", function () {
+      for (const item of payload.insights || []) {
+        expect(item.sourceUrls).to.be.an("array").and.not.empty;
+      }
     });
   }
 }

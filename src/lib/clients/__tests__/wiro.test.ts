@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
+  WIRO_WORKFLOWS,
   WiroError,
   createWiroAuthHeaders,
   createWiroClient,
@@ -357,5 +358,177 @@ describe("Wiro client", () => {
     expect(body.temperature).toBe(0.7);
     expect(String(body.prompt)).toContain("Be concise.");
     expect(String(body.prompt)).toContain("User request");
+  });
+
+  it("exports WIRO_WORKFLOWS constants with expected default slugs", () => {
+    expect(WIRO_WORKFLOWS.acquisition).toBe(
+      "acquisition-intelligence-workflow-h9bsK",
+    );
+    expect(WIRO_WORKFLOWS.sales).toBe("sales-intelligence-workflow-2y57Y");
+    expect(WIRO_WORKFLOWS.creative).toBe("creative-intelligence-workflow-WQG17");
+    expect(WIRO_WORKFLOWS.creativeQc).toBe(
+      "creative-quality-check-workflow-205RU",
+    );
+  });
+
+  it("forwards inputAll for multimodal requests and aborts on external AbortSignal", async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ result: true, output: "ok" }), {
+        status: 200,
+      }),
+    );
+
+    const client = createWiroClient({ apiKey: "k", apiSecret: "s", fetchFn });
+    await client.generateText("Describe image", {
+      inputAll: ["https://example.com/image.jpg"],
+    });
+
+    const [, runInit] = fetchFn.mock.calls[0];
+    const body = JSON.parse(String(runInit?.body)) as Record<string, unknown>;
+    expect(body.inputAll).toEqual(["https://example.com/image.jpg"]);
+
+    const ac = new AbortController();
+    ac.abort();
+    await expect(
+      client.generateText("Aborted", { signal: ac.signal }),
+    ).rejects.toMatchObject({
+      name: "WiroError",
+      code: "TIMEOUT",
+    });
+  });
+
+  it("runs a Wiro workflow via /v1/Workflow/Run and polls /v1/Workflow/RunDetail", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: true,
+            errors: [],
+            workflowtoken: "wf-tok-1",
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: true,
+            workflowrun: { status: "running" },
+            workflowrunnodes: [],
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: true,
+            workflowrun: {
+              status: "completed",
+              failedNodeCount: 0,
+              contents: {
+                output: {
+                  praises: "$node-praises.outputs",
+                  result: "$node-answer.result",
+                },
+              },
+            },
+            workflowrunnodes: [
+              {
+                nodeId: "node-praises",
+                status: "completed",
+                outputs: [
+                  {
+                    contenttype: "raw",
+                    content: {
+                      answer: ['[{"text":"Hızlı","category":"praise"}]'],
+                    },
+                  },
+                ],
+              },
+              {
+                nodeId: "node-answer",
+                status: "completed",
+                outputs: {
+                  result: ['{"ok":true}'],
+                },
+              },
+            ],
+          }),
+          { status: 200 },
+        ),
+      );
+
+    const client = createWiroClient({
+      apiKey: "k",
+      apiSecret: "s",
+      pollIntervalMs: 0,
+      fetchFn,
+    });
+
+    const output = await client.runWorkflow(
+      WIRO_WORKFLOWS.sales,
+      { product_json: "{}" },
+      { timeoutMs: 5000 },
+    );
+
+    expect(output).toEqual({
+      praises: [{ text: "Hızlı", category: "praise" }],
+      result: { ok: true },
+    });
+
+    const [runUrl, runInit] = fetchFn.mock.calls[0];
+    expect(runUrl).toBe("https://api.wiro.ai/v1/Workflow/Run");
+    expect(JSON.parse(String(runInit?.body))).toEqual({
+      slug: "sales-intelligence-workflow-2y57Y",
+      input: { product_json: "{}" },
+    });
+
+    const [detailUrl, detailInit] = fetchFn.mock.calls[1];
+    expect(detailUrl).toBe("https://api.wiro.ai/v1/Workflow/RunDetail");
+    expect(JSON.parse(String(detailInit?.body))).toEqual({
+      workflowtoken: "wf-tok-1",
+    });
+  });
+
+  it("throws TASK_FAILED when workflow run fails or returns failed status", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: true,
+            workflowtoken: "wf-fail",
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            result: true,
+            workflowrun: { status: "failed", failedNodeCount: 1 },
+            workflowrunnodes: [
+              { nodeId: "node-1", status: "failed", error: "Node exploded" },
+            ],
+          }),
+          { status: 200 },
+        ),
+      );
+
+    const client = createWiroClient({
+      apiKey: "k",
+      apiSecret: "s",
+      pollIntervalMs: 0,
+      fetchFn,
+    });
+
+    await expect(
+      client.runWorkflow(WIRO_WORKFLOWS.acquisition, { operation: "test" }),
+    ).rejects.toMatchObject({
+      name: "WiroError",
+      code: "TASK_FAILED",
+    });
   });
 });

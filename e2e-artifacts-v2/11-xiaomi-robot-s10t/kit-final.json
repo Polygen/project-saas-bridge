@@ -1,0 +1,102 @@
+{
+  "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+  "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+  "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+  "title": "www.hepsiburada.com",
+  "status": "ready",
+  "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge - Siyah",
+      "description": "Xiaomi Mi Robot Vacuum S10T, 8000 Pa yüksek emiş gücü ve akıllı navigasyon teknolojisi ile düz zeminlerde üstün temizlik performansı sunar. 450 ml toz kapasitesi ve 250 ml su tankı kapasitesine sahip olan bu cihaz, 150 dakikalık uzun çalışma süresiyle geniş alanları tek seferde temizleyebilir. 20 mm'ye kadar engel aşma özelliği, EPA/HEPA filtresi ve 3 farklı çalışma modu ile donatılmıştır. 5200 mAh Li-ion pili 2,5 saatte şarj olurken, 45 dB ses seviyesi ile sessiz bir kullanım sağlar. 24 ay garanti süresi ile sunulan bu 3,7 kg ağırlığındaki akıllı robot süpürge, siyah renk seçeneğiyle modern bir tasarıma sahiptir."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4?[REDACTED]",
+      "videoPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a2368e-f806-7801-b433-256ffc63174e",
+      "videoPosterPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "HBCV000034F8D6",
+      "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+      "brand": "Xiaomi",
+      "specs": {
+        "En": "345 mm",
+        "Boy": "345 mm",
+        "Renk": "Siyah",
+        "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+        "Derinlik": "100,3 mm",
+        "Pil Tipi": "Li-ion",
+        "Teknoloji": "Akıllı Navigasyon",
+        "Emiş Gücü": "8000 Pa",
+        "Siklon Filtre": "Var",
+        "Şarj Süresi": "2,5 Saat",
+        "Toz Kapasitesi": "450 ml",
+        "Ağırlık (kg)": "3,7 kg",
+        "EPA/HEPA Filtre": "Var",
+        "Kullanım Alanı": "Düz Zemin",
+        "Ses Seviyesi (dB)": "45",
+        "Aşılabilir Engel": "20 mm",
+        "Çalışma Süresi": "150 dk",
+        "Garanti Süresi (Ay)": "24",
+        "Su Tankı Kapasitesi (L)": "250 ml",
+        "Çalışma Modu Sayısı": "3"
+      },
+      "category": "Robot Süpürge",
+      "variants": [
+        "Siyah"
+      ],
+      "imageUrls": [
+        "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+        "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+        "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+      ],
+      "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": null,
+        "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 2
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+      "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:40:13.640258+00:00",
+  "updated_at": "2026-12-02T11:41:22.667805+00:00"
+}

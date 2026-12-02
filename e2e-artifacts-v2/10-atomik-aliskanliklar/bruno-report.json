@@ -1,0 +1,1818 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 500,
+          "duration": 500,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "6bInvxZebYLkaHGB5jbY6"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "izc-6owBAI6kiSpzWtEOb"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "ENE6O8EhVHLC4eiCklNv8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.790945908,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:13.790792+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 518,
+          "duration": 518,
+          "size": 474
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "1NUuQywaX_qP-_q-vcFuY"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "OvsStxRCfzYQfCTyjwLfL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.671652993,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.051936+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 264,
+          "duration": 264,
+          "size": 487
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "5LfA6CqiGma6aM20AExes"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.420513872,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 208,
+          "duration": 208,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "92UHkGVZwwatM5-r1dOM0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.387364754,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 282,
+          "duration": 282,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "HwpgdxwYDZUs6QDyKldeI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.447066383,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 787,
+          "duration": 787,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "xxKqQMm00vvHY8P0E6Pqj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.96301653,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 278,
+          "duration": 278,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "yw5Woip-2YaTuBF7VdohQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.461245842,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 328,
+          "duration": 328,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "f8j1a-gclmVH8upW_p4iO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.488598528,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 166,
+          "duration": 166,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "SN7a36vHzbcXYtuuW68Rz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.334065916,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 817,
+          "duration": 817,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "wr4TcjY-BiQRFs818Bd6-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.975401959,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 400,
+          "duration": 400,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "8GGAKnUgaj9qdSb3Z07ZJ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.579502756,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:40:14.37666+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 588,
+          "duration": 588,
+          "size": 505
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ZcGb4_-LWkd8V0woGT0Ud"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.759300422,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:10 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:09.540601+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 230,
+          "duration": 230,
+          "size": 2778
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "tX2E8tSk2BfzTAt6ysQOA"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.379277019,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:15 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:09.540601+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 273,
+          "duration": 273,
+          "size": 2778
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VM9tluMFXusIoTbrIYehQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.442746063,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:20 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:09.540601+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 233,
+          "duration": 233,
+          "size": 2778
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "oPu1GB3zU2mdYsDyVKSw3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.404447626,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:09.540601+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 209,
+          "duration": 209,
+          "size": 2778
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ozT0Te4VvQSV1yNo1V_F8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.360991343,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "processing",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:09.540601+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 564,
+          "duration": 564,
+          "size": 2778
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UR1_WEtjRdN22McIEjRm1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.738592923,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:37 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "user_id": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "failed",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": "Wiro run rejected: [{\"time\":1796211669,\"code\":96,\"message\":\"You have reached your concurrent task limit. With your current balance of $49.45, you can run up to 4 tasks at the same time. Add funds to increase your limit.\"}]",
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368f-5b16-7fa2-b357-50875f9cb4c2",
+                "videoPosterPath": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg"
+              },
+              "stage": "failed",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "İşlem başarısız oldu",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:34.567699+00:00"
+          },
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5",
+          "responseTime": 549,
+          "duration": 549,
+          "size": 4463
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "fail",
+            "error": "expected 'failed' to equal 'ready'",
+            "uid": "HqzajvClb0YVvT0lnCW9y"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "NcA8aPTmuiXm8Xbq7_UrQ"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "L2NWmXAokSyK5mb2J5Ou5"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "fail",
+            "error": "expected 'processing' to equal 'ready'",
+            "uid": "40g_oxGKLf_SnnUoXoSsA"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "uklK45WDeuDp0I04i24CN"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "mt723U3kzdBG8NiubEwr0"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "KQM-Spm_eFqcoHPB57BwG"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "HudTCdKtxGVlOgmsEXrZc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.697900075,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/5c6285be-5b4f-4d69-b307-7857478ad137",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "ac4619d1-9f56-447e-86e8-7d121cee60f5",
+            "share_token": "5c6285be-5b4f-4d69-b307-7857478ad137",
+            "title": "www.kitapyurdu.com",
+            "status": "failed",
+            "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+            "payload": {
+              "error": "Wiro run rejected: [{\"time\":1796211669,\"code\":96,\"message\":\"You have reached your concurrent task limit. With your current balance of $49.45, you can run up to 4 tasks at the same time. Add funds to increase your limit.\"}]",
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368f-5b16-7fa2-b357-50875f9cb4c2",
+                "videoPosterPath": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "a8df8cf5-6bdd-4d7c-ba3d-1ec9063ae64e/ac4619d1-9f56-447e-86e8-7d121cee60f5/lifestyle.jpg"
+              },
+              "stage": "failed",
+              "product": {
+                "sku": "K540793",
+                "name": "Atomik Alışkanlıklar",
+                "brand": "PEGASUS YAYINLARI",
+                "specs": {
+                  "Dil": "TÜRKÇE",
+                  "ISBN": "9786052998380",
+                  "Boyut": "13.5 x 21 cm",
+                  "Yazar": "James Clear",
+                  "Cilt Tipi": "Karton Kapak",
+                  "Çevirmen": "Sevinç Seyla Tezcan",
+                  "Kağıt Cinsi": "Kitap Kağıdı",
+                  "Liste Fiyatı": "450,00TL",
+                  "Orijinal Adı": "Atomic Habits",
+                  "Yayın Tarihi": "08.05.2020",
+                  "Sayfa Sayısı": "352",
+                  "Kitapyurdu Fiyatı": "228,20TL"
+                },
+                "category": "Kitap > Kişisel Gelişim",
+                "variants": [
+                  "Atomik Alışkanlıklar Sticker Seti",
+                  "Atomik Alışkanlıklar Ayraç Seti",
+                  "Atomik Alışkanlıklar Çalışma Kitabı",
+                  "Atomik Alışkanlıklar Kutulu Özel Set"
+                ],
+                "imageUrls": [
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12347074/wh:7b9210ac3",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89",
+                  "https://img.kitapyurdu.com/v1/getImage/fn:12292527/wi:0/wh:b346c18c2"
+                ],
+                "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "İşlem başarısız oldu",
+              "verifiedSourceUrls": [
+                "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+              ]
+            },
+            "created_at": "2026-12-02T11:40:13.790792+00:00",
+            "updated_at": "2026-12-02T11:41:34.567699+00:00"
+          },
+          "url": "http://localhost/api/public/kits/5c6285be-5b4f-4d69-b307-7857478ad137",
+          "responseTime": 550,
+          "duration": 550,
+          "size": 4397
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "Gvg-x5SrN0pVtToD6q9OX"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "7GkwxlY33RvkjmReRpgvS"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "ZfPJIeu5yLo1-OGCb8jZz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.700982294,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-ac4619d1-9f56-447e-86e8-7d121cee60f5.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:41:39 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_195189_CHARS]",
+          "url": "http://localhost/api/kits/ac4619d1-9f56-447e-86e8-7d121cee60f5/pdf",
+          "responseTime": 759,
+          "duration": 759,
+          "size": 204870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 514 to be above 10000",
+            "uid": "WGrYSpvaq3E-uajZWwPYC"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Yq1p3kar3M3qptZe-sdMV"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "kBOHI8K2y8n8-9e4_gAP_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.850688091,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/5c6285be-5b4f-4d69-b307-7857478ad137/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:39 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Video not found"
+          },
+          "url": "http://localhost/api/public/kits/5c6285be-5b4f-4d69-b307-7857478ad137/video",
+          "responseTime": 101,
+          "duration": 101,
+          "size": 27
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "fail",
+            "error": "expected [ 200, 302 ] to include 404",
+            "uid": "Xs156qLR6mBXYUWiV12EM"
+          },
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected 'application/json' to include 'video/mp4'",
+            "uid": "FhgMEKuU_qXmU-C-C1qN5"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.254141188,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 21,
+      "passedRequests": 17,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 36,
+      "passedTests": 28,
+      "failedTests": 8,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

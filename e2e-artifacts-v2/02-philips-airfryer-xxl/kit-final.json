@@ -1,0 +1,85 @@
+{
+  "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+  "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+  "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+  "title": "www.trendyol.com",
+  "status": "ready",
+  "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Philips Premium Airfryer XXL HD9650/90 - 7,2 Lt Kapasite ve Fat Removal Teknolojisi",
+      "description": "Philips Premium Airfryer XXL ile sağlıklı pişirme deneyimini keşfedin. 7,2 litrelik (1,4 kg) geniş kapasitesiyle öne çıkan bu cihaz, Rapid Air ve Fat Removal teknolojilerini bir araya getirerek etkili sonuçlar sunar. Siyah renkli metal tasarımıyla mutfağınıza şıklık katan ürün, 220 - 240 V voltaj ve 50 Hz frekans aralığında çalışır. Sıcaklık kontrolü ve zamanlayıcı özelliklerine sahip olan cihaz, uygulama üzerinden kontrol edilebilir. Temizlik kolaylığı için bulaşık makinesinde yıkanabilir parçalara sahiptir ve 2 yıl resmi distribütör garantisi ile sunulmaktadır."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4?[REDACTED]",
+      "videoPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a23689-8b66-7831-8f08-587929c8446d",
+      "videoPosterPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "HD9650/90",
+      "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+      "brand": "Philips",
+      "specs": {
+        "Renk": "Siyah",
+        "Voltaj": "220 - 240 V",
+        "Frekans": "50 Hz",
+        "Menşei": "CN",
+        "Materyal": "Metal",
+        "Teknoloji": "Rapid Air, Fat Removal",
+        "Garanti Tipi": "Resmi Distribütör Garantili",
+        "Zamanlayıcı": "Var",
+        "Garanti Süresi": "2 Yıl",
+        "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+        "Pişirme Kapasitesi": "5+ L (7.3L)",
+        "Sıcaklık Kontrolü": "Var",
+        "Kapasite (Ağırlık)": "1.4 kg",
+        "Uygulama Üzerinden Kontrol": "Var"
+      },
+      "category": "Airfryer & Fritöz",
+      "variants": [
+        "Siyah"
+      ],
+      "imageUrls": [
+        "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+      ],
+      "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": false,
+      "verifiedSourceCount": 1
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:34:26.642552+00:00",
+  "updated_at": "2026-12-02T11:35:45.455654+00:00"
+}

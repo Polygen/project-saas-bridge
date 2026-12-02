@@ -1,0 +1,2231 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 529,
+          "duration": 529,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "2rKWr-GKv3er58fA-pW-o"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "6IooTXON1MVwYyIcDZPIf"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "ugkhiP8KJvmLqzJBb7ovw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.811411887,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:26.690121+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 384,
+          "duration": 384,
+          "size": 555
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "HqYg_HoIVzPogZZFu-ckf"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "wWV4ASmGSAq6u8Ss2hlb8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.548185346,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:27 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:27.099835+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 403,
+          "duration": 403,
+          "size": 568
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "QHJF9pyLoaWyNH-PoM44-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.563269946,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:33 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:27.50318+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 484,
+          "duration": 484,
+          "size": 586
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "wG_nwyxl8aXzUu_Mi8pDC"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.66033869,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:27.50318+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 331,
+          "duration": 331,
+          "size": 586
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "MGx-9cALMaZA2QY8yZRsP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.509358638,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:27.50318+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 368,
+          "duration": 368,
+          "size": 586
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "BRIFWRi3YxkfWFrdMalgp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.551660852,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:44.370734+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 545,
+          "duration": 545,
+          "size": 1775
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "0f_27P2JP0HbblkAnMKrZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.719270114,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:44.370734+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 302,
+          "duration": 302,
+          "size": 1775
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "_h9g4uSkRneCmdvrU63qy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.474869528,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:44.370734+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 671,
+          "duration": 671,
+          "size": 1775
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Qp89aav2YIlJkZOsPK0KH"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.833531951,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:34:44.370734+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 209,
+          "duration": 209,
+          "size": 1775
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "wdZt9beTaVvXU2ZPAoOj3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.359780284,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:11 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:11.771256+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 192,
+          "duration": 192,
+          "size": 3193
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Wy_PyoC9TT-QAqSEr4q-a"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.367896774,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:11.771256+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 331,
+          "duration": 331,
+          "size": 3193
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "qwJp-ygr2ntrD1CIihuiX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.50008628,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:11.771256+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 263,
+          "duration": 263,
+          "size": 3193
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Ya4x9xCgsoTmEMCnzxpnV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.420322267,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:11.771256+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 279,
+          "duration": 279,
+          "size": 3193
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "-mjO9qe0x_eA3vjxdVu1t"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.451311276,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:33 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid SPF50+ 50ML",
+                "description": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid, tüm cilt tipleri için geliştirilmiş, SPF50+ seviyesinde yüksek koruma sağlayan bir yüz güneş kremidir. 50 ml hacmindeki tüp formuyla pratik kullanım sunan bu ürün, renksiz yapısı sayesinde ciltte beyaz kalıntı bırakmaz. Su bazlı formülü ile hızlı emilim sağlayan krem, aynı zamanda nemlendirici ve anti-alerjik özelliklere sahiptir. Fransa menşeli olan bu ürün, günlük güneş koruma ihtiyacınızı konforlu bir şekilde karşılar."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-d267-7920-bdff-b16029e911ba",
+                "videoPosterPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 4280.4,
+                "minPrice": 919.92,
+                "sourceUrls": [
+                  "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                ],
+                "medianPrice": 2600.16,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "insights": [
+                {
+                  "text": "Hızlı emilim ve su bazlı yapı",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                },
+                {
+                  "text": "Beyaz kalıntı bırakmaması",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:32.166894+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 513,
+          "duration": 513,
+          "size": 6400
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "t6wzWxBXc4WHRA7nVp0jP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.681770358,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid SPF50+ 50ML",
+                "description": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid, tüm cilt tipleri için geliştirilmiş, SPF50+ seviyesinde yüksek koruma sağlayan bir yüz güneş kremidir. 50 ml hacmindeki tüp formuyla pratik kullanım sunan bu ürün, renksiz yapısı sayesinde ciltte beyaz kalıntı bırakmaz. Su bazlı formülü ile hızlı emilim sağlayan krem, aynı zamanda nemlendirici ve anti-alerjik özelliklere sahiptir. Fransa menşeli olan bu ürün, günlük güneş koruma ihtiyacınızı konforlu bir şekilde karşılar."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-d267-7920-bdff-b16029e911ba",
+                "videoPosterPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 4280.4,
+                "minPrice": 919.92,
+                "sourceUrls": [
+                  "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                ],
+                "medianPrice": 2600.16,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "insights": [
+                {
+                  "text": "Hızlı emilim ve su bazlı yapı",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                },
+                {
+                  "text": "Beyaz kalıntı bırakmaması",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:32.166894+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 3885,
+          "duration": 3885,
+          "size": 6400
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "nKLWafIZ5IJfzJwyAG6Vg"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 9.059930167,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:57 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid SPF50+ 50ML",
+                "description": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid, tüm cilt tipleri için geliştirilmiş, SPF50+ seviyesinde yüksek koruma sağlayan bir yüz güneş kremidir. 50 ml hacmindeki tüp formuyla pratik kullanım sunan bu ürün, renksiz yapısı sayesinde ciltte beyaz kalıntı bırakmaz. Su bazlı formülü ile hızlı emilim sağlayan krem, aynı zamanda nemlendirici ve anti-alerjik özelliklere sahiptir. Fransa menşeli olan bu ürün, günlük güneş koruma ihtiyacınızı konforlu bir şekilde karşılar."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4?[REDACTED]",
+                "videoPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-d267-7920-bdff-b16029e911ba",
+                "videoPosterPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 4280.4,
+                "minPrice": 919.92,
+                "sourceUrls": [
+                  "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                ],
+                "medianPrice": 2600.16,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "insights": [
+                {
+                  "text": "Hızlı emilim ve su bazlı yapı",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                },
+                {
+                  "text": "Beyaz kalıntı bırakmaması",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:57.000183+00:00"
+          },
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+          "responseTime": 9076,
+          "duration": 9076,
+          "size": 7040
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "L2gVADHfoY4Swta4oYrEt"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "HRt3yeC8dZYQ_qvk8Lseq"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "VkI4xk7o5XSKB73DsQfSK"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "XQeerBiszYGtum1xoY17l"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "8M6AK4tXc8X7fzTfSPvfG"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "cAe-X0lTOODGjQ6N7fZrs"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "zjKRPsmyfiDaLx1HaKDHK"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "puxEbhwdXiwDLpcOzcYh7"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 9.233607395,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:57 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+            "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid SPF50+ 50ML",
+                "description": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid, tüm cilt tipleri için geliştirilmiş, SPF50+ seviyesinde yüksek koruma sağlayan bir yüz güneş kremidir. 50 ml hacmindeki tüp formuyla pratik kullanım sunan bu ürün, renksiz yapısı sayesinde ciltte beyaz kalıntı bırakmaz. Su bazlı formülü ile hızlı emilim sağlayan krem, aynı zamanda nemlendirici ve anti-alerjik özelliklere sahiptir. Fransa menşeli olan bu ürün, günlük güneş koruma ihtiyacınızı konforlu bir şekilde karşılar."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4?[REDACTED]",
+                "videoPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-d267-7920-bdff-b16029e911ba",
+                "videoPosterPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 4280.4,
+                "minPrice": 919.92,
+                "sourceUrls": [
+                  "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                ],
+                "medianPrice": 2600.16,
+                "marketPosition": "mid-market"
+              },
+              "product": {
+                "sku": null,
+                "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+                "brand": "La Roche Posay",
+                "specs": {
+                  "SPF": "SPF 50 +",
+                  "Tip": "Tüp",
+                  "Form": "Krem",
+                  "Hacim": "50 ml",
+                  "Menşei": "FR",
+                  "Cilt Tipi": "Tüm Cilt Tipleri",
+                  "Görünüm": "Renksiz",
+                  "Ek Özellik": "Anti Alerjik",
+                  "Kutu Durumu": "Kutu yok",
+                  "Kullanma Amacı": "Nemlendirici",
+                  "Yaşlanma Karşıtı": "Hayır",
+                  "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+                },
+                "category": "Yüz Güneş Kremi",
+                "variants": [],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+              },
+              "insights": [
+                {
+                  "text": "Hızlı emilim ve su bazlı yapı",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                },
+                {
+                  "text": "Beyaz kalıntı bırakmaması",
+                  "count": 2,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor."
+                  ],
+                  "sourceUrls": [
+                    "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": 4280.4,
+                  "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                  "variantMatch": false
+                },
+                {
+                  "price": 919.92,
+                  "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+                  "inStock": false,
+                  "reviews": [
+                    "Kesinlikle almalısınız.",
+                    "Sürekli kullandığım bir ürün, memnunum.",
+                    "Çok güzel, hızlı emiliyor.",
+                    "Su bazlı, o yüzden emilimi çok güzel.",
+                    "Harika, beyaz kalıntı bırakmıyor.",
+                    "Ciltte beyazlık bırakmıyor.",
+                    "Üzerine çok güzel makyaj da yapabilirsiniz.",
+                    "Lekelerim minimuma indi."
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": true,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+                "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+                "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+              ]
+            },
+            "created_at": "2026-12-02T11:34:26.690121+00:00",
+            "updated_at": "2026-12-02T11:35:57.000183+00:00"
+          },
+          "url": "http://localhost/api/public/kits/a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+          "responseTime": 320,
+          "duration": 320,
+          "size": 6974
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "qHTt2XxkqFy1AK7jozhEJ"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "kz1ZqveDwn_xNl9W-sVsW"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "lajx4d6GUf24aj_YLofoN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.472102657,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-5c6950ff-f5f9-442f-89a0-fd5d9de881ae.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:35:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_399122_CHARS]",
+          "url": "http://localhost/api/kits/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/pdf",
+          "responseTime": 1066,
+          "duration": 1066,
+          "size": 420005
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 2515 to be above 10000",
+            "uid": "PVUnvppuNZOub_FoVqTjI"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "JLakuwG88it9SZUG32jk0"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "Go9l-_zz4xZuQOq2X7lb2"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.178686823,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/a824a607-1c39-4a62-9a6b-9cba6a0f8fc9/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:35:59 GMT",
+            "content-type": "video/mp4",
+            "content-length": "8847150",
+            "connection": "close",
+            "cf-ray": "a63a0804ed6e0d50-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"0473dddd4b203b22d936a9b492f3998c\"",
+            "expires": "Wed, 02 Dec 2026 12:35:59 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:35:57 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368a-3f1b-7fbb-9087-053e8036784c",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_8403524_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4?[REDACTED]",
+          "responseTime": 5756,
+          "duration": 5756,
+          "size": 8847150
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "9nGWGC3aPM_pSyi0mJv6y"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "hCghZStO-UbsuQMe3XTDF"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.811962895,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 20,
+      "passedRequests": 18,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 35,
+      "passedTests": 33,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

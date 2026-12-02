@@ -1,0 +1,1302 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 390,
+          "duration": 390,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "IogYIRvTZ2KXZDyf8jhf0"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "amTZXJGx4pi_-qYIf_eTy"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "gYsPdyu5gA6F9Z9gTZG65"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.648169264,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:40.814872+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 522,
+          "duration": 522,
+          "size": 461
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "FsEfM_DocMDpRV2j6h7lM"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "qqopyjHhd5aJ9H7jDvBLg"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.70931061,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:41.210703+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 241,
+          "duration": 241,
+          "size": 474
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "l-cJApoEIbXzKJDBcebeE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.411003474,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:41.392741+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 816,
+          "duration": 816,
+          "size": 493
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "r19M_m-6aWoI6PZPWxSXo"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.009634275,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:52 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:52.001231+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 181,
+          "duration": 181,
+          "size": 3099
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "hVX_CrYd4iCKDp84vBHZw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.375328822,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:52.001231+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 417,
+          "duration": 417,
+          "size": 3099
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Q6zLquXesh97T44xcWxdL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.579696697,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:52.001231+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 199,
+          "duration": 199,
+          "size": 3099
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "D4LefkS66TOgIhqS1zoJr"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.385576853,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:09 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:52.001231+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 326,
+          "duration": 326,
+          "size": 3099
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "5633fjYlxm0q92hv-zGSB"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.511612734,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:15 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "processing",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:36:52.001231+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 613,
+          "duration": 613,
+          "size": 3099
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "PrekbNJ-gxAwEXxE-otwV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.785022601,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:20 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "failed",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": "Wiro run rejected: [{\"time\":1796211437,\"code\":96,\"message\":\"You have reached your concurrent task limit. With your current balance of $49.50, you can run up to 4 tasks at the same time. Add funds to increase your limit.\"}]",
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-72cf-7e93-b7c6-07befa6dd79e",
+                "videoPosterPath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg"
+              },
+              "stage": "failed",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 2473.5,
+                  "title": "Arzum Ok004 Okka Minio Bakır Türk Kahvesi Makinesi",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Cihazın toplam kaç fincan kapasitesi bulunur?",
+                    "Kahve makinesinin cezve kısmı nasıl temizlenmelidir?"
+                  ],
+                  "sourceUrl": "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
+                  "variantMatch": false
+                },
+                {
+                  "price": null,
+                  "title": "Arzum OK004-O Okka Minio Türk Kahve Makinası - Okyanus Garantili - Mavi",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "İşlem başarısız oldu",
+              "verifiedSourceUrls": [
+                "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+                "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
+                "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:37:18.580361+00:00"
+          },
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613",
+          "responseTime": 692,
+          "duration": 692,
+          "size": 5799
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "fail",
+            "error": "expected 'failed' to equal 'ready'",
+            "uid": "dipgN5DZN9ce1nNZkziro"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "xUKFptPZZQL8fMnufIpcK"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "BmDONXLRPIADnwQC-Tg-n"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "fail",
+            "error": "expected 'processing' to equal 'ready'",
+            "uid": "G0sd8eT-d95fjO2ufLyID"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "45GgfKETV6hWhg8pMwtkS"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "83vlDbm4IBuV0_a_UsuMK"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "y0V6r2osikDAZW_o45oBK"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "OHxuQefpzO4oby2pO2FIA"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.846409765,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:21 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "76728ae5-0582-4d44-8fc6-201014791613",
+            "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+            "title": "www.arzum.com.tr",
+            "status": "failed",
+            "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+            "payload": {
+              "error": "Wiro run rejected: [{\"time\":1796211437,\"code\":96,\"message\":\"You have reached your concurrent task limit. With your current balance of $49.50, you can run up to 4 tasks at the same time. Add funds to increase your limit.\"}]",
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-72cf-7e93-b7c6-07befa6dd79e",
+                "videoPosterPath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg"
+              },
+              "stage": "failed",
+              "product": {
+                "sku": "OK004-5400",
+                "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+                "brand": "Arzum Okka",
+                "specs": {
+                  "Güç": "480W",
+                  "Panel Tipi": "Buton",
+                  "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
+                  "Cezve Materyali": "Plastik",
+                  "Emniyet Sistemi": "Var",
+                  "Fincan Kapasitesi": "4",
+                  "Sesli Uyarı Sistemi": "Var",
+                  "Taşma Önleyici Sistem": "Var",
+                  "Işıklı Uyarı Sistemi": "Var",
+                  "Ağır Ateşte İdeal Pişirme": "Var"
+                },
+                "category": "Türk Kahvesi Makinesi",
+                "variants": [
+                  "Sorgül Buğdayı",
+                  "Bakır"
+                ],
+                "imageUrls": [
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
+                  "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+                  "https://www.arzum.com.tr/lang/tr/tr.webp",
+                  "https://www.arzum.com.tr/lang/en/en.webp",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+                  "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+                  "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+                  "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+                ],
+                "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": 2473.5,
+                  "title": "Arzum Ok004 Okka Minio Bakır Türk Kahvesi Makinesi",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Cihazın toplam kaç fincan kapasitesi bulunur?",
+                    "Kahve makinesinin cezve kısmı nasıl temizlenmelidir?"
+                  ],
+                  "sourceUrl": "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
+                  "variantMatch": false
+                },
+                {
+                  "price": null,
+                  "title": "Arzum OK004-O Okka Minio Türk Kahve Makinası - Okyanus Garantili - Mavi",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "İşlem başarısız oldu",
+              "verifiedSourceUrls": [
+                "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
+                "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
+                "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458"
+              ]
+            },
+            "created_at": "2026-12-02T11:36:40.814872+00:00",
+            "updated_at": "2026-12-02T11:37:18.580361+00:00"
+          },
+          "url": "http://localhost/api/public/kits/bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+          "responseTime": 729,
+          "duration": 729,
+          "size": 5733
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "ppsWyctU0jlMWHUmRYWwt"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "5im9hBsSE0KRdrlEOYPbi"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "YZgqUfgj9E3WPeUcXtZ5V"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.885907197,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/76728ae5-0582-4d44-8fc6-201014791613/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-76728ae5-0582-4d44-8fc6-201014791613.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:37:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_146036_CHARS]",
+          "url": "http://localhost/api/kits/76728ae5-0582-4d44-8fc6-201014791613/pdf",
+          "responseTime": 1241,
+          "duration": 1241,
+          "size": 153397
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 626 to be above 10000",
+            "uid": "rF81N0SSrfJJqUEJ5nqM_"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "0ljvN3K3nJKTTsCz6P58k"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "Qanw6pXQB_FRVDrTTfrVe"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.3316002,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/bf4e9522-90d8-48ea-93b6-5cb918dfb0ef/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Video not found"
+          },
+          "url": "http://localhost/api/public/kits/bf4e9522-90d8-48ea-93b6-5cb918dfb0ef/video",
+          "responseTime": 92,
+          "duration": 92,
+          "size": 27
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "fail",
+            "error": "expected [ 200, 302 ] to include 404",
+            "uid": "pAlfLERNvPY_38HJkwTu-"
+          },
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected 'application/json' to include 'video/mp4'",
+            "uid": "sHyHlAAgLgUYrTt4thgab"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.242570022,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 13,
+      "passedRequests": 9,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 28,
+      "passedTests": 20,
+      "failedTests": 8,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

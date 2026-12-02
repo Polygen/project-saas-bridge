@@ -1,0 +1,1821 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 246,
+          "duration": 246,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "EEX0dw26zPwYuPndS290f"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "LPPmTd7VIswX0FXAnD-0P"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "3k3b9nOazh2vHx49WVtCG"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.537172165,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:02.602243+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 146,
+          "duration": 146,
+          "size": 488
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "eQV5syIixlNXiFRl6Ieov"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "5eZ6KbOeJHE0N9n8srxoF"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.308929732,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:03.038755+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 300,
+          "duration": 300,
+          "size": 520
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "r7CIK3oaslLet81l1CX6F"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.487151032,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:08 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:03.038755+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 488,
+          "duration": 488,
+          "size": 520
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "0RTFkd7VInDTuZWDyEjhR"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.674377285,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 311,
+          "duration": 311,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ZMk5bCsgwg35Qou7hPw3P"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.492439367,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 301,
+          "duration": 301,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "tNY72NBmMeJORfFo3h8Ym"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.484543666,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 759,
+          "duration": 759,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "lvvFb0o-PXQE8X4LRZ6sm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.920377373,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 298,
+          "duration": 298,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "X_ZIMAuSdNgzllEB4IqwR"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.473284761,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 552,
+          "duration": 552,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "x1ea3FYG61rg6h98VajNJ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.708386174,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 291,
+          "duration": 291,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "bhRVSH3ZUZgYz7mWtSKiD"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.468290245,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:12.975448+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 382,
+          "duration": 382,
+          "size": 1513
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "tWjSq644BFjLSEgkj4XFR"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.551174406,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Tefal XL Force 2X Difüzyon Tabanlı Tava - 28 cm",
+                  "inStock": false,
+                  "reviews": [
+                    "Harika",
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel",
+                    "Resimdeki gelmiyor"
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+                "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:52.568523+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 333,
+          "duration": 333,
+          "size": 2029
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "M5HuC_ZNmAEFgFGeqdQXb"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.492846197,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Tefal XL Force 2X Difüzyon Tabanlı Tava - 28 cm",
+                  "inStock": false,
+                  "reviews": [
+                    "Harika",
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel",
+                    "Resimdeki gelmiyor"
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+                "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:52.568523+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 226,
+          "duration": 226,
+          "size": 2029
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "2SrHUIQPYstCLctSZet2M"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.375572809,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Tefal XL Force 2X Difüzyon Tabanlı Tava - 28 cm",
+                  "inStock": false,
+                  "reviews": [
+                    "Harika",
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel",
+                    "Resimdeki gelmiyor"
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+                "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:42:52.568523+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 353,
+          "duration": 353,
+          "size": 2029
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "kHL612RM3iSHxCQhNPN0n"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.533020441,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "user_id": "47e00d44-3481-48ed-8b27-584d6bce8ee0",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Tefal C38506 Titanyum 2X XL Force Tava 28 cm",
+                "description": "Mutfakta kalite ve mükemmelliği arayanlar için tasarlanan Tefal C38506 Titanyum 2X XL Force Tava, 28 cm boyutuyla geniş hacimli pişirme imkanı sunar. Fransa menşeli bu kızartma tavası, dayanıklı alüminyum dış materyali ve yüksek performanslı titanyum iç kaplaması ile öne çıkar. Yapışmaz taban özelliği sayesinde yemeklerinizi daha az yağ ile kolayca hazırlayabilir, temizlik sürecini zahmetsiz hale getirebilirsiniz. Siyah rengiyle şık bir görünüme sahip olan ürün, resmi distribütör garantisi altındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/showcase.mp4?[REDACTED]",
+                "videoPath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-664d-7931-8fef-b8118a27f542",
+                "videoPosterPath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "insights": [
+                {
+                  "text": "Kalite ve Mükemmellik",
+                  "count": 3,
+                  "category": "praise",
+                  "evidence": [
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                },
+                {
+                  "text": "Harika",
+                  "count": 1,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                },
+                {
+                  "text": "The product received does not match the images shown.",
+                  "count": 1,
+                  "category": "complaint",
+                  "evidence": [
+                    "Resimdeki gelmiyor"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Tefal XL Force 2X Difüzyon Tabanlı Tava - 28 cm",
+                  "inStock": false,
+                  "reviews": [
+                    "Harika",
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel",
+                    "Resimdeki gelmiyor"
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+                "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:43:25.305163+00:00"
+          },
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb",
+          "responseTime": 16214,
+          "duration": 16214,
+          "size": 5652
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "tGhwnnV2rylsxCSSAWV2H"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "8QX8CqXmR72w0-hFjDB9g"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "8NEXja1mAcxG9eIWRli8j"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "LsCr8VKj3YLeN5RsO6mk_"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "HDNI3MWTnh7ZiNL5IPXq3"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "egNPYoWwJfUt3exWPY2ql"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "0Bnx0TM_UBalIeki4lyyt"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "zLHcX64S9mtl7URJG0ArP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 16.36634342,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "c0298e23-4723-4d85-bd7e-75b94fce42bb",
+            "share_token": "fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Tefal C38506 Titanyum 2X XL Force Tava 28 cm",
+                "description": "Mutfakta kalite ve mükemmelliği arayanlar için tasarlanan Tefal C38506 Titanyum 2X XL Force Tava, 28 cm boyutuyla geniş hacimli pişirme imkanı sunar. Fransa menşeli bu kızartma tavası, dayanıklı alüminyum dış materyali ve yüksek performanslı titanyum iç kaplaması ile öne çıkar. Yapışmaz taban özelliği sayesinde yemeklerinizi daha az yağ ile kolayca hazırlayabilir, temizlik sürecini zahmetsiz hale getirebilirsiniz. Siyah rengiyle şık bir görünüme sahip olan ürün, resmi distribütör garantisi altındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/showcase.mp4?[REDACTED]",
+                "videoPath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-664d-7931-8fef-b8118a27f542",
+                "videoPosterPath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "C38506",
+                "name": "C38506 Titanyum 2X XL Force Tava 28 cm",
+                "brand": "TEFAL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Menşei": "FR",
+                  "Materyal": "Titanyum",
+                  "Özellik": "Yapışmaz Taban",
+                  "Boyut/Ebat": "28 cm",
+                  "Ürün Tipi": "Kızartma Tavası",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "İç Materyal": "Titanyum",
+                  "Dış Materyal": "Alüminyum",
+                  "Parça Sayısı": "1 Parça"
+                },
+                "category": "Tava",
+                "variants": [
+                  "28 cm"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+              },
+              "insights": [
+                {
+                  "text": "Kalite ve Mükemmellik",
+                  "count": 3,
+                  "category": "praise",
+                  "evidence": [
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                },
+                {
+                  "text": "Harika",
+                  "count": 1,
+                  "category": "praise",
+                  "evidence": [
+                    "Harika"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                },
+                {
+                  "text": "The product received does not match the images shown.",
+                  "count": 1,
+                  "category": "complaint",
+                  "evidence": [
+                    "Resimdeki gelmiyor"
+                  ],
+                  "sourceUrls": [
+                    "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Tefal XL Force 2X Difüzyon Tabanlı Tava - 28 cm",
+                  "inStock": false,
+                  "reviews": [
+                    "Harika",
+                    "Kaliteli",
+                    "Kalite",
+                    "Mükemmel",
+                    "Resimdeki gelmiyor"
+                  ],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": true,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+                "https://www.amazon.com.tr/Tefal-Titanyum-Force-Dif%C3%BCzyon-Tabanl%C4%B1/dp/B0BQ7JDMWB"
+              ]
+            },
+            "created_at": "2026-12-02T11:42:02.602243+00:00",
+            "updated_at": "2026-12-02T11:43:25.305163+00:00"
+          },
+          "url": "http://localhost/api/public/kits/fe91f4ed-25a0-4f1b-9104-3c6991f6d321",
+          "responseTime": 379,
+          "duration": 379,
+          "size": 5586
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "XqEFVx4TbzOODNILolFu0"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "ueVR2iTiFzLPryGMJfxEd"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "LvAnnuY7igB-s47z_zBgO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.531682349,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-c0298e23-4723-4d85-bd7e-75b94fce42bb.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:43:27 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_303733_CHARS]",
+          "url": "http://localhost/api/kits/c0298e23-4723-4d85-bd7e-75b94fce42bb/pdf",
+          "responseTime": 1050,
+          "duration": 1050,
+          "size": 319372
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 608 to be above 10000",
+            "uid": "wA-MezHWHTNb_azsn0sSy"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "91Bbnv1O93Nlmj1xgU9rM"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "kks5YXzp5cnflpRhyR-Xe"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.156076776,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/fe91f4ed-25a0-4f1b-9104-3c6991f6d321/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:43:28 GMT",
+            "content-type": "video/mp4",
+            "content-length": "9058928",
+            "connection": "close",
+            "cf-ray": "a63a12f79c08c22b-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"357db3455f0d17a59a53b1b73415cef7\"",
+            "expires": "Wed, 02 Dec 2026 12:43:27 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:43:25 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a23691-16d0-7c37-be43-305ca97ae5bc",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_8606352_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/47e00d44-3481-48ed-8b27-584d6bce8ee0/c0298e23-4723-4d85-bd7e-75b94fce42bb/showcase.mp4?[REDACTED]",
+          "responseTime": 4096,
+          "duration": 4096,
+          "size": 9058928
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "gdBANo_I1BLxmoLtZyNAZ"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "Cym4Pu9z8kH9QtHHw3_fz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.20135677,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 18,
+      "passedRequests": 16,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 33,
+      "passedTests": 31,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

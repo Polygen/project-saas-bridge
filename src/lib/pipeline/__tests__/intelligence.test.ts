@@ -446,4 +446,115 @@ describe("runIntelligencePipeline", () => {
       hasQuestions: false,
     });
   });
+
+  it("uses WIRO_WORKFLOWS.sales in 1 DAG call when wiro.runWorkflow is available and reviews/questions exist", async () => {
+    const competitors: CompetitorListing[] = [
+      makeCompetitor({
+        sourceUrl: "https://comp-a.com/1",
+        price: 2000,
+        reviews: ["Hızlı demliyor", "Kapağı gevşek"],
+        questions: ["Su haznesi çıkıyor mu?"],
+      }),
+    ];
+
+    const runWorkflow = vi.fn().mockResolvedValueOnce({
+      praises: [
+        {
+          text: "Hızlı demliyor",
+          category: "praise",
+          count: 1,
+          sourceUrls: ["s://comp-a.com/1", "https://hallucinated.com/x"],
+          evidence: "Hızlı demliyor",
+        },
+      ],
+      complaints: [
+        {
+          text: "Kapağı gevşek",
+          category: "complaint",
+          count: 1,
+          sourceUrls: ["https://comp-a.com/1"],
+        },
+      ],
+      faqs: [
+        {
+          text: "Su haznesi çıkıyor mu?",
+          category: "faq",
+          count: 1,
+          sourceUrls: ["https://comp-a.com/1"],
+        },
+      ],
+      copy: {
+        salesTitle: "BrewMaster Akıllı Kahve Makinesi Pro",
+        description: "1450W gücüyle hızlı demleme.",
+        faqAnswers: [
+          {
+            question: "Su haznesi çıkıyor mu?",
+            answer: "Kullanıcılar su haznesini sormaktadır.",
+            sourceUrls: ["s://comp-a.com/1", "https://fake.com/nope"],
+          },
+        ],
+      },
+    });
+    const generateJson = vi.fn();
+
+    const result = await runIntelligencePipeline({
+      product: baseProduct,
+      competitors,
+      wiro: { generateJson, runWorkflow },
+    });
+
+    expect(runWorkflow).toHaveBeenCalledTimes(1);
+    expect(runWorkflow.mock.calls[0]?.[0]).toBe(
+      "sales-intelligence-workflow-2y57Y",
+    );
+    expect(generateJson).not.toHaveBeenCalled();
+    expect(result.insights).toHaveLength(3);
+    expect(result.insights[0]?.sourceUrls).toEqual(["https://comp-a.com/1"]);
+    expect(result.insights[0]?.evidence).toEqual(["Hızlı demliyor"]);
+    expect(result.copy.faqAnswers[0]?.sourceUrls).toEqual([
+      "https://comp-a.com/1",
+    ]);
+  });
+
+  it("falls back to generateJson when runWorkflow returns malformed output", async () => {
+    const competitors: CompetitorListing[] = [
+      makeCompetitor({
+        sourceUrl: "https://comp-a.com/1",
+        reviews: ["Hızlı demliyor"],
+        questions: [],
+      }),
+    ];
+
+    const runWorkflow = vi.fn().mockResolvedValueOnce({
+      praises: "not-valid-json",
+      copy: null,
+    });
+    const generateJson = vi
+      .fn()
+      .mockResolvedValueOnce([
+        {
+          text: "Hızlı demliyor",
+          category: "praise",
+          count: 1,
+          sourceUrls: ["https://comp-a.com/1"],
+        },
+      ])
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce({
+        salesTitle: "Fallback Title",
+        description: "Fallback description.",
+        faqAnswers: [],
+      });
+
+    const result = await runIntelligencePipeline({
+      product: baseProduct,
+      competitors,
+      wiro: { generateJson, runWorkflow },
+    });
+
+    expect(runWorkflow).toHaveBeenCalledTimes(1);
+    expect(generateJson).toHaveBeenCalledTimes(3);
+    expect(result.copy.salesTitle).toBe("Fallback Title");
+    expect(result.insights).toHaveLength(1);
+  });
 });

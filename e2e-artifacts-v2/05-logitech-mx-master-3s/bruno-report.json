@@ -1,0 +1,2270 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 521,
+          "duration": 521,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "SkwwuGoK-5DGVQIkUOuQ1"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "jjcbBpLkbt5SuCXwAncZB"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "i8me84fzyFM-uwMPCoPLK"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.782312679,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:40.902235+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 388,
+          "duration": 388,
+          "size": 496
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "ZAuIYFX7KVXVtFftv4kz8"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "g1mpqqm-f3mMjhUd3yKCi"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.572424224,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:41.233663+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 214,
+          "duration": 214,
+          "size": 509
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "z-8Nk1X4-0phbTSta26Bz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.387507341,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:41.390864+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 848,
+          "duration": 848,
+          "size": 528
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "MzwiUS0DntLQiN6L27MBG"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.038446649,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:52 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:51.742657+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 161,
+          "duration": 161,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "2-H-FF8Ub4V4W2okXH_pc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.343843178,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:51.742657+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 258,
+          "duration": 258,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "KHOBoLNSBQv9VKLZKSIzO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.437843709,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:51.742657+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 367,
+          "duration": 367,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "U5I6g8v0eHS4HN1wIbXc6"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.559039774,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:09 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:51.742657+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 326,
+          "duration": 326,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "8Nvv5Ht5wGkEJLyd7vfSN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.507337903,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:15 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:36:51.742657+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 611,
+          "duration": 611,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ZjRphEPkcljKOb-9RAUpg"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.786983505,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:20 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:15.688123+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 289,
+          "duration": 289,
+          "size": 4137
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "RwdNADoQHfNbJFIddGBIy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.447679432,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:15.688123+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 453,
+          "duration": 453,
+          "size": 4137
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "FfwxObm4G55hTwdjPm-ow"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.629904423,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:15.688123+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 369,
+          "duration": 369,
+          "size": 4137
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "eygf_LP3OLPuAdYx1gehV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.542851254,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:37 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "copy": {
+                "faqAnswers": [
+                  {
+                    "answer": "Evet, bu ürün 8.000 DPI çözünürlüğe sahip bir optik sensör kullanmaktadır.",
+                    "question": "Çözünürlük değeri doğru mu?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  },
+                  {
+                    "answer": "Logitech MX Master 3S modelinde toplam 7 adet tuş bulunmaktadır.",
+                    "question": "Tuş sayısı nedir?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  }
+                ],
+                "salesTitle": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "description": "Logitech MX Master 3S, 8.000 DPI optik sensörü ve herhangi bir yüzeyde izleme özelliği ile üstün performans sunar. Magspeed kaydırma ve sessiz tıklama özellikleriyle donatılan bu ergonomik mouse, Bluetooth veya Logi Bolt USB alıcı üzerinden bağlantı kurabilir. Çoklu bilgisayar AKIŞ kontrolü ve programlanabilir düğmeleri ile iş akışınızı optimize ederken, USB-C hızlı şarj desteği sayesinde tam şarjla 70 güne kadar pil ömrü sağlar. Windows, macOS, Chrome OS, Linux, iPadOS ve Android işletim sistemleriyle tam uyumludur."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-b0fb-7f91-87a5-4375b313e0e7",
+                "videoPosterPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "insights": [
+                {
+                  "text": "Performans faresi kimler için uygun?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Performans faresi kimler için uygun?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Çözünürlük değeri doğru mu?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Çözünürlük değeri doğru mu?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Tuş sayısı nedir?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": true,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:34.654586+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 743,
+          "duration": 743,
+          "size": 7742
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ILdllQKB5IF0WYeYr6Pmz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.906002051,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:43 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "copy": {
+                "faqAnswers": [
+                  {
+                    "answer": "Evet, bu ürün 8.000 DPI çözünürlüğe sahip bir optik sensör kullanmaktadır.",
+                    "question": "Çözünürlük değeri doğru mu?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  },
+                  {
+                    "answer": "Logitech MX Master 3S modelinde toplam 7 adet tuş bulunmaktadır.",
+                    "question": "Tuş sayısı nedir?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  }
+                ],
+                "salesTitle": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "description": "Logitech MX Master 3S, 8.000 DPI optik sensörü ve herhangi bir yüzeyde izleme özelliği ile üstün performans sunar. Magspeed kaydırma ve sessiz tıklama özellikleriyle donatılan bu ergonomik mouse, Bluetooth veya Logi Bolt USB alıcı üzerinden bağlantı kurabilir. Çoklu bilgisayar AKIŞ kontrolü ve programlanabilir düğmeleri ile iş akışınızı optimize ederken, USB-C hızlı şarj desteği sayesinde tam şarjla 70 güne kadar pil ömrü sağlar. Windows, macOS, Chrome OS, Linux, iPadOS ve Android işletim sistemleriyle tam uyumludur."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-b0fb-7f91-87a5-4375b313e0e7",
+                "videoPosterPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "insights": [
+                {
+                  "text": "Performans faresi kimler için uygun?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Performans faresi kimler için uygun?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Çözünürlük değeri doğru mu?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Çözünürlük değeri doğru mu?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Tuş sayısı nedir?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": true,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:34.654586+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 530,
+          "duration": 530,
+          "size": 7742
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "7fax4vpscFzzjnzBZjbT9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.713691847,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "user_id": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "copy": {
+                "faqAnswers": [
+                  {
+                    "answer": "Evet, bu ürün 8.000 DPI çözünürlüğe sahip bir optik sensör kullanmaktadır.",
+                    "question": "Çözünürlük değeri doğru mu?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  },
+                  {
+                    "answer": "Logitech MX Master 3S modelinde toplam 7 adet tuş bulunmaktadır.",
+                    "question": "Tuş sayısı nedir?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  }
+                ],
+                "salesTitle": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "description": "Logitech MX Master 3S, 8.000 DPI optik sensörü ve herhangi bir yüzeyde izleme özelliği ile üstün performans sunar. Magspeed kaydırma ve sessiz tıklama özellikleriyle donatılan bu ergonomik mouse, Bluetooth veya Logi Bolt USB alıcı üzerinden bağlantı kurabilir. Çoklu bilgisayar AKIŞ kontrolü ve programlanabilir düğmeleri ile iş akışınızı optimize ederken, USB-C hızlı şarj desteği sayesinde tam şarjla 70 güne kadar pil ömrü sağlar. Windows, macOS, Chrome OS, Linux, iPadOS ve Android işletim sistemleriyle tam uyumludur."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/showcase.mp4?[REDACTED]",
+                "videoPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-b0fb-7f91-87a5-4375b313e0e7",
+                "videoPosterPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "insights": [
+                {
+                  "text": "Performans faresi kimler için uygun?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Performans faresi kimler için uygun?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Çözünürlük değeri doğru mu?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Çözünürlük değeri doğru mu?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Tuş sayısı nedir?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": true,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:55.259428+00:00"
+          },
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+          "responseTime": 6986,
+          "duration": 6986,
+          "size": 8382
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "HIXF2W7dFzRxWKsYeEaKL"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "iVIf97balYAbSuM26jjXu"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "zviBs5WN-ZiuVYmcAnC1e"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "wtJHqAdJ7qPPqquLCyVXZ"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "T94knbVE268XelQvswx5k"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "wnpIQkp15k66uOaYo1-Hq"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "YOH5Spk9roDi9S-_ZHcQ9"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "hrU_WeFoHk-J2uPjWuTtH"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.143978762,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/e10414c6-2557-47c8-82a3-d9d271c79f23",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "71a8296b-91f4-4bf7-a43a-8cdbbb4da935",
+            "share_token": "e10414c6-2557-47c8-82a3-d9d271c79f23",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+            "payload": {
+              "copy": {
+                "faqAnswers": [
+                  {
+                    "answer": "Evet, bu ürün 8.000 DPI çözünürlüğe sahip bir optik sensör kullanmaktadır.",
+                    "question": "Çözünürlük değeri doğru mu?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  },
+                  {
+                    "answer": "Logitech MX Master 3S modelinde toplam 7 adet tuş bulunmaktadır.",
+                    "question": "Tuş sayısı nedir?",
+                    "sourceUrls": [
+                      "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                    ]
+                  }
+                ],
+                "salesTitle": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "description": "Logitech MX Master 3S, 8.000 DPI optik sensörü ve herhangi bir yüzeyde izleme özelliği ile üstün performans sunar. Magspeed kaydırma ve sessiz tıklama özellikleriyle donatılan bu ergonomik mouse, Bluetooth veya Logi Bolt USB alıcı üzerinden bağlantı kurabilir. Çoklu bilgisayar AKIŞ kontrolü ve programlanabilir düğmeleri ile iş akışınızı optimize ederken, USB-C hızlı şarj desteği sayesinde tam şarjla 70 güne kadar pil ömrü sağlar. Windows, macOS, Chrome OS, Linux, iPadOS ve Android işletim sistemleriyle tam uyumludur."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/showcase.mp4?[REDACTED]",
+                "videoPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-b0fb-7f91-87a5-4375b313e0e7",
+                "videoPosterPath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "910-006559",
+                "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+                "brand": "Logitech",
+                "specs": {
+                  "DPI": "8.000",
+                  "ASIN": "B07W5JKHFZ",
+                  "Şarj": "USB-C hızlı şarj",
+                  "Sensör": "Optik",
+                  "Boyutlar": "12.5 x 8.4 cm",
+                  "Ağırlık": "0.14 Kilogram",
+                  "Pil Ömrü": "70 güne kadar",
+                  "Tuş Sayısı": "7",
+                  "Model Numarası": "910-006559",
+                  "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+                  "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+                  "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android"
+                },
+                "category": "Mouse'lar",
+                "variants": [
+                  "Siyah",
+                  "Gri"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/TR-hq/2026/Marketing/BAUHomepage/LEGO_2-6_Dec_SWM._CB746309416_.png",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+              },
+              "insights": [
+                {
+                  "text": "Performans faresi kimler için uygun?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Performans faresi kimler için uygun?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Çözünürlük değeri doğru mu?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Çözünürlük değeri doğru mu?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                },
+                {
+                  "text": "Tuş sayısı nedir?",
+                  "count": 1,
+                  "category": "faq",
+                  "evidence": [
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrls": [
+                    "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559"
+                  ]
+                }
+              ],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Logitech Mx Master 3S Performans Kablosuz Sessiz USB Optik Mouse Siyah 910-006559",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [
+                    "Performans faresi kimler için uygun?",
+                    "Çözünürlük değeri doğru mu?",
+                    "Tuş sayısı nedir?"
+                  ],
+                  "sourceUrl": "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                  "variantMatch": true
+                },
+                {
+                  "price": null,
+                  "title": "Logitech MX Master 3S Siyah Kablosuz Mouse 910-006559 - 8000 DPI Optik Sensör Sessiz Tıklama 7 Tuşlu 10m Menzil",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": true,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 3
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+                "https://xcore.com.tr/urun/logitech-mx-master-3s-performans-kablosuz-sessiz-usb-optik-mouse-siyah-910-006559",
+                "https://www.kolayfirsat.com/logitech-mx-master-3s-siyah-kablosuz-mouse-910-006559---8000-dpi-optik-sensor-sessiz-tiklama-7-tuslu-10m-menzil-P0000DXP-p-?[REDACTED]"
+              ]
+            },
+            "created_at": "2026-12-02T11:36:40.902235+00:00",
+            "updated_at": "2026-12-02T11:37:55.259428+00:00"
+          },
+          "url": "http://localhost/api/public/kits/e10414c6-2557-47c8-82a3-d9d271c79f23",
+          "responseTime": 173,
+          "duration": 173,
+          "size": 8316
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "M7B1kWaTEVmRqPnIBIYif"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "a5-lvEsMDnV1sUXKItoZU"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "4FKNEhmIMSBAH0V_0aTU0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.333943836,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-71a8296b-91f4-4bf7-a43a-8cdbbb4da935.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:37:56 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_463633_CHARS]",
+          "url": "http://localhost/api/kits/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/pdf",
+          "responseTime": 830,
+          "duration": 830,
+          "size": 488362
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 502 to be above 10000",
+            "uid": "I_rihDAlrMsHhdV1fL5sV"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Y32RPzQ2ypK5jExUk78FU"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "5rLLN52BovgnOmXcyg-4V"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.944797638,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/e10414c6-2557-47c8-82a3-d9d271c79f23/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:37:58 GMT",
+            "content-type": "video/mp4",
+            "content-length": "4949338",
+            "connection": "close",
+            "cf-ray": "a63a0ae9af983ec1-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"321ae5309b0c256650442af839b88071\"",
+            "expires": "Wed, 02 Dec 2026 12:37:57 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:37:55 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368c-0e12-7ff6-8ce2-64634d1d7add",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_4716217_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/ade0ec02-c6c2-44dd-95fd-d68c1b2ce0f2/71a8296b-91f4-4bf7-a43a-8cdbbb4da935/showcase.mp4?[REDACTED]",
+          "responseTime": 2763,
+          "duration": 2763,
+          "size": 4949338
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "pSHfsnYMeF1ZJmMT67Uar"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "p5sP1TaHZ_1f_NNNhMNjX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 3.529786685,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 18,
+      "passedRequests": 16,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 33,
+      "passedTests": 31,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

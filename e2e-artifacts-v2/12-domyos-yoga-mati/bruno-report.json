@@ -1,0 +1,2138 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 513,
+          "duration": 513,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ZfPx6yudO39JhmF4BZStG"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "D8Ggqort_H7Vd1gS3BVOO"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "BKfBlSDNbn-zpfYjj5ttf"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.792379176,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:13.555851+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 332,
+          "duration": 332,
+          "size": 480
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "-aiZjWC_orYJxoiI6bb6U"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "zTGGZsM-FXhpUuGc1ZklL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.481107007,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:13.939417+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 324,
+          "duration": 324,
+          "size": 493
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "u1EXWrKpJWgRzmSdo3p5O"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.473839708,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:14.226039+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 317,
+          "duration": 317,
+          "size": 512
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "inWKIXNctT87kcUMQEDvT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.48981306,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:14.226039+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 329,
+          "duration": 329,
+          "size": 512
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "PocJCBNzt8RLir7-G6T5S"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.5100241279999995,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:14.226039+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 867,
+          "duration": 867,
+          "size": 512
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "lBWuFunSjyNzd2zupsgZN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.046902792,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:14.226039+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 262,
+          "duration": 262,
+          "size": 512
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "eWrhTJxiCEqfIJKeBpFW-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.444898697,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:14.226039+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 219,
+          "duration": 219,
+          "size": 512
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "QA6wW9foyxHLII0pVJTu0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.386695699,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:44.169156+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 185,
+          "duration": 185,
+          "size": 2870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "BCRsalG9mwSOBKUieWdji"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.345489396,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:44.169156+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 732,
+          "duration": 732,
+          "size": 2870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "MM5IaUj7bXL9TuaKc0fMg"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.874557021,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:44.169156+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 509,
+          "duration": 509,
+          "size": 2870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "P4ASMEqHz3TJgT-71Ripm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.687990498,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:44.169156+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 475,
+          "duration": 475,
+          "size": 2870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "OuXnuCQfr40DbayQQUbGL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.63455035,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:09 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:40:44.169156+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 252,
+          "duration": 252,
+          "size": 2870
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "7-T9FspeRPq_otMx8Kqpi"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.394437726,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:15 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:12.610004+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 298,
+          "duration": 298,
+          "size": 3180
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "xLL0_XXn1oDsAHW2V8zAI"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.458072221,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:20 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:12.610004+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 327,
+          "duration": 327,
+          "size": 3180
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "eUm3XbDWV2kVY1ih_kbiV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.494300777,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:12.610004+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 164,
+          "duration": 164,
+          "size": 3180
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "L-T_k2kYsoeBtNrMviVKv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.309459379,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:12.610004+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 619,
+          "duration": 619,
+          "size": 3180
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "PzYfQj5PMlHchsYcfXMIf"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.787241173,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:37 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "KIMJALY Yoga Matı - 5 Mm - Çelik Mavisi",
+                "description": "Yoga seanslarınız için tasarlanan KIMJALY 5 mm kalınlığındaki yoga matı, konfor ve dengeyi bir arada sunar. 185 cm uzunluğa sahip olan bu mat, doğru duruş sergilemenize yardımcı olacak hizalama çizgileri ile donatılmıştır. Kaymaz yapısı sayesinde güvenli bir antrenman imkanı sağlar. Ürün, kolay taşıma için taşıma kayışı ile birlikte gelir ve çelik mavisi / kırık beyaz renk seçeneğiyle sunulmaktadır. 2 yıl garanti kapsamındadır."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368f-55da-7dd0-8c96-615b94c1ee57",
+                "videoPosterPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:34.057563+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 537,
+          "duration": 537,
+          "size": 5464
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Ax-U_3QDyqHxDhwjSF3GE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.705406185,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:52 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "KIMJALY Yoga Matı - 5 Mm - Çelik Mavisi",
+                "description": "Yoga seanslarınız için tasarlanan KIMJALY 5 mm kalınlığındaki yoga matı, konfor ve dengeyi bir arada sunar. 185 cm uzunluğa sahip olan bu mat, doğru duruş sergilemenize yardımcı olacak hizalama çizgileri ile donatılmıştır. Kaymaz yapısı sayesinde güvenli bir antrenman imkanı sağlar. Ürün, kolay taşıma için taşıma kayışı ile birlikte gelir ve çelik mavisi / kırık beyaz renk seçeneğiyle sunulmaktadır. 2 yıl garanti kapsamındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4?[REDACTED]",
+                "videoPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368f-55da-7dd0-8c96-615b94c1ee57",
+                "videoPosterPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:51.909072+00:00"
+          },
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73",
+          "responseTime": 9288,
+          "duration": 9288,
+          "size": 6104
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UHXhwLPLpr_aq27sty8vb"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "s16aYfJRLhCOlxJFKVzWA"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "a4Shfpkh8pcTCYg4YNWsM"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "Zh67nfMOg0-BsEyodAvQD"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "bqbPxns2g5BeoCzg6rH6T"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "MRS61r2LBJrNfeXgQQ7R_"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "Oa9i-MIS53397OHT4kyzX"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "0XItSjau8EFBNTpZjt6Jq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 9.429163454,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:52 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+            "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+            "title": "www.decathlon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "KIMJALY Yoga Matı - 5 Mm - Çelik Mavisi",
+                "description": "Yoga seanslarınız için tasarlanan KIMJALY 5 mm kalınlığındaki yoga matı, konfor ve dengeyi bir arada sunar. 185 cm uzunluğa sahip olan bu mat, doğru duruş sergilemenize yardımcı olacak hizalama çizgileri ile donatılmıştır. Kaymaz yapısı sayesinde güvenli bir antrenman imkanı sağlar. Ürün, kolay taşıma için taşıma kayışı ile birlikte gelir ve çelik mavisi / kırık beyaz renk seçeneğiyle sunulmaktadır. 2 yıl garanti kapsamındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4?[REDACTED]",
+                "videoPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368f-55da-7dd0-8c96-615b94c1ee57",
+                "videoPosterPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "8785799",
+                "name": "Yoga Matı - 5 Mm - Mavi",
+                "brand": "KIMJALY",
+                "specs": {
+                  "renk": "çelik mavisi / Kırık beyaz",
+                  "garanti": "2 yıl",
+                  "uzunluk": "185 cm",
+                  "kalınlık": "5 mm",
+                  "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+                },
+                "category": "Yoga",
+                "variants": [
+                  "çelik mavisi / Kırık beyaz"
+                ],
+                "imageUrls": [
+                  "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+                  "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Kimjaly Mat Fiyatları - Epey",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+                  "variantMatch": false
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+                "https://www.epey.com/mat/kimjaly/"
+              ]
+            },
+            "created_at": "2026-12-02T11:40:13.555851+00:00",
+            "updated_at": "2026-12-02T11:41:51.909072+00:00"
+          },
+          "url": "http://localhost/api/public/kits/33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+          "responseTime": 233,
+          "duration": 233,
+          "size": 6038
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "vreBK5oRMeWhWKw7aVE_5"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "R_PLfpXsWRN7j8pA29YSa"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "42QqMr-aG41-DKCa__Axc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.374456072,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-a2c5348d-82c9-4670-b1b9-2815de89cf73.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:41:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_405888_CHARS]",
+          "url": "http://localhost/api/kits/a2c5348d-82c9-4670-b1b9-2815de89cf73/pdf",
+          "responseTime": 570,
+          "duration": 570,
+          "size": 426314
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 506 to be above 10000",
+            "uid": "GxXS9XC6KD9q3e8oSlrcb"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "f52nBmUKfiLwGPQqvYV2Z"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "wfQ-3GfQcPy2MB-lFSxHS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.682167394,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/33d9c898-9fd3-4a48-825b-5032bb45c6f8/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:41:53 GMT",
+            "content-type": "video/mp4",
+            "content-length": "8335203",
+            "connection": "close",
+            "cf-ray": "a63a10aadf6623b5-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"acea0b2de915b747a88c6a511c161d00\"",
+            "expires": "Wed, 02 Dec 2026 12:41:53 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:41:52 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368f-a6d0-7564-8776-c1457b0b2bb8",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_7921355_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4?[REDACTED]",
+          "responseTime": 2034,
+          "duration": 2034,
+          "size": 8335203
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "jh00OeUub0jpXVIC4anxB"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "ZXP_XrKGLlaUnuHJQM2rN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 3.013433868,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 22,
+      "passedRequests": 20,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 37,
+      "passedTests": 35,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

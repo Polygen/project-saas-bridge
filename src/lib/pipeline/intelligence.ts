@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { WIRO_WORKFLOWS } from "@/lib/clients/wiro";
 import {
   generatedCopySchema,
   insightItemSchema,
@@ -17,6 +18,11 @@ import type {
  */
 export interface WiroJsonRunner {
   generateJson<T>(prompt: string, schema: z.ZodType<T>): Promise<T>;
+  runWorkflow?: (
+    slug: string,
+    inputs: Record<string, unknown>,
+    options?: { timeoutMs?: number; signal?: AbortSignal },
+  ) => Promise<Record<string, unknown>>;
 }
 
 const localInsightItemSchema = insightItemSchema.extend({
@@ -191,6 +197,20 @@ function getEligibleSourceUrls(
   return new Set(competitors.map((c) => c.sourceUrl));
 }
 
+function normalizeKnownSourceUrl(
+  url: string,
+  eligible: Set<string>,
+): string {
+  if (eligible.has(url)) return url;
+  if (url.startsWith("s://")) {
+    const httpsCandidate = `https://${url.slice(4)}`;
+    if (eligible.has(httpsCandidate)) return httpsCandidate;
+    const httpCandidate = `http://${url.slice(4)}`;
+    if (eligible.has(httpCandidate)) return httpCandidate;
+  }
+  return url;
+}
+
 /**
  * Filters out hallucinated URLs and drops any insight with zero valid eligible sourceUrls.
  */
@@ -203,7 +223,11 @@ export function groundInsightsWithSources(
   for (const insight of insights) {
     const eligible = getEligibleSourceUrls(insight.category, competitors);
     const validUrls = Array.from(
-      new Set(insight.sourceUrls.filter((url) => eligible.has(url))),
+      new Set(
+        insight.sourceUrls
+          .map((url) => normalizeKnownSourceUrl(url, eligible))
+          .filter((url) => eligible.has(url)),
+      ),
     );
 
     if (validUrls.length === 0) {
@@ -282,6 +306,81 @@ export interface IntelligencePipelineResult {
   dataQuality: DataQuality;
 }
 
+function parseJsonValue(raw: unknown): unknown {
+  if (typeof raw !== "string") return raw;
+  const trimmed = raw.trim();
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
+  return JSON.parse(fenced ? fenced[1].trim() : trimmed);
+}
+
+function normalizeInsightArray(raw: unknown): unknown {
+  if (!Array.isArray(raw)) return raw;
+  return raw.map((item) => {
+    if (!item || typeof item !== "object") return item;
+    const record = item as Record<string, unknown>;
+    if (typeof record.evidence === "string") {
+      const trimmed = record.evidence.trim();
+      return {
+        ...record,
+        evidence: trimmed ? [trimmed] : undefined,
+      };
+    }
+    return record;
+  });
+}
+
+async function tryRunSalesWorkflow(params: {
+  product: ProductIdentity;
+  pricing: PricingAnalysis;
+  competitors: CompetitorListing[];
+  dataQuality: DataQuality;
+  wiro: WiroJsonRunner;
+}): Promise<{
+  rawPraises: InsightItem[];
+  rawComplaints: InsightItem[];
+  rawFaqs: InsightItem[];
+  rawCopy: GeneratedCopy;
+} | null> {
+  if (!params.wiro.runWorkflow) return null;
+
+  const reviewsPayload = params.competitors
+    .map((c) => ({ sourceUrl: c.sourceUrl, items: c.reviews }))
+    .filter((entry) => entry.items.length > 0);
+  const questionsPayload = params.competitors
+    .map((c) => ({ sourceUrl: c.sourceUrl, items: c.questions }))
+    .filter((entry) => entry.items.length > 0);
+
+  try {
+    const outputs = await params.wiro.runWorkflow(WIRO_WORKFLOWS.sales, {
+      product_json: JSON.stringify(params.product),
+      pricing_json: JSON.stringify(params.pricing),
+      reviews_json: JSON.stringify(reviewsPayload),
+      questions_json: JSON.stringify(questionsPayload),
+    });
+
+    const rawPraises = params.dataQuality.hasReviews
+      ? insightListSchema.parse(
+          normalizeInsightArray(parseJsonValue(outputs.praises ?? [])),
+        )
+      : [];
+    const rawComplaints = params.dataQuality.hasReviews
+      ? insightListSchema.parse(
+          normalizeInsightArray(parseJsonValue(outputs.complaints ?? [])),
+        )
+      : [];
+    const rawFaqs = params.dataQuality.hasQuestions
+      ? insightListSchema.parse(
+          normalizeInsightArray(parseJsonValue(outputs.faqs ?? [])),
+        )
+      : [];
+    const rawCopy = generatedCopySchema.parse(parseJsonValue(outputs.copy));
+
+    return { rawPraises, rawComplaints, rawFaqs, rawCopy };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Orchestrates pricing analysis, parallel insight extraction, source grounding, and sales copy generation.
  */
@@ -316,31 +415,58 @@ export async function runIntelligencePipeline({
 
   const pricing = calculatePricingAnalysis(competitors);
 
-  const [rawPraises, rawComplaints, rawFaqs] = await Promise.all([
-    dataQuality.hasReviews
-      ? analyzePraises(competitors, wiro, product)
-      : Promise.resolve([]),
-    dataQuality.hasReviews
-      ? analyzeComplaints(competitors, wiro, product)
-      : Promise.resolve([]),
-    dataQuality.hasQuestions
-      ? extractFaqs(competitors, wiro, product)
-      : Promise.resolve([]),
-  ]);
+  const workflowResult =
+    wiro.runWorkflow && (dataQuality.hasReviews || dataQuality.hasQuestions)
+      ? await tryRunSalesWorkflow({
+          product,
+          pricing,
+          competitors,
+          dataQuality,
+          wiro,
+        })
+      : null;
 
-  const praises = groundInsightsWithSources(rawPraises, competitors);
-  const complaints = groundInsightsWithSources(rawComplaints, competitors);
-  const faqs = groundInsightsWithSources(rawFaqs, competitors);
+  let praises: InsightItem[];
+  let complaints: InsightItem[];
+  let faqs: InsightItem[];
+  let rawCopy: GeneratedCopy;
+
+  if (workflowResult) {
+    praises = groundInsightsWithSources(workflowResult.rawPraises, competitors);
+    complaints = groundInsightsWithSources(
+      workflowResult.rawComplaints,
+      competitors,
+    );
+    faqs = groundInsightsWithSources(workflowResult.rawFaqs, competitors);
+    rawCopy = workflowResult.rawCopy;
+  } else {
+    const [rawPraises, rawComplaints, rawFaqs] = await Promise.all([
+      dataQuality.hasReviews
+        ? analyzePraises(competitors, wiro, product)
+        : Promise.resolve([]),
+      dataQuality.hasReviews
+        ? analyzeComplaints(competitors, wiro, product)
+        : Promise.resolve([]),
+      dataQuality.hasQuestions
+        ? extractFaqs(competitors, wiro, product)
+        : Promise.resolve([]),
+    ]);
+
+    praises = groundInsightsWithSources(rawPraises, competitors);
+    complaints = groundInsightsWithSources(rawComplaints, competitors);
+    faqs = groundInsightsWithSources(rawFaqs, competitors);
+
+    rawCopy = await generateSalesCopy({
+      product,
+      pricing,
+      praises,
+      complaints,
+      faqs,
+      wiro,
+    });
+  }
+
   const insights = [...praises, ...complaints, ...faqs];
-
-  const rawCopy = await generateSalesCopy({
-    product,
-    pricing,
-    praises,
-    complaints,
-    faqs,
-    wiro,
-  });
 
   const validFaqSources = getEligibleSourceUrls("faq", competitors);
   const groundedFaqAnswers =
@@ -348,7 +474,11 @@ export async function runIntelligencePipeline({
       ? []
       : rawCopy.faqAnswers.flatMap((faq) => {
           const validUrls = Array.from(
-            new Set(faq.sourceUrls.filter((url) => validFaqSources.has(url))),
+            new Set(
+              faq.sourceUrls
+                .map((url) => normalizeKnownSourceUrl(url, validFaqSources))
+                .filter((url) => validFaqSources.has(url)),
+            ),
           );
           return validUrls.length > 0 ? [{ ...faq, sourceUrls: validUrls }] : [];
         });

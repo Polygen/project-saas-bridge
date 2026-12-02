@@ -1,6 +1,8 @@
 import { z } from "zod";
 import {
   createScrapeDoClient,
+  isHtmlDataSufficient,
+  ScrapeDoError,
   type ScrapeDoClient,
   type ScrapePageOptions,
 } from "@/lib/clients/scrape-do";
@@ -84,6 +86,7 @@ export interface AcquisitionOptions {
   concurrency?: number;
   scrapeOptions?: ScrapePageOptions;
   cleanOptions?: Omit<CleanHtmlOptions, "sourceUrl">;
+  signal?: AbortSignal;
   onProductIdentified?: (product: ProductIdentity) => void;
 }
 
@@ -150,6 +153,9 @@ function resolveOptionalScrapeClient(
 
 function isIgnoredSearchDomain(hostname: string): boolean {
   const lower = hostname.toLowerCase();
+  if (/(?:^|\.)google\.[a-z.]+$/i.test(lower)) {
+    return true;
+  }
   return IGNORED_SEARCH_DOMAINS.some(
     (domain) => lower === domain || lower.endsWith(`.${domain}`),
   );
@@ -189,39 +195,15 @@ function buildBraveFallbackQuery(product: ProductIdentity): string {
   return isTurkish ? `${base} trendyol hepsiburada` : `${base} price`;
 }
 
-function extractSearchCandidateUrls(
-  html: string,
+function filterCandidateUrls(
+  rawUrls: string[],
   normalizedSourceUrl: string,
 ): string[] {
   const seen = new Set<string>([normalizedSourceUrl]);
   const candidates: string[] = [];
-  const rawMatches: string[] = [
-    ...[...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => m[1]),
-    ...[...html.matchAll(/url:"(https?:\/\/[^"]+)"/gi)].map((m) => m[1]),
-  ];
 
-  for (const rawMatch of rawMatches) {
+  for (const candidateUrl of rawUrls) {
     if (candidates.length >= MAX_SEARCH_CANDIDATES) break;
-
-    let rawHref = rawMatch.replace(/&amp;/g, "&").trim();
-    if (!rawHref || rawHref.startsWith("#")) continue;
-    if (rawHref.startsWith("//")) rawHref = `https:${rawHref}`;
-
-    let candidateUrl = rawHref;
-    try {
-      const parsed = new URL(rawHref);
-      if (
-        parsed.hostname === "duckduckgo.com" ||
-        parsed.hostname.endsWith(".duckduckgo.com")
-      ) {
-        const uddg = parsed.searchParams.get("uddg");
-        if (!uddg) continue;
-        candidateUrl = uddg;
-      }
-    } catch {
-      continue;
-    }
-
     if (!isSafeExternalUrl(candidateUrl)) continue;
 
     const parsedCandidate = new URL(candidateUrl);
@@ -242,6 +224,100 @@ function extractSearchCandidateUrls(
   }
 
   return candidates;
+}
+
+function extractSearchCandidateUrls(
+  html: string,
+  normalizedSourceUrl: string,
+): string[] {
+  const rawMatches: string[] = [
+    ...[...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => m[1]),
+    ...[...html.matchAll(/url:"(https?:\/\/[^"]+)"/gi)].map((m) => m[1]),
+  ];
+
+  const resolvedUrls: string[] = [];
+  for (const rawMatch of rawMatches) {
+    let rawHref = rawMatch.replace(/&amp;/g, "&").trim();
+    if (!rawHref || rawHref.startsWith("#")) continue;
+    if (rawHref.startsWith("//")) rawHref = `https:${rawHref}`;
+
+    try {
+      const parsed = new URL(rawHref);
+      if (
+        parsed.hostname === "duckduckgo.com" ||
+        parsed.hostname.endsWith(".duckduckgo.com")
+      ) {
+        const uddg = parsed.searchParams.get("uddg");
+        if (!uddg) continue;
+        resolvedUrls.push(uddg);
+      } else {
+        resolvedUrls.push(rawHref);
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return filterCandidateUrls(resolvedUrls, normalizedSourceUrl);
+}
+
+function extractSlugTokensFromPathname(pathname: string): string {
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    // keep raw pathname if malformed percent-encoding
+  }
+  const withoutExt = decoded.replace(/\.(?:html?|aspx?|php|jsp)$/i, "");
+  const segments = withoutExt
+    .split("/")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .filter((s) => !/^(?:p|dp|gp|product|urun|u|_|r-p\d+)$/i.test(s))
+    .filter((s) => !/^\d+$/.test(s));
+
+  return segments
+    .join(" ")
+    .replace(/[-_]+/g, " ")
+    .replace(/\b(?:p|pm|r)\s+\d+\b/gi, " ")
+    .replace(/\b\d{6,}\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeHost(hostname: string): string {
+  return hostname.toLowerCase().replace(/^www\./, "");
+}
+
+async function recoverCanonicalUrlOn404(
+  safeUrl: string,
+  scrapeClient: ScrapeDoClient,
+  signal?: AbortSignal,
+): Promise<string | null> {
+  if (typeof scrapeClient.searchGoogle !== "function") return null;
+
+  const parsed = new URL(safeUrl);
+  const slugTokens = extractSlugTokensFromPathname(parsed.pathname);
+  if (!slugTokens) return null;
+
+  try {
+    const query = `${slugTokens} site:${parsed.hostname}`;
+    const results = await scrapeClient.searchGoogle(query, { signal });
+    const targetHost = normalizeHost(parsed.hostname);
+
+    for (const result of results) {
+      if (!isSafeExternalUrl(result.url)) continue;
+      const candidate = new URL(result.url);
+      if (normalizeHost(candidate.hostname) !== targetHost) continue;
+      const normalized = candidate.toString();
+      if (normalized === safeUrl) continue;
+      return normalized;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
 }
 
 function getWiroClient(deps?: AcquisitionDeps): WiroClient {
@@ -265,18 +341,50 @@ export async function fetchProductPage(
   options?: {
     scrapeOptions?: ScrapePageOptions;
     cleanOptions?: Omit<CleanHtmlOptions, "sourceUrl">;
+    signal?: AbortSignal;
   },
 ): Promise<ScrapedPage> {
   const safeUrl = assertSafeExternalUrl(sourceUrl).toString();
   const scrapeClient = getScrapeClient(deps);
-  const scraped = await scrapeClient.scrape(safeUrl, options?.scrapeOptions);
+  const effectiveScrapeOptions: ScrapePageOptions = {
+    isSufficient: isHtmlDataSufficient,
+    ...options?.scrapeOptions,
+    signal: options?.scrapeOptions?.signal ?? options?.signal,
+  };
+
+  let targetUrl = safeUrl;
+  let scraped;
+  try {
+    scraped = await scrapeClient.scrape(safeUrl, effectiveScrapeOptions);
+  } catch (err) {
+    const isNotFound =
+      err instanceof ScrapeDoError &&
+      err.code === "HTTP_ERROR" &&
+      err.status === 404;
+    if (!isNotFound) {
+      throw err;
+    }
+
+    const canonicalUrl = await recoverCanonicalUrlOn404(
+      safeUrl,
+      scrapeClient,
+      effectiveScrapeOptions.signal,
+    );
+    if (!canonicalUrl) {
+      throw err;
+    }
+
+    targetUrl = canonicalUrl;
+    scraped = await scrapeClient.scrape(canonicalUrl, effectiveScrapeOptions);
+  }
+
   const cleaned = cleanHtml(scraped.html, {
     ...options?.cleanOptions,
-    sourceUrl: safeUrl,
+    sourceUrl: targetUrl,
   });
 
   return {
-    url: safeUrl,
+    url: targetUrl,
     html: scraped.html,
     cleaned,
   };
@@ -318,7 +426,7 @@ export async function extractProductIdentity(
 export async function identifyCompetitorUrls(
   product: ProductIdentity,
   deps?: AcquisitionDeps,
-  options?: { maxCompetitors?: number },
+  options?: { maxCompetitors?: number; signal?: AbortSignal },
 ): Promise<string[]> {
   const maxCompetitors = options?.maxCompetitors ?? DEFAULT_MAX_COMPETITORS;
   const wiroClient = getWiroClient(deps);
@@ -327,23 +435,61 @@ export async function identifyCompetitorUrls(
   let candidateUrls: string[] = [];
   const scrapeClient = resolveOptionalScrapeClient(deps);
   if (scrapeClient) {
-    try {
-      const query = buildCompetitorSearchQuery(product);
-      const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
-      const searchResult = await scrapeClient.scrape(searchUrl);
-      candidateUrls = extractSearchCandidateUrls(
-        searchResult.html,
-        normalizedSource,
-      );
-    } catch {
-      candidateUrls = [];
+    const query = buildCompetitorSearchQuery(product);
+    const hasShopping = typeof scrapeClient.searchGoogleShopping === "function";
+    const hasGoogleSearch = typeof scrapeClient.searchGoogle === "function";
+
+    if (hasShopping || hasGoogleSearch) {
+      const shoppingQuery = query.replace(/\s+fiyat$/, "");
+      const [shoppingOutcome, searchOutcome] = await Promise.allSettled([
+        hasShopping
+          ? scrapeClient.searchGoogleShopping!(shoppingQuery, {
+              signal: options?.signal,
+            })
+          : Promise.resolve([]),
+        hasGoogleSearch
+          ? scrapeClient.searchGoogle!(query, {
+              signal: options?.signal,
+            })
+          : Promise.resolve([]),
+      ]);
+
+      const pluginUrls: string[] = [];
+      if (shoppingOutcome.status === "fulfilled") {
+        for (const item of shoppingOutcome.value) {
+          pluginUrls.push(item.url);
+        }
+      }
+      if (searchOutcome.status === "fulfilled") {
+        for (const item of searchOutcome.value) {
+          pluginUrls.push(item.url);
+        }
+      }
+      candidateUrls = filterCandidateUrls(pluginUrls, normalizedSource);
+    }
+
+    if (candidateUrls.length === 0) {
+      try {
+        const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+        const searchResult = await scrapeClient.scrape(searchUrl, {
+          signal: options?.signal,
+        });
+        candidateUrls = extractSearchCandidateUrls(
+          searchResult.html,
+          normalizedSource,
+        );
+      } catch {
+        candidateUrls = [];
+      }
     }
 
     if (candidateUrls.length === 0) {
       try {
         const braveQuery = buildBraveFallbackQuery(product);
         const braveUrl = `https://search.brave.com/search?q=${encodeURIComponent(braveQuery)}`;
-        const braveResult = await scrapeClient.scrape(braveUrl);
+        const braveResult = await scrapeClient.scrape(braveUrl, {
+          signal: options?.signal,
+        });
         candidateUrls = extractSearchCandidateUrls(
           braveResult.html,
           normalizedSource,
@@ -433,10 +579,16 @@ export async function scrapeCompetitors(
     concurrency?: number;
     scrapeOptions?: ScrapePageOptions;
     cleanOptions?: Omit<CleanHtmlOptions, "sourceUrl">;
+    signal?: AbortSignal;
   },
 ): Promise<ScrapeCompetitorsResult> {
   const concurrency = Math.max(1, options?.concurrency ?? DEFAULT_CONCURRENCY);
   const scrapeClient = getScrapeClient(deps);
+  const effectiveScrapeOptions: ScrapePageOptions = {
+    isSufficient: isHtmlDataSufficient,
+    ...options?.scrapeOptions,
+    signal: options?.scrapeOptions?.signal ?? options?.signal,
+  };
 
   const pages: ScrapedCompetitorPage[] = [];
   const failures: CompetitorScrapeFailure[] = [];
@@ -448,7 +600,7 @@ export async function scrapeCompetitors(
         const safeUrl = assertSafeExternalUrl(rawUrl).toString();
         const scraped = await scrapeClient.scrape(
           safeUrl,
-          options?.scrapeOptions,
+          effectiveScrapeOptions,
         );
         const cleaned = cleanHtml(scraped.html, {
           ...options?.cleanOptions,
@@ -562,6 +714,7 @@ export async function runAcquisition(
   const productPage = await fetchProductPage(sourceUrl, deps, {
     scrapeOptions: options?.scrapeOptions,
     cleanOptions: options?.cleanOptions,
+    signal: options?.signal,
   });
 
   const product = await extractProductIdentity(
@@ -573,12 +726,14 @@ export async function runAcquisition(
 
   const competitorUrls = await identifyCompetitorUrls(product, deps, {
     maxCompetitors: options?.maxCompetitors,
+    signal: options?.signal,
   });
 
   const { pages, failures } = await scrapeCompetitors(competitorUrls, deps, {
     concurrency: options?.concurrency,
     scrapeOptions: options?.scrapeOptions,
     cleanOptions: options?.cleanOptions,
+    signal: options?.signal,
   });
 
   const competitors: CompetitorListing[] = [];

@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large benchmark MP4s (preserved locally + in Supabase Storage)
+e2e-artifacts-v2/**/*.mp4

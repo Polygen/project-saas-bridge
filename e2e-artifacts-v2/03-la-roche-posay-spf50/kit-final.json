@@ -1,0 +1,141 @@
+{
+  "id": "5c6950ff-f5f9-442f-89a0-fd5d9de881ae",
+  "user_id": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8",
+  "share_token": "a824a607-1c39-4a62-9a6b-9cba6a0f8fc9",
+  "title": "www.trendyol.com",
+  "status": "ready",
+  "source_url": "https://www.trendyol.com/la-rocheposay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p5770567",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid SPF50+ 50ML",
+      "description": "La Roche Posay Anthelios Uvmune 400 Invisible Fluid, tüm cilt tipleri için geliştirilmiş, SPF50+ seviyesinde yüksek koruma sağlayan bir yüz güneş kremidir. 50 ml hacmindeki tüp formuyla pratik kullanım sunan bu ürün, renksiz yapısı sayesinde ciltte beyaz kalıntı bırakmaz. Su bazlı formülü ile hızlı emilim sağlayan krem, aynı zamanda nemlendirici ve anti-alerjik özelliklere sahiptir. Fransa menşeli olan bu ürün, günlük güneş koruma ihtiyacınızı konforlu bir şekilde karşılar."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4?[REDACTED]",
+      "videoPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a23689-d267-7920-bdff-b16029e911ba",
+      "videoPosterPath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "22dfa19b-17e6-421c-93f6-b6e5d0d267a8/5c6950ff-f5f9-442f-89a0-fd5d9de881ae/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 4280.4,
+      "minPrice": 919.92,
+      "sourceUrls": [
+        "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+        "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+      ],
+      "medianPrice": 2600.16,
+      "marketPosition": "mid-market"
+    },
+    "product": {
+      "sku": null,
+      "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+      "brand": "La Roche Posay",
+      "specs": {
+        "SPF": "SPF 50 +",
+        "Tip": "Tüp",
+        "Form": "Krem",
+        "Hacim": "50 ml",
+        "Menşei": "FR",
+        "Cilt Tipi": "Tüm Cilt Tipleri",
+        "Görünüm": "Renksiz",
+        "Ek Özellik": "Anti Alerjik",
+        "Kutu Durumu": "Kutu yok",
+        "Kullanma Amacı": "Nemlendirici",
+        "Yaşlanma Karşıtı": "Hayır",
+        "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+      },
+      "category": "Yüz Güneş Kremi",
+      "variants": [],
+      "imageUrls": [
+        "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+      ],
+      "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+    },
+    "insights": [
+      {
+        "text": "Hızlı emilim ve su bazlı yapı",
+        "count": 2,
+        "category": "praise",
+        "evidence": [
+          "Çok güzel, hızlı emiliyor.",
+          "Su bazlı, o yüzden emilimi çok güzel."
+        ],
+        "sourceUrls": [
+          "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+        ]
+      },
+      {
+        "text": "Beyaz kalıntı bırakmaması",
+        "count": 2,
+        "category": "praise",
+        "evidence": [
+          "Harika, beyaz kalıntı bırakmıyor.",
+          "Ciltte beyazlık bırakmıyor."
+        ],
+        "sourceUrls": [
+          "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+        ]
+      }
+    ],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": 4280.4,
+        "title": "La Roche Posay Anthelios Uvmune 400 Oil Control Fluid Renkli Güneş Kremi SPF50+ 50ML - Genel",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+        "variantMatch": false
+      },
+      {
+        "price": 919.92,
+        "title": "La Roche Posay Anthelios UVmune 400 Invisible Fluid [SPF50+] - Güneş Kremi",
+        "inStock": false,
+        "reviews": [
+          "Kesinlikle almalısınız.",
+          "Sürekli kullandığım bir ürün, memnunum.",
+          "Çok güzel, hızlı emiliyor.",
+          "Su bazlı, o yüzden emilimi çok güzel.",
+          "Harika, beyaz kalıntı bırakmıyor.",
+          "Ciltte beyazlık bırakmıyor.",
+          "Üzerine çok güzel makyaj da yapabilirsiniz.",
+          "Lekelerim minimuma indi."
+        ],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": true,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 3
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567",
+      "https://www.akakce.com/gunes-kremi/en-ucuz-la-roche-posay-anthelios-uvmune-400-oil-control-fluid-renkli-spf50-50ml-genel-fiyati,1703811260.html",
+      "https://mydermy.com/products/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-i%CC%87cin-yuz-gunes-kremi-spf50"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:34:26.690121+00:00",
+  "updated_at": "2026-12-02T11:35:57.000183+00:00"
+}

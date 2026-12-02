@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-02T11:28:25.923Z",
+  "totalBenchmarkSpendUsd": 0.5675,
+  "imageResults": [
+    {
+      "slug": "logitech-mx-master-3s",
+      "category": "Electronics",
+      "model": "fal-ai/flux/dev/image-to-image",
+      "estimatedCostUsd": 0.03,
+      "latencySec": null,
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4cb90/bz-Kua3DJDVBR_3fVs8zt.jpg",
+      "qc": {
+        "productFidelityScore": 3,
+        "deformationDetected": true,
+        "misleadingFeatureDetected": true,
+        "passed": false,
+        "notes": "The generated image fails to depict the specific product, showing a cluttered wall of unrelated, distorted elements instead of the mouse."
+      }
+    },
+    {
+      "slug": "logitech-mx-master-3s",
+      "category": "Electronics",
+      "model": "fal-ai/nano-banana-2/edit",
+      "estimatedCostUsd": 0.08,
+      "latencySec": 11.87,
+      "requestId": "01a2367b-b3cd-7793-94bd-6bc8886052f1",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4ccb0/4gnjKmBusfbAWfDxGK_Ia_PUoG149a.jpg",
+      "qc": {
+        "productFidelityScore": 3,
+        "deformationDetected": true,
+        "misleadingFeatureDetected": true,
+        "passed": false,
+        "notes": "The generated image contains generic shipping boxes and a person, completely failing to depict the Logitech MX Master 3S mouse shown in the reference."
+      }
+    },
+    {
+      "slug": "logitech-mx-master-3s",
+      "category": "Electronics",
+      "model": "bytedance/seedream/v5/pro/edit",
+      "estimatedCostUsd": 0.0675,
+      "latencySec": 111.9,
+      "requestId": "01a2367c-01bf-7f61-8c75-e388dae99400",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4ccbd/zVITRHIOCpaiMxdRzKPWP_0e077a182ee6446d94cc00c25d369964.jpg",
+      "qc": {
+        "productFidelityScore": 4,
+        "deformationDetected": true,
+        "misleadingFeatureDetected": true,
+        "passed": false,
+        "notes": "The generated image contains significant structural warping and lacks the specific product shown in the reference."
+      }
+    },
+    {
+      "slug": "atomik-aliskanliklar",
+      "category": "Book / Text Label",
+      "model": "fal-ai/flux/dev/image-to-image",
+      "estimatedCostUsd": 0.03,
+      "latencySec": null,
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4cb9f/f0pAzediQJ6MCzx6iueIO.jpg",
+      "qc": {
+        "productFidelityScore": 4,
+        "deformationDetected": true,
+        "misleadingFeatureDetected": true,
+        "passed": false,
+        "notes": "The generated image contains significant text distortions and incorrect branding compared to the reference."
+      }
+    },
+    {
+      "slug": "atomik-aliskanliklar",
+      "category": "Book / Text Label",
+      "model": "fal-ai/nano-banana-2/edit",
+      "estimatedCostUsd": 0.08,
+      "latencySec": 11.23,
+      "requestId": "01a2367e-0228-7860-8733-8142503dd737",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4ccbf/k-YWZutUffmYLpdrnO1aH_9cjav1MP.jpg",
+      "qc": {
+        "productFidelityScore": 7,
+        "deformationDetected": false,
+        "misleadingFeatureDetected": false,
+        "passed": true,
+        "notes": "The generated image maintains high text accuracy and layout consistency with the reference cover."
+      }
+    },
+    {
+      "slug": "atomik-aliskanliklar",
+      "category": "Book / Text Label",
+      "model": "bytedance/seedream/v5/pro/edit",
+      "estimatedCostUsd": 0.0675,
+      "latencySec": 114.28,
+      "requestId": "01a2367e-50bd-7cc1-a57b-c7b58564b0f0",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4cccc/IXy4p3i-boaz6i_NTXdDH_0aa2e83812274ed687842d85aafeb464.jpg",
+      "qc": {
+        "productFidelityScore": 7,
+        "deformationDetected": false,
+        "misleadingFeatureDetected": false,
+        "passed": true,
+        "notes": "The book cover text and layout are highly accurate to the reference, maintaining correct typography and branding."
+      }
+    },
+    {
+      "slug": "philips-airfryer-xxl",
+      "category": "Kitchen Appliance",
+      "model": "fal-ai/flux/dev/image-to-image",
+      "estimatedCostUsd": 0.03,
+      "latencySec": null,
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4cba6/CmSYjP_-zSEJJPsODfPcR.jpg",
+      "qc": {
+        "productFidelityScore": 4,
+        "deformationDetected": true,
+        "misleadingFeatureDetected": true,
+        "passed": false,
+        "notes": "The interface is heavily distorted with illegible text and numerous invented icons that do not match the reference model."
+      }
+    },
+    {
+      "slug": "philips-airfryer-xxl",
+      "category": "Kitchen Appliance",
+      "model": "fal-ai/nano-banana-2/edit",
+      "estimatedCostUsd": 0.08,
+      "latencySec": 12.11,
+      "requestId": "01a23680-6e24-7ce1-abd6-2f7719631881",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4cccf/HpticatzEGZLK8E9TzVVt_WiCXxsIS.jpg",
+      "qc": {
+        "productFidelityScore": 7,
+        "deformationDetected": false,
+        "misleadingFeatureDetected": false,
+        "passed": true,
+        "notes": "The generated image maintains high structural accuracy and correctly replicates the interface layout and branding."
+      }
+    },
+    {
+      "slug": "philips-airfryer-xxl",
+      "category": "Kitchen Appliance",
+      "model": "bytedance/seedream/v5/pro/edit",
+      "estimatedCostUsd": 0.0675,
+      "latencySec": 134.42,
+      "requestId": "01a23680-d26e-7900-b4c5-c016ff0bf70c",
+      "imageUrl": "https://v3b.fal.media/files/b/0ab4ccdf/LHTkxzSvSbCbjU7TmMO0G_c08829528e3940ac8c4045426d1d0595.jpg",
+      "qc": {
+        "productFidelityScore": 7,
+        "deformationDetected": false,
+        "misleadingFeatureDetected": false,
+        "passed": true,
+        "notes": "The generated image maintains high accuracy in branding, interface layout, and overall product geometry."
+      }
+    }
+  ],
+  "videoResults": [
+    {
+      "model": "fal-ai/ltx-video/image-to-video",
+      "estimatedCostUsd": 0.02,
+      "latencySec": 69,
+      "durationSec": 5.042,
+      "in5To8sRange": true,
+      "bytes": 1064329,
+      "videoUrl": "https://v3b.fal.media/files/b/0ab4cb9b/bR2pA_xA-HFCeNunO07tf.mp4"
+    },
+    {
+      "model": "minimax/h3-max-turbo/image-to-video",
+      "estimatedCostUsd": 0.125,
+      "latencySec": 8.6,
+      "durationSec": 5.167,
+      "in5To8sRange": true,
+      "bytes": 7240538,
+      "requestId": "01a23682-fc8f-75f0-b680-8e59a62fa332",
+      "sourceImageModel": "bytedance/seedream/v5/pro/edit",
+      "videoUrl": "https://v3b.fal.media/files/b/0ab4cce0/ppnJs-rL-Z_7RKQJ5AAJb_minimax-h3.mp4"
+    }
+  ]
+}

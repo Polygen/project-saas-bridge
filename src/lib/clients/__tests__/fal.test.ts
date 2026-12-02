@@ -98,7 +98,7 @@ describe("createFalMediaClient", () => {
   });
 
   describe("generateImage", () => {
-    it("generates an image via sdk.subscribe using default model and returns URL + requestId", async () => {
+    it("generates an image via sdk.subscribe using default nano-banana-2/edit model and returns URL + requestId", async () => {
       const sdk = createMockSdk();
       vi.mocked(sdk.subscribe).mockResolvedValueOnce({
         requestId: "img-req-1",
@@ -120,14 +120,13 @@ describe("createFalMediaClient", () => {
         timeoutMs: 30_000,
       });
 
+      expect(DEFAULT_IMAGE_MODEL).toBe("fal-ai/nano-banana-2/edit");
       expect(sdk.subscribe).toHaveBeenCalledWith(DEFAULT_IMAGE_MODEL, {
         input: {
           prompt: "Minimalist espresso machine on sunlit marble counter",
-          image_url: "https://cdn.example.com/product.jpg",
-          acceleration: "high",
-          num_inference_steps: 24,
-          strength: 0.75,
+          image_urls: ["https://cdn.example.com/product.jpg"],
           output_format: "jpeg",
+          resolution: "1K",
         },
         timeout: 30_000,
       });
@@ -138,7 +137,36 @@ describe("createFalMediaClient", () => {
       });
     });
 
-    it("applies flux/dev/image-to-image MCP defaults when strength is omitted and allows strength override", async () => {
+    it("supports seedream models with image_urls, jpeg output_format, and 1K resolution", async () => {
+      process.env.FAL_IMAGE_MODEL = "fal-ai/bytedance/seedream/v4/edit";
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe).mockResolvedValueOnce({
+        requestId: "img-seedream",
+        data: { images: [{ url: "https://fal.media/files/seedream.jpg" }] },
+      });
+
+      const client = createFalMediaClient({ sdk });
+      await client.generateImage({
+        prompt: "Product on oak desk",
+        imageUrl: "https://cdn.example.com/product.jpg",
+      });
+
+      expect(sdk.subscribe).toHaveBeenCalledWith(
+        "fal-ai/bytedance/seedream/v4/edit",
+        {
+          input: {
+            prompt: "Product on oak desk",
+            image_urls: ["https://cdn.example.com/product.jpg"],
+            output_format: "jpeg",
+            resolution: "1K",
+          },
+          timeout: undefined,
+        },
+      );
+    });
+
+    it("preserves flux/dev/image-to-image input format when overridden via FAL_IMAGE_MODEL", async () => {
+      process.env.FAL_IMAGE_MODEL = "fal-ai/flux/dev/image-to-image";
       const sdk = createMockSdk();
       vi.mocked(sdk.subscribe)
         .mockResolvedValueOnce({
@@ -161,28 +189,36 @@ describe("createFalMediaClient", () => {
         strength: 0.55,
       });
 
-      expect(sdk.subscribe).toHaveBeenNthCalledWith(1, DEFAULT_IMAGE_MODEL, {
-        input: {
-          prompt: "Product on oak desk",
-          image_url: "https://cdn.example.com/product.jpg",
-          acceleration: "high",
-          num_inference_steps: 24,
-          strength: 0.75,
-          output_format: "jpeg",
+      expect(sdk.subscribe).toHaveBeenNthCalledWith(
+        1,
+        "fal-ai/flux/dev/image-to-image",
+        {
+          input: {
+            prompt: "Product on oak desk",
+            image_url: "https://cdn.example.com/product.jpg",
+            acceleration: "high",
+            num_inference_steps: 24,
+            strength: 0.75,
+            output_format: "jpeg",
+          },
+          timeout: undefined,
         },
-        timeout: undefined,
-      });
-      expect(sdk.subscribe).toHaveBeenNthCalledWith(2, DEFAULT_IMAGE_MODEL, {
-        input: {
-          prompt: "Product on oak desk",
-          image_url: "https://cdn.example.com/product.jpg",
-          acceleration: "high",
-          num_inference_steps: 24,
-          strength: 0.55,
-          output_format: "jpeg",
+      );
+      expect(sdk.subscribe).toHaveBeenNthCalledWith(
+        2,
+        "fal-ai/flux/dev/image-to-image",
+        {
+          input: {
+            prompt: "Product on oak desk",
+            image_url: "https://cdn.example.com/product.jpg",
+            acceleration: "high",
+            num_inference_steps: 24,
+            strength: 0.55,
+            output_format: "jpeg",
+          },
+          timeout: undefined,
         },
-        timeout: undefined,
-      });
+      );
     });
 
     it("supports single image response shape ({ image: { url } })", async () => {
@@ -255,7 +291,7 @@ describe("createFalMediaClient", () => {
   });
 
   describe("video queue lifecycle", () => {
-    it("submits async video generation job and returns requestId", async () => {
+    it("submits async video generation job with minimax/h3-max-turbo default and returns requestId", async () => {
       const sdk = createMockSdk();
       vi.mocked(sdk.queue.submit).mockResolvedValueOnce({
         request_id: "vid-req-123",
@@ -270,13 +306,14 @@ describe("createFalMediaClient", () => {
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });
 
-      expect(DEFAULT_VIDEO_MODEL).toBe("fal-ai/ltx-video/image-to-video");
+      expect(DEFAULT_VIDEO_MODEL).toBe("minimax/h3-max-turbo/image-to-video");
       expect(sdk.queue.submit).toHaveBeenCalledWith(DEFAULT_VIDEO_MODEL, {
         input: {
           prompt: "Slow cinematic pan around espresso machine",
           image_url: "https://fal.media/files/lifestyle-1.png",
-          num_inference_steps: 24,
-          guidance_scale: 3,
+          duration: 6,
+          resolution: "768P",
+          prompt_expansion_mode: "disabled",
         },
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });
@@ -285,6 +322,53 @@ describe("createFalMediaClient", () => {
         model: DEFAULT_VIDEO_MODEL,
         status: "pending",
       });
+    });
+
+    it("preserves ltx-video and kling-video input formats when overridden via FAL_VIDEO_MODEL", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.queue.submit)
+        .mockResolvedValueOnce({ request_id: "vid-ltx", status: "IN_QUEUE" })
+        .mockResolvedValueOnce({ request_id: "vid-kling", status: "IN_QUEUE" });
+
+      process.env.FAL_VIDEO_MODEL = "fal-ai/ltx-video/image-to-video";
+      const ltxClient = createFalMediaClient({ sdk });
+      await ltxClient.submitVideo({
+        prompt: "LTX pan",
+        imageUrl: "https://fal.media/files/lifestyle-1.png",
+        durationSeconds: 6,
+      });
+
+      process.env.FAL_VIDEO_MODEL = "fal-ai/kling-video/v2/master/image-to-video";
+      const klingClient = createFalMediaClient({ sdk });
+      await klingClient.submitVideo({
+        prompt: "Kling pan",
+        imageUrl: "https://fal.media/files/lifestyle-1.png",
+        durationSeconds: 6,
+      });
+
+      expect(sdk.queue.submit).toHaveBeenNthCalledWith(
+        1,
+        "fal-ai/ltx-video/image-to-video",
+        {
+          input: {
+            prompt: "LTX pan",
+            image_url: "https://fal.media/files/lifestyle-1.png",
+            num_inference_steps: 24,
+            guidance_scale: 3,
+          },
+        },
+      );
+      expect(sdk.queue.submit).toHaveBeenNthCalledWith(
+        2,
+        "fal-ai/kling-video/v2/master/image-to-video",
+        {
+          input: {
+            prompt: "Kling pan",
+            image_url: "https://fal.media/files/lifestyle-1.png",
+            duration: "5",
+          },
+        },
+      );
     });
 
     it("rejects submitVideo with invalid duration or empty inputs", async () => {

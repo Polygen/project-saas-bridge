@@ -1,0 +1,79 @@
+{
+  "id": "8aec817f-141c-4e68-834a-0171e7522698",
+  "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+  "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+  "title": "www.mediamarkt.com.tr",
+  "status": "ready",
+  "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu - Beyaz (Bilkom Garantili)",
+      "description": "PlayStation 5 deneyiminizi SONY Dualsense Controller ile bir üst seviyeye taşıyın. Hem kablolu hem de kablosuz bağlantı seçeneği sunan bu beyaz renkli oyun kolu, uyarlanabilir tetikler ve dokunsal geri bildirim özellikleri sayesinde oyun içindeki aksiyonları hissetmenizi sağlar. Yerleşik mikrofonu ile iletişim kurabilir, USB Type-C bağlantısı ile kolayca şarj edebilirsiniz. PlayStation 5, PC, Mac, Android ve iOS cihazlarla tam uyumlu olan bu ürün, Bilkom garantisi altındadır."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4?[REDACTED]",
+      "videoPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a2368d-754f-7d52-85c3-6f7669902df5",
+      "videoPosterPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "153347180",
+      "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+      "brand": "SONY",
+      "specs": {
+        "Renk": "Beyaz",
+        "Garanti": "Bilkom Garantili",
+        "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+        "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+        "Bağlantı Tipi": "Kablolu ve Kablosuz"
+      },
+      "category": "PlayStation 5 Aksesuarları",
+      "variants": [
+        "Beyaz"
+      ],
+      "imageUrls": [
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+        "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+      ],
+      "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": false,
+      "verifiedSourceCount": 1
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:38:18.863508+00:00",
+  "updated_at": "2026-12-02T11:39:56.066347+00:00"
+}

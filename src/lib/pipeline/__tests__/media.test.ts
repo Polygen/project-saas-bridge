@@ -87,6 +87,34 @@ describe("media pipeline (BE-23..BE-27)", () => {
       });
     });
 
+    it("supports optional storyboard and preserveFeatures in mediaPromptsSchema and passes referenceImageUrl when provided", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Sunlit counter shot",
+        videoPrompt: "Slow orbit around machine",
+        durationSeconds: 6,
+        storyboard: ["Wide shot", "Close-up crema pour"],
+        preserveFeatures: ["Brushed steel body", "Dual gauge"],
+      });
+
+      const prompts = await generateMediaPrompts(
+        sampleProduct,
+        wiro,
+        "https://cdn.example.com/products/aerobrew-pro.jpg",
+      );
+
+      expect(wiro).toHaveBeenCalledWith(
+        expect.objectContaining({
+          referenceImageUrl:
+            "https://cdn.example.com/products/aerobrew-pro.jpg",
+        }),
+      );
+      expect(prompts.storyboard).toEqual(["Wide shot", "Close-up crema pour"]);
+      expect(prompts.preserveFeatures).toEqual([
+        "Brushed steel body",
+        "Dual gauge",
+      ]);
+    });
+
     it("rejects out-of-range video duration from Wiro output", async () => {
       const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
         lifestyleImagePrompt: "Nice lifestyle photo",
@@ -697,6 +725,148 @@ describe("media pipeline (BE-23..BE-27)", () => {
         videoPath: "u1/k1/showcase.mp4",
         status: "ready",
       });
+    });
+
+    it("passes referenceImageUrl to wiro and triggers 1 corrective regeneration when creativeQc detects deformation", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Espresso machine on sunlit counter",
+        videoPrompt: "Slow orbit around machine",
+        durationSeconds: 6,
+      });
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage)
+        .mockResolvedValueOnce({
+          imageUrl: "https://fal.media/files/deformed.png",
+          contentType: "image/png",
+          requestId: "img-bad",
+        })
+        .mockResolvedValueOnce({
+          imageUrl: "https://fal.media/files/fixed.png",
+          contentType: "image/png",
+          requestId: "img-good",
+        });
+      vi.mocked(falClient.submitVideo).mockResolvedValueOnce({
+        requestId: "vid-qc-1",
+        model: "minimax/h3-max-turbo/image-to-video",
+        status: "pending",
+      });
+
+      const creativeQc = vi.fn().mockResolvedValueOnce({
+        passed: false,
+        deformationDetected: true,
+        misleadingFeatureDetected: false,
+        issues: ["Pressure gauge is warped"],
+      });
+
+      const { supabase } = createMockSupabase();
+      const fetchFn = vi.fn().mockResolvedValue(
+        new Response(new Uint8Array([1, 2, 3]), {
+          status: 200,
+          headers: { "content-type": "image/png" },
+        }),
+      );
+
+      const assets = await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+        creativeQc,
+      });
+
+      expect(wiro).toHaveBeenCalledWith(
+        expect.objectContaining({
+          referenceImageUrl:
+            "https://cdn.example.com/products/aerobrew-pro.jpg",
+        }),
+      );
+      expect(creativeQc).toHaveBeenCalledTimes(1);
+      expect(creativeQc).toHaveBeenCalledWith({
+        product: sampleProduct,
+        referenceImageUrl:
+          "https://cdn.example.com/products/aerobrew-pro.jpg",
+        generatedImageUrl: "https://fal.media/files/deformed.png",
+      });
+      expect(falClient.generateImage).toHaveBeenCalledTimes(2);
+      const secondPrompt =
+        vi.mocked(falClient.generateImage).mock.calls[1][0].prompt;
+      expect(secondPrompt).toContain("Espresso machine on sunlit counter");
+      expect(secondPrompt).toContain("Pressure gauge is warped");
+      expect(secondPrompt.toLowerCase()).toContain("deformation");
+      expect(falClient.submitVideo).toHaveBeenCalledWith(
+        expect.objectContaining({
+          imageUrl: "https://fal.media/files/fixed.png",
+        }),
+      );
+      expect(assets.lifestyleImageUrl).toBe(
+        "https://fal.media/files/fixed.png",
+      );
+    });
+
+    it("does not regenerate when creativeQc passes and degrades gracefully if creativeQc throws", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Espresso machine on counter",
+        videoPrompt: "Slow orbit",
+        durationSeconds: 6,
+      });
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValue({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "img-1",
+      });
+      vi.mocked(falClient.submitVideo).mockResolvedValue({
+        requestId: "vid-1",
+        model: "minimax/h3-max-turbo/image-to-video",
+        status: "pending",
+      });
+      const { supabase } = createMockSupabase();
+      const fetchFn = vi.fn().mockImplementation(async () =>
+        new Response(new Uint8Array([1, 2]), {
+          status: 200,
+          headers: { "content-type": "image/png" },
+        }),
+      );
+
+      const creativeQcPass = vi.fn().mockResolvedValue({
+        passed: true,
+        deformationDetected: false,
+        misleadingFeatureDetected: false,
+        issues: [],
+      });
+
+      await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+        creativeQc: creativeQcPass,
+      });
+      expect(falClient.generateImage).toHaveBeenCalledTimes(1);
+
+      const creativeQcThrow = vi
+        .fn()
+        .mockRejectedValue(new Error("QC service unavailable"));
+      const assets = await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+        creativeQc: creativeQcThrow,
+      });
+      expect(falClient.generateImage).toHaveBeenCalledTimes(2);
+      expect(assets.lifestyleImageUrl).toBe(
+        "https://fal.media/files/lifestyle.png",
+      );
     });
   });
 

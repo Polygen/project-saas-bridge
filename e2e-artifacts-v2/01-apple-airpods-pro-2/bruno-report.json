@@ -1,0 +1,2230 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 528,
+          "duration": 528,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "jIKVHRa07nmWHTj-SbhC8"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "7YYGMjz6YdhFHkpoNF9IS"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "aS5943qUYEQbgZUP1bnYT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.812274629,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:26.63597+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 383,
+          "duration": 383,
+          "size": 514
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "7ANjajlqs_HWxR5hJGkd7"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "Gy4TxqZSoc6eqHsFi77Wi"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.553267798,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:27 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.082362+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 309,
+          "duration": 309,
+          "size": 528
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "3a8G86RwpM-vd9LtHz0F8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.479977041,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:32 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 489,
+          "duration": 489,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "l2b3bWy52nNq6C67TlRB8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.6636346490000005,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 351,
+          "duration": 351,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "pCY5romYZFIDFDNy44vl-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.5227888400000005,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 406,
+          "duration": 406,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "w-qwOikGUlUEs4Q_myRe9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.58069202,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 469,
+          "duration": 469,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "_OUbYNPbbq1RYgnvCXtt1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.638053162,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 329,
+          "duration": 329,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "vX6SBLT5V17h6Hn36-CGX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.492824896,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:00 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 469,
+          "duration": 469,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "L-V1i-yDxyYJE8f1ck7Lz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.617016896,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 502,
+          "duration": 502,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "9b-76WV75P1ttqAGMZvCq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.646260588,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:11 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 217,
+          "duration": 217,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "cTsMz5O_9AuGFWWZO3LrQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.379282393,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 432,
+          "duration": 432,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "qX8qi10K_WKgjXrwaWkBK"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.591729517,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:34:27.532049+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 267,
+          "duration": 267,
+          "size": 547
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "G6N_g0eIfXqw35ADa_YMo"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.420061023,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 369,
+          "duration": 369,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UKterqP1aBxPLbXveA3i_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.541739262,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:33 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 170,
+          "duration": 170,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VjN8Gzd2cZsGXrjK-J6nK"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.330821293,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 3050,
+          "duration": 3050,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ceJCpz8lNpfJNFkcze7IM"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 8.22139395,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 346,
+          "duration": 346,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "WRiNtcIDLVKIxcQ-ykdMc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.487964408,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 1024,
+          "duration": 1024,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "XbZB0_HriJDt-scfRWxYH"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.191762724,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:59 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 366,
+          "duration": 366,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "pyfjezZSnaCLU3M2eVqp8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.529355321,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 636,
+          "duration": 636,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "xrR1MMaYFg-MVAX0lxtAz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.78748128,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:10 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:35:23.89842+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 482,
+          "duration": 482,
+          "size": 1561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "OcPGb2N5oBlOLlB5C-GAk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.646714126,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Apple AirPods Pro 2. Nesil MagSafe Şarj Kutusu (USB-C) - MTJV3TU/A",
+                "description": "Apple AirPods Pro 2. Nesil, H2 Apple çip ile güçlendirilmiş üstün bir ses deneyimi sunar. Aktif Gürültü Önleme (ANC) özelliği ve dokunmatik kontrol imkanı sunan bu kulakiçi stereo kulaklık, Bluetooth 5.3 teknolojisi ile kesintisiz bağlantı sağlar. IP54 derecesi ile suya ve tere dayanıklı yapıdadır. MagSafe (USB-C) şarj kutusu ile birlikte gelen ürün, 24 ay garanti süresine sahiptir."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368a-6ea7-7ef0-ac39-28415345020c",
+                "videoPosterPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:36:12.237747+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 1240,
+          "duration": 1240,
+          "size": 3811
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "g72VubSdjoXJojaStErry"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.40400169,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:29 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "user_id": "d5f9f35e-ea81-4a88-a926-1901c43a53e3",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Apple AirPods Pro 2. Nesil MagSafe Şarj Kutusu (USB-C) - MTJV3TU/A",
+                "description": "Apple AirPods Pro 2. Nesil, H2 Apple çip ile güçlendirilmiş üstün bir ses deneyimi sunar. Aktif Gürültü Önleme (ANC) özelliği ve dokunmatik kontrol imkanı sunan bu kulakiçi stereo kulaklık, Bluetooth 5.3 teknolojisi ile kesintisiz bağlantı sağlar. IP54 derecesi ile suya ve tere dayanıklı yapıdadır. MagSafe (USB-C) şarj kutusu ile birlikte gelen ürün, 24 ay garanti süresine sahiptir."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4?[REDACTED]",
+                "videoPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368a-6ea7-7ef0-ac39-28415345020c",
+                "videoPosterPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:36:29.44883+00:00"
+          },
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73",
+          "responseTime": 7424,
+          "duration": 7424,
+          "size": 4450
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "b7d1GSeZMqN3dg-yJbiUL"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "w2tw6nlxHyEYlGFEwyb5S"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "4IkBbpRxVXVxhC5rrWXLw"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "pUjl24k4gW-GPy-rTp5Dc"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "_89MXYceHhpqm_Yg1bl_5"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "lME0fbhd6qXg97BDL9hl_"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "umKY3NPHwf8qHwxNj7bNA"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "YU0bZNSa6v2w1cUK2B2q0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.563828355,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/bdefb06f-3974-4472-bcf6-2b0604c0c021",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:30 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "f6d9152a-6381-41c1-b86a-c305411c7b73",
+            "share_token": "bdefb06f-3974-4472-bcf6-2b0604c0c021",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Apple AirPods Pro 2. Nesil MagSafe Şarj Kutusu (USB-C) - MTJV3TU/A",
+                "description": "Apple AirPods Pro 2. Nesil, H2 Apple çip ile güçlendirilmiş üstün bir ses deneyimi sunar. Aktif Gürültü Önleme (ANC) özelliği ve dokunmatik kontrol imkanı sunan bu kulakiçi stereo kulaklık, Bluetooth 5.3 teknolojisi ile kesintisiz bağlantı sağlar. IP54 derecesi ile suya ve tere dayanıklı yapıdadır. MagSafe (USB-C) şarj kutusu ile birlikte gelen ürün, 24 ay garanti süresine sahiptir."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4?[REDACTED]",
+                "videoPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368a-6ea7-7ef0-ac39-28415345020c",
+                "videoPosterPath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "MTJV3TU/A",
+                "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+                "brand": "Apple",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Çip": "H2 Apple çip",
+                  "Stok Kodu": "HBCV00004XM0O8",
+                  "IP Derecesi": "IP54",
+                  "Şarj Kutusu": "MagSafe (USB-C)",
+                  "Kulaklık Tipi": "Stereo",
+                  "Kullanım Tipi": "Kulakiçi",
+                  "Bluetooth Versiyon": "5.3",
+                  "Dokunmatik Kontrol": "Var",
+                  "Müzik Dinleyebilme": "Var",
+                  "Garanti Süresi (Ay)": "24",
+                  "Çift Telefon Desteği": "Yok",
+                  "Suya & Tere Dayanıklı": "Evet",
+                  "Aktif Gürültü Önleme (ANC)": "Var"
+                },
+                "category": "Bluetooth Kulaklıklar",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+                  "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+              ]
+            },
+            "created_at": "2026-12-02T11:34:26.63597+00:00",
+            "updated_at": "2026-12-02T11:36:29.44883+00:00"
+          },
+          "url": "http://localhost/api/public/kits/bdefb06f-3974-4472-bcf6-2b0604c0c021",
+          "responseTime": 280,
+          "duration": 280,
+          "size": 4384
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "OHiJ1izXhahsa0YMB7jCU"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "8yYdrCd_A7bHB2ZbEG3Vw"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "jl8SToHKEYhng1aeeMkN8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.420331378,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-f6d9152a-6381-41c1-b86a-c305411c7b73.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:36:30 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_379743_CHARS]",
+          "url": "http://localhost/api/kits/f6d9152a-6381-41c1-b86a-c305411c7b73/pdf",
+          "responseTime": 841,
+          "duration": 841,
+          "size": 399211
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 599 to be above 10000",
+            "uid": "zAHk9vTQdh13WtHbuyyCU"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "GcblmF_ZI1qGxzHU7_GFq"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "TIN5jK3DZ0UTEuWhy8Dmt"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.943245845,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/bdefb06f-3974-4472-bcf6-2b0604c0c021/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:36:32 GMT",
+            "content-type": "video/mp4",
+            "content-length": "4226357",
+            "connection": "close",
+            "cf-ray": "a63a08d29c4c9c23-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"e62cc48d261a1b1b5bfdfc17e0bb25ba\"",
+            "expires": "Wed, 02 Dec 2026 12:36:31 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:36:30 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368a-bfa3-7682-bd30-cb507c945eeb",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_4030484_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/d5f9f35e-ea81-4a88-a926-1901c43a53e3/f6d9152a-6381-41c1-b86a-c305411c7b73/showcase.mp4?[REDACTED]",
+          "responseTime": 3634,
+          "duration": 3634,
+          "size": 4226357
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "_ApMn5Smg8JLce_HL0Pfg"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "OI0AIz4R3QFd-WTw97Aab"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 4.837799138,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 26,
+      "passedRequests": 22,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 41,
+      "passedTests": 37,
+      "failedTests": 4,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

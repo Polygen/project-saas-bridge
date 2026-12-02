@@ -1,0 +1,1669 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "120948b6-86bd-4323-8813-e461a47443ad",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 516,
+          "duration": 516,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Phrsa4Z49SErE2RWeh5s9"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "JRqWg92cuoiYrDXy6cXpt"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "m0GV2RrUeiOxetlXTbvZp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.803455099,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:26.642552+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 398,
+          "duration": 398,
+          "size": 541
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "eTxyO3SYBlfI28sgsMrbg"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "LOFkvFiF3U_UJHLb6bIl5"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.576491267,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:27 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:27.095772+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 393,
+          "duration": 393,
+          "size": 554
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "2IeGzQUwW6XuOI_K7P0MK"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.565442022,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:32 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:27.495327+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 399,
+          "duration": 399,
+          "size": 573
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "DQheWbEgSN92I73bb5_vS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.590906125,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:27.495327+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 388,
+          "duration": 388,
+          "size": 573
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "KSIlzV93OwBG5_-Xa2df-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.575316896,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 436,
+          "duration": 436,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "QqMkVWAgYS_UGfCxBUmD1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.616407397,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 434,
+          "duration": 434,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "2CpkEYFLzH2pV9tz_eUkS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.611043312,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:34:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 336,
+          "duration": 336,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "l1P7kR_3d-e0rr0ya3Dt9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.523427311,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 657,
+          "duration": 657,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "J0y62FHTaU_hKpCfi-fAU"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.828229048,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 247,
+          "duration": 247,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "qiSIXZ14owccPU6DXI3pm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.410782037,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:11 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 204,
+          "duration": 204,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "L5rpPE1zquEYay2VtElWk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.378359001,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 261,
+          "duration": 261,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "qvDx0ARx8YiX7MDJDcjzQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.434307956,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:34:42.689705+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 320,
+          "duration": 320,
+          "size": 1898
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VRw980pDOG4kpvn_5VHgk"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.492792571,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "processing",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:35:23.115691+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 325,
+          "duration": 325,
+          "size": 2059
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "0jiCqglNeY60HbZLCj7P_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.506497517,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "user_id": "120948b6-86bd-4323-8813-e461a47443ad",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Philips Premium Airfryer XXL HD9650/90 - 7,2 Lt Kapasite ve Fat Removal Teknolojisi",
+                "description": "Philips Premium Airfryer XXL ile sağlıklı pişirme deneyimini keşfedin. 7,2 litrelik (1,4 kg) geniş kapasitesiyle öne çıkan bu cihaz, Rapid Air ve Fat Removal teknolojilerini bir araya getirerek etkili sonuçlar sunar. Siyah renkli metal tasarımıyla mutfağınıza şıklık katan ürün, 220 - 240 V voltaj ve 50 Hz frekans aralığında çalışır. Sıcaklık kontrolü ve zamanlayıcı özelliklerine sahip olan cihaz, uygulama üzerinden kontrol edilebilir. Temizlik kolaylığı için bulaşık makinesinde yıkanabilir parçalara sahiptir ve 2 yıl resmi distribütör garantisi ile sunulmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4?[REDACTED]",
+                "videoPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-8b66-7831-8f08-587929c8446d",
+                "videoPosterPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:35:45.455654+00:00"
+          },
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+          "responseTime": 12150,
+          "duration": 12150,
+          "size": 5168
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "thwMPumcqHWQLhdl-Abrj"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "tRtfS0KUWDZa2Bffj-tDV"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "gsEevQ4Dc7bOD_84HXNlx"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "oLJ0hiR2jTVwX1x3JlVlX"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "4eBdrlpLFNUUHTp6xyabr"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "u2sZ91ukxKrf-9umvjIx5"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "OLJYv5ajJzO8jvR3DbXrn"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "n0D3d4fJRkEBfpZiPtGir"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 12.3071472,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/d556f798-fb38-44ee-8320-156aa72c4f64",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:35:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "dfd8db78-67ea-4eba-8b9e-68bd30d8c98d",
+            "share_token": "d556f798-fb38-44ee-8320-156aa72c4f64",
+            "title": "www.trendyol.com",
+            "status": "ready",
+            "source_url": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Philips Premium Airfryer XXL HD9650/90 - 7,2 Lt Kapasite ve Fat Removal Teknolojisi",
+                "description": "Philips Premium Airfryer XXL ile sağlıklı pişirme deneyimini keşfedin. 7,2 litrelik (1,4 kg) geniş kapasitesiyle öne çıkan bu cihaz, Rapid Air ve Fat Removal teknolojilerini bir araya getirerek etkili sonuçlar sunar. Siyah renkli metal tasarımıyla mutfağınıza şıklık katan ürün, 220 - 240 V voltaj ve 50 Hz frekans aralığında çalışır. Sıcaklık kontrolü ve zamanlayıcı özelliklerine sahip olan cihaz, uygulama üzerinden kontrol edilebilir. Temizlik kolaylığı için bulaşık makinesinde yıkanabilir parçalara sahiptir ve 2 yıl resmi distribütör garantisi ile sunulmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4?[REDACTED]",
+                "videoPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23689-8b66-7831-8f08-587929c8446d",
+                "videoPosterPath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "HD9650/90",
+                "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+                "brand": "Philips",
+                "specs": {
+                  "Renk": "Siyah",
+                  "Voltaj": "220 - 240 V",
+                  "Frekans": "50 Hz",
+                  "Menşei": "CN",
+                  "Materyal": "Metal",
+                  "Teknoloji": "Rapid Air, Fat Removal",
+                  "Garanti Tipi": "Resmi Distribütör Garantili",
+                  "Zamanlayıcı": "Var",
+                  "Garanti Süresi": "2 Yıl",
+                  "Bakım Talimatları": "Bulaşık makinesinde yıkanabilir",
+                  "Pişirme Kapasitesi": "5+ L (7.3L)",
+                  "Sıcaklık Kontrolü": "Var",
+                  "Kapasite (Ağırlık)": "1.4 kg",
+                  "Uygulama Üzerinden Kontrol": "Var"
+                },
+                "category": "Airfryer & Fritöz",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+                  "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+                  "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+                ],
+                "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+              ]
+            },
+            "created_at": "2026-12-02T11:34:26.642552+00:00",
+            "updated_at": "2026-12-02T11:35:45.455654+00:00"
+          },
+          "url": "http://localhost/api/public/kits/d556f798-fb38-44ee-8320-156aa72c4f64",
+          "responseTime": 282,
+          "duration": 282,
+          "size": 5102
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "Mr26L4O8BZv5Bjd2zRhhc"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "mce68MCalAac-ICwMDuPa"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "h6pvD9Vvsslp0IfslQsG3"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.440316977,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-dfd8db78-67ea-4eba-8b9e-68bd30d8c98d.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:35:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_302705_CHARS]",
+          "url": "http://localhost/api/kits/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/pdf",
+          "responseTime": 820,
+          "duration": 820,
+          "size": 318238
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 601 to be above 10000",
+            "uid": "a9iNnveebGqhNIIFa_bdb"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "B3FtOMeySjE62HqrvKowA"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "psEo9LnyHEDCeNjgz1g88"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.928905824,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/d556f798-fb38-44ee-8320-156aa72c4f64/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:35:47 GMT",
+            "content-type": "video/mp4",
+            "content-length": "7005119",
+            "connection": "close",
+            "cf-ray": "a63a07baefeb3a0d-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"8d6300ab33d8b8689f653499d4e66545\"",
+            "expires": "Wed, 02 Dec 2026 12:35:47 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:35:46 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368a-10d6-707a-90d9-64a7400cfb7a",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_6662209_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/120948b6-86bd-4323-8813-e461a47443ad/dfd8db78-67ea-4eba-8b9e-68bd30d8c98d/showcase.mp4?[REDACTED]",
+          "responseTime": 7804,
+          "duration": 7804,
+          "size": 7005119
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "WrIuhetfravLDipxBQxUp"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "z4eBIzs3mtbAA3nCzHC-M"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 8.696764742,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 18,
+      "passedRequests": 14,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 33,
+      "passedTests": 29,
+      "failedTests": 4,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

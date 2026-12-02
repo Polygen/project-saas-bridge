@@ -1,0 +1,1445 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 539,
+          "duration": 539,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "0WZC1geBjrKxKWcCLxR11"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "9jabv8lET6whxp1NLsd7w"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "yPr-FffsLx_WXoHUZY6uz"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.802635178,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:40 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:40.830737+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 371,
+          "duration": 371,
+          "size": 474
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "zGpaT2uKm61cbKP8aUhhG"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "Fhk5cuLW8L6xfjMDAMyY1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.534244232,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:41 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.229417+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 236,
+          "duration": 236,
+          "size": 487
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "gEs6kvmQddBQlREcdc99Z"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.396425935,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.415805+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 790,
+          "duration": 790,
+          "size": 506
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "1ZJNJL72p2id6n6l-SViE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.965623289,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:52 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.415805+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 260,
+          "duration": 260,
+          "size": 506
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "CtL4YnVbzkrGHET1CMuiV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.448374406,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:36:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.415805+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 336,
+          "duration": 336,
+          "size": 506
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ixrdbkPMuVGmSmLn0P7ia"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.505066787,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.415805+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 261,
+          "duration": 261,
+          "size": 506
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "u3JLM7dIRdDlfztGLL6VD"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.438767482,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:09 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:36:41.415805+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 345,
+          "duration": 345,
+          "size": 506
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Wy0i1cIHmrh-71p_6oM-9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.520048371,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:15 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:11.894335+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 612,
+          "duration": 612,
+          "size": 830
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "y1vVhzszg2EMVTVKcy3HA"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.77466384,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:20 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:11.894335+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 322,
+          "duration": 322,
+          "size": 830
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UwtSvW61t268F16O0i1_0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.470071124,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:26 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:11.894335+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 357,
+          "duration": 357,
+          "size": 830
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "cx2JIvDZnN7eHRT3OiYTn"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.525923183,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:11.894335+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 469,
+          "duration": 469,
+          "size": 830
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "vV636ZFZrx6N2bfPOxITG"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.63443761,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:37 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "processing",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:36.747989+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 184,
+          "duration": 184,
+          "size": 937
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "rwMhLOPhhrQl7zGhcHeRQ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.334317119,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "ready",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "LEGO Classic Yaratıcı Yapım Kutusu 10698",
+                "description": "LEGO Classic Yaratıcı Yapım Kutusu 10698, Toyzz Shop güvencesiyle sunulmaktadır."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-c957-73b3-a114-176e22fe9ab4",
+                "videoPosterPath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:41.42197+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 483,
+          "duration": 483,
+          "size": 2835
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "OJ4Lt9bviIgbnCEOh2ucP"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.656903423,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "user_id": "18153b13-e9dc-4f32-a312-6c513bec2ad0",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "ready",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "LEGO Classic Yaratıcı Yapım Kutusu 10698",
+                "description": "LEGO Classic Yaratıcı Yapım Kutusu 10698, Toyzz Shop güvencesiyle sunulmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": "fal.ai video result fetch failed:",
+                "status": "failed",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-c957-73b3-a114-176e22fe9ab4",
+                "videoPosterPath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:49.310252+00:00"
+          },
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+          "responseTime": 1594,
+          "duration": 1594,
+          "size": 2876
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "4zpG4QEW2icPA0NOK-LsM"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "fail",
+            "error": "expected 'failed' to equal 'ready'",
+            "uid": "l5viNUfbeRmYtQJGwEAIO"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "aJf4RscKXIIpJNVnjnmU5"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "zGHrYSVZ_lhaj1ayqW3_x"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "BdD78KMLVHsGLs6MSfcel"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "s9yjoLtdMxbA34DS13Ylg"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "auqbTCisBvvKL4O7Besc4"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "azILg_HUXOSzl1prX4hI4"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.749092394,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/a1ecc637-f5ff-494c-af1d-89db5cb29104",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "165f9df4-3952-4ea5-bb4c-b341578dd1bc",
+            "share_token": "a1ecc637-f5ff-494c-af1d-89db5cb29104",
+            "title": "www.toyzzshop.com",
+            "status": "ready",
+            "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "LEGO Classic Yaratıcı Yapım Kutusu 10698",
+                "description": "LEGO Classic Yaratıcı Yapım Kutusu 10698, Toyzz Shop güvencesiyle sunulmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": "fal.ai video result fetch failed:",
+                "status": "failed",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368b-c957-73b3-a114-176e22fe9ab4",
+                "videoPosterPath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "18153b13-e9dc-4f32-a312-6c513bec2ad0/165f9df4-3952-4ea5-bb4c-b341578dd1bc/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": null,
+                "name": "Toyzz Shop",
+                "brand": null,
+                "specs": {},
+                "category": null,
+                "variants": [],
+                "imageUrls": [
+                  "https://www.toyzzshop.com/img/logo.png",
+                  "https://www.toyzzshop.com/img/loadingindicator.gif"
+                ],
+                "sourceUrl": "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698?[REDACTED]"
+              ]
+            },
+            "created_at": "2026-12-02T11:36:40.830737+00:00",
+            "updated_at": "2026-12-02T11:37:49.310252+00:00"
+          },
+          "url": "http://localhost/api/public/kits/a1ecc637-f5ff-494c-af1d-89db5cb29104",
+          "responseTime": 177,
+          "duration": 177,
+          "size": 2810
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "7ZBwChILmSKg-EFViDkzz"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "8un8YZbPHz6KiGi0XE11F"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "8KTfio0i5RfKgkfjnT0Yr"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.330644015,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-165f9df4-3952-4ea5-bb4c-b341578dd1bc.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:37:50 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_339111_CHARS]",
+          "url": "http://localhost/api/kits/165f9df4-3952-4ea5-bb4c-b341578dd1bc/pdf",
+          "responseTime": 781,
+          "duration": 781,
+          "size": 357291
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 278 to be above 10000",
+            "uid": "JR7BEY4Iakj14a3Mwd_GR"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "7nmITarGWBsYrYV61L5h9"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "pWR_9YeBaxVb4MYKA6ZLc"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.885947308,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/a1ecc637-f5ff-494c-af1d-89db5cb29104/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:37:50 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Video not found"
+          },
+          "url": "http://localhost/api/public/kits/a1ecc637-f5ff-494c-af1d-89db5cb29104/video",
+          "responseTime": 86,
+          "duration": 86,
+          "size": 27
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "fail",
+            "error": "expected [ 200, 302 ] to include 404",
+            "uid": "BjuZJVR9u84d0-L65OUll"
+          },
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected 'application/json' to include 'video/mp4'",
+            "uid": "oWILHVs2GlZlUkzQqBylj"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.24305476,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 18,
+      "passedRequests": 14,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 33,
+      "passedTests": 27,
+      "failedTests": 6,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

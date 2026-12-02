@@ -6,7 +6,10 @@ import {
   type VideoDurationSeconds,
 } from "@/lib/clients/fal";
 import { mediaAssetsSchema } from "@/lib/schemas/sales-kit";
-import { assertSafeExternalUrl } from "@/lib/security/url-guard";
+import {
+  assertSafeExternalUrl,
+  isSafeExternalUrl,
+} from "@/lib/security/url-guard";
 import { createClient } from "@/lib/supabase/server";
 import type {
   MediaAssets,
@@ -79,13 +82,33 @@ export const mediaPromptsSchema = z.object({
     .min(5)
     .max(8)
     .default(6) as z.ZodType<VideoDurationSeconds>,
+  storyboard: z
+    .union([z.string().trim().min(1), z.array(z.string().trim().min(1))])
+    .optional(),
+  preserveFeatures: z.array(z.string().trim().min(1)).optional(),
 });
 
 export type MediaPrompts = z.infer<typeof mediaPromptsSchema>;
 
+export const creativeQcResultSchema = z.object({
+  passed: z.boolean(),
+  deformationDetected: z.boolean().default(false),
+  misleadingFeatureDetected: z.boolean().default(false),
+  issues: z.array(z.string()).default([]),
+});
+
+export type CreativeQcResult = z.infer<typeof creativeQcResultSchema>;
+
+export type CreativeQcRunner = (input: {
+  product: ProductIdentity;
+  referenceImageUrl: string;
+  generatedImageUrl: string;
+}) => Promise<CreativeQcResult>;
+
 export type WiroPromptRunner = (input: {
   systemPrompt: string;
   userPrompt: string;
+  referenceImageUrl?: string;
 }) => Promise<unknown>;
 
 export interface StorageBucketLike {
@@ -109,6 +132,7 @@ export interface StorageClientLike {
 export async function generateMediaPrompts(
   product: ProductIdentity,
   wiro: WiroPromptRunner,
+  referenceImageUrl?: string,
 ): Promise<MediaPrompts> {
   const specsSummary = Object.entries(product.specs)
     .map(([key, value]) => `${key}: ${value}`)
@@ -116,7 +140,7 @@ export async function generateMediaPrompts(
 
   const systemPrompt = [
     "You are an e-commerce creative director.",
-    "Return ONLY a JSON object with keys: lifestyleImagePrompt (string), videoPrompt (string), durationSeconds (integer 5..8).",
+    "Return ONLY a JSON object with keys: lifestyleImagePrompt (string), videoPrompt (string), durationSeconds (integer 5..8), and optional storyboard (string[]), preserveFeatures (string[]).",
     "Keep the actual product visually faithful to the reference product photo.",
   ].join(" ");
 
@@ -129,14 +153,18 @@ export async function generateMediaPrompts(
       : null,
     specsSummary ? `Specs: ${specsSummary}` : null,
     "Create: (1) a photorealistic lifestyle usage image prompt showing the product in a natural real-world setting, and (2) a 5-8 second product showcase video prompt with smooth camera motion.",
-    'Return ONLY a JSON object with keys: "lifestyleImagePrompt" (string), "videoPrompt" (string), "durationSeconds" (integer 5..8).',
+    'Return ONLY a JSON object with keys: "lifestyleImagePrompt" (string), "videoPrompt" (string), "durationSeconds" (integer 5..8), and optional "storyboard" / "preserveFeatures".',
   ]
     .filter(Boolean)
     .join("\n");
 
   let raw: unknown;
   try {
-    raw = await wiro({ systemPrompt, userPrompt });
+    raw = await wiro({
+      systemPrompt,
+      userPrompt,
+      ...(referenceImageUrl ? { referenceImageUrl } : {}),
+    });
   } catch (error) {
     throw new MediaPipelineError(
       `Failed to generate media prompts via Wiro: ${error instanceof Error ? error.message : String(error)}`,
@@ -625,19 +653,70 @@ export interface RunMediaPipelineOptions {
   awaitVideo?: boolean;
   pollOptions?: Omit<PollVideoOptions, "requestId" | "falClient" | "model">;
   webhookUrl?: string;
+  creativeQc?: CreativeQcRunner;
 }
 
 export async function runMediaPipeline(
   options: RunMediaPipelineOptions,
 ): Promise<MediaAssets> {
-  const prompts = await generateMediaPrompts(options.product, options.wiro);
+  const selectedSourceUrl = await selectSuitableSourceImage(
+    options.product.imageUrls,
+    options.fetchFn,
+  );
+  const referenceImageUrl =
+    selectedSourceUrl && isSafeExternalUrl(selectedSourceUrl)
+      ? selectedSourceUrl
+      : undefined;
 
-  const lifestyle = await generateLifestyleImage({
+  const prompts = await generateMediaPrompts(
+    options.product,
+    options.wiro,
+    referenceImageUrl,
+  );
+
+  let lifestyle = await generateLifestyleImage({
     product: options.product,
     prompt: prompts.lifestyleImagePrompt,
     falClient: options.falClient,
+    sourceImageUrl: selectedSourceUrl || undefined,
     fetchFn: options.fetchFn,
   });
+
+  if (options.creativeQc && referenceImageUrl) {
+    let qc: CreativeQcResult | null = null;
+    try {
+      qc = await options.creativeQc({
+        product: options.product,
+        referenceImageUrl,
+        generatedImageUrl: lifestyle.imageUrl,
+      });
+    } catch {
+      // QC failure should not block media generation
+    }
+
+    if (
+      qc &&
+      (!qc.passed || qc.deformationDetected || qc.misleadingFeatureDetected)
+    ) {
+      const issuesSuffix =
+        qc.issues.length > 0 ? ` Fix these issues: ${qc.issues.join("; ")}.` : "";
+      const correctivePrompt = [
+        prompts.lifestyleImagePrompt,
+        "CRITICAL: Preserve the exact product geometry, proportions, logos, buttons, colors, and physical features from the reference product photo without any deformation, distortion, or misleading features.",
+        issuesSuffix,
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      lifestyle = await generateLifestyleImage({
+        product: options.product,
+        prompt: correctivePrompt,
+        falClient: options.falClient,
+        sourceImageUrl: selectedSourceUrl,
+        fetchFn: options.fetchFn,
+      });
+    }
+  }
 
   const imageExt = extensionForContentType(lifestyle.contentType, "png");
   const savedImage = await saveMediaToStorage({

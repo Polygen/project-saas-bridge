@@ -1,0 +1,101 @@
+{
+  "id": "a2c5348d-82c9-4670-b1b9-2815de89cf73",
+  "user_id": "a06490f0-7142-4534-952a-d1c24e15a7e8",
+  "share_token": "33d9c898-9fd3-4a48-825b-5032bb45c6f8",
+  "title": "www.decathlon.com.tr",
+  "status": "ready",
+  "source_url": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "KIMJALY Yoga Matı - 5 Mm - Çelik Mavisi",
+      "description": "Yoga seanslarınız için tasarlanan KIMJALY 5 mm kalınlığındaki yoga matı, konfor ve dengeyi bir arada sunar. 185 cm uzunluğa sahip olan bu mat, doğru duruş sergilemenize yardımcı olacak hizalama çizgileri ile donatılmıştır. Kaymaz yapısı sayesinde güvenli bir antrenman imkanı sağlar. Ürün, kolay taşıma için taşıma kayışı ile birlikte gelir ve çelik mavisi / kırık beyaz renk seçeneğiyle sunulmaktadır. 2 yıl garanti kapsamındadır."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4?[REDACTED]",
+      "videoPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a2368f-55da-7dd0-8c96-615b94c1ee57",
+      "videoPosterPath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "a06490f0-7142-4534-952a-d1c24e15a7e8/a2c5348d-82c9-4670-b1b9-2815de89cf73/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
+    "product": {
+      "sku": "8785799",
+      "name": "Yoga Matı - 5 Mm - Mavi",
+      "brand": "KIMJALY",
+      "specs": {
+        "renk": "çelik mavisi / Kırık beyaz",
+        "garanti": "2 yıl",
+        "uzunluk": "185 cm",
+        "kalınlık": "5 mm",
+        "özellikler": "Hizalama çizgileri, taşıma kayışı dahil, kaymaz yapı"
+      },
+      "category": "Yoga",
+      "variants": [
+        "çelik mavisi / Kırık beyaz"
+      ],
+      "imageUrls": [
+        "https://contents.mediadecathlon.com/p2939959/k$d73a665033ba97a374e9aab79391ceb0/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2939961/k$e7adfb2cd0e29e27da04e7ec42d3c3e9/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2832218/k$a37467170b1b68413dd5383806ec20a4/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2832243/k$f16f867ad543a5d8b5581548b950bfdb/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2939958/k$c41e0e5b6d95d3acd82983399c52287e/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2939960/k$ef52ce5fa982fbef86503d2ccbe12b07/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2832244/k$2a7c9d89e9b7d6904e935f05eb72a89f/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2614928/k$e78dcad4388d8db19ebdaa20978df525/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2614901/k$13581e9c18643eb5b1ea1bcb5ca6717b/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/s972053/k$98e55631dbf88b8b57d330be81d1ccf6/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/b82495/k$46f93bff0ca7189cb6322f1457bc8bf5/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/b82499/k$f6f8f8bcf5de4718ec2762b69df601d3/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/b82507/k$b60248c1083b5acaf15c45cc22b368ce/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/b82506/k$b447154bc351ec847edc42fff120c2cf/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/b82498/k$76bcac5bb3055c04db75b43cd385bd31/picture.jpg?[REDACTED]",
+        "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?[REDACTED]"
+      ],
+      "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": null,
+        "title": "Kimjaly Mat Fiyatları - Epey",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.epey.com/mat/kimjaly/",
+        "variantMatch": false
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 2
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.decathlon.com.tr/p/yoga-mati-5-mm-mavi/_/R-p-344489",
+      "https://www.epey.com/mat/kimjaly/"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:40:13.555851+00:00",
+  "updated_at": "2026-12-02T11:41:51.909072+00:00"
+}

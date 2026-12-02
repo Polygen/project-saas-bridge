@@ -1,0 +1,120 @@
+{
+  "id": "fa73fc2b-c851-4b84-af54-2260a05f5264",
+  "user_id": "79003126-e471-4670-a1c0-1207db8788f1",
+  "share_token": "f42b2ab9-a4d9-4067-b7ad-fa6e5b98365e",
+  "title": "www.petlebi.com",
+  "status": "ready",
+  "source_url": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Kedi Pet Shop Ürünleri ve Malzemeleri - Güvenli Alışveriş",
+      "description": "Kedinizin tüm ihtiyaçları için geniş ürün yelpazesi. Kedi maması, kedi kumu, kedi tuvaleti, konserve ve ödül mamaları, vitaminler, ek besinler ve kedi oyuncakları kategorilerinde aradığınız her şeyi bulabilirsiniz. Ayrıca bakım ve temizlik ürünleri, mama ve su kapları, kedi tarakları, tırmalama tahtaları, tasmalar, taşıma ekipmanları, kedi evleri, yatakları ve güvenlik kapıları mevcuttur. 256bit SSL ile %100 güvenli ödeme imkanıyla alışverişinizi tamamlayın."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4?[REDACTED]",
+      "videoPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+      "videoRequestId": "01a2368d-1bfd-7493-b364-787c1062d6e1",
+      "videoPosterPath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg?[REDACTED]",
+      "lifestyleImagePath": "79003126-e471-4670-a1c0-1207db8788f1/fa73fc2b-c851-4b84-af54-2260a05f5264/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 395,
+      "minPrice": 395,
+      "sourceUrls": [
+        "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+      ],
+      "medianPrice": 395,
+      "marketPosition": "mid-market"
+    },
+    "product": {
+      "sku": null,
+      "name": "Kedi Pet Shop Ürünleri, Malzemeleri",
+      "brand": null,
+      "specs": {
+        "page_type": "Category Listing / Pet Shop",
+        "primary_animal": "Kedi (Cat)",
+        "tertiary_animal": "Akvaryum (Fish)",
+        "payment_security": "256bit SSL %100 Güvenli Ödeme",
+        "secondary_animal": "Köpek (Dog)"
+      },
+      "category": "Kedi Ürünleri",
+      "variants": [
+        "Kedi Maması",
+        "Kedi Kumu",
+        "Kedi Tuvaleti",
+        "Kedi Konserve Maması",
+        "Kedi Ödül Maması",
+        "Vitaminler ve Ek Besinler",
+        "Kedi Oyuncağı",
+        "Bakım ve Temizlik",
+        "Kedi Mama ve Su Kabı",
+        "Kedi Tarağı ve Fırçası",
+        "Tırmalama Tahtası",
+        "Kedi Tasması",
+        "Kedi Taşıma Ekipmanları",
+        "Kedi Evleri ve Yatakları",
+        "Kedi Kapıları ve Güvenlik"
+      ],
+      "imageUrls": [
+        "https://www.petlebi.com/assets/image/petlebi_boxlogo.png",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_nd-kisirlastirilmis-kedi-mamasi-10kg-348799523.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-yetiskin-kedi-mamasi-3kg-1228856.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yavru-kedi-mamasi-2kg-783380.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kisirlastirilmis-kedi-mamasi-7kg-16299502.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_brit-care-kedi-veteriner-diyet-mamasi-2kg-240889517.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-mamasi-1kg-968431.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-mamasi-2kg-875809.jpg",
+        "https://www.petlebi.com/assets/image/mobile-app-preview.png",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_tester_mama.png",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-kisirlastirilmis-kedi-konservesi-85kg-5847415.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_vet-s-plus-kedi-cimi-139529300.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_wanpy-cok-satanlar-138414868.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_catit-otomatik-kedi-mama-ve-su-kabi-371252350.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-12335599.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_felix-yavru-kedi-konservesi-340kg-324108426.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_pro-plan-kisirlastirilmis-kedi-konservesi-0kg-65561785.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_kedi-veteriner-diyet-konservesi-8956310.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yasli-kedi-konservesi-85kg-2557862.jpg",
+        "https://images.petlebi.com/v7/_ptlb/up/ecommerce/product/sm_royal-canin-yetiskin-kedi-konservesi-85kg-2536408.jpg"
+      ],
+      "sourceUrl": "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": 395,
+        "title": "Trendyol'da En Çok Satan Pet Shop Ürünleri (Aralık 2026) | Pazarbaz",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/",
+        "variantMatch": false
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 2
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.petlebi.com/kedi-urunleri/royal-caninsterilised-37-kisirlastirilmis-kedi-mamasi-2kg.html",
+      "https://pazarbaz.com/trendyol-cok-satanlar/supermarket/pet-shop/"
+    ]
+  },
+  "file_path": null,
+  "created_at": "2026-12-02T11:38:18.77945+00:00",
+  "updated_at": "2026-12-02T11:39:38.185008+00:00"
+}

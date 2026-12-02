@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ScrapeDoClient } from "@/lib/clients/scrape-do";
+import { ScrapeDoError, type ScrapeDoClient } from "@/lib/clients/scrape-do";
 import type { WiroClient } from "@/lib/clients/wiro";
 import {
   analyzeCompetitorPage,
@@ -76,6 +76,74 @@ describe("BE-09: fetchProductPage", () => {
     expect(result.url).toBe("https://shop.example.com/p/1");
     expect(result.cleaned.title).toBe("AeroRun");
     expect(result.cleaned.imageUrls).toEqual(["https://cdn.example.com/1.jpg"]);
+  });
+
+  it("recovers canonical URL on same hostname via searchGoogle when scrape throws 404", async () => {
+    const brokenUrl =
+      "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html";
+    const canonicalUrl =
+      "https://www.vatanbilgisayar.com/jbl-flip-6-bluetooth-hoparlor-siyah.html";
+
+    const scrapeMock = vi
+      .fn()
+      .mockRejectedValueOnce(
+        new ScrapeDoError("HTTP 404", "HTTP_ERROR", {
+          status: 404,
+          url: brokenUrl,
+        }),
+      )
+      .mockResolvedValueOnce({
+        url: canonicalUrl,
+        html: "<html><head><title>JBL Flip 6</title></head><body><h1>JBL Flip 6</h1></body></html>",
+        status: 200,
+      });
+
+    const searchGoogleMock = vi.fn().mockResolvedValue([
+      {
+        title: "Other site",
+        url: "https://www.trendyol.com/jbl-flip-6",
+      },
+      {
+        title: "JBL Flip 6 Vatan",
+        url: canonicalUrl,
+      },
+    ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogle: searchGoogleMock,
+    };
+
+    const result = await fetchProductPage(brokenUrl, { scrapeClient });
+    expect(searchGoogleMock).toHaveBeenCalledTimes(1);
+    const [query] = searchGoogleMock.mock.calls[0];
+    expect(query).toContain("jbl flip6 bluetooth hoparlorsiyah");
+    expect(query).toContain("site:www.vatanbilgisayar.com");
+    expect(scrapeMock).toHaveBeenCalledTimes(2);
+    expect(result.url).toBe(canonicalUrl);
+    expect(result.cleaned.title).toBe("JBL Flip 6");
+  });
+
+  it("rethrows 404 when searchGoogle finds no same-host canonical URL", async () => {
+    const brokenUrl = "https://www.decathlon.com.tr/p/yoga-mati-5-mm-kahverengi/_/R-p360462";
+    const scrapeClient: ScrapeDoClient = {
+      scrape: vi.fn().mockRejectedValue(
+        new ScrapeDoError("HTTP 404", "HTTP_ERROR", {
+          status: 404,
+          url: brokenUrl,
+        }),
+      ),
+      searchGoogle: vi.fn().mockResolvedValue([
+        { title: "Other", url: "https://other.example.com/yoga-mat" },
+      ]),
+    };
+
+    await expect(
+      fetchProductPage(brokenUrl, { scrapeClient }),
+    ).rejects.toMatchObject({
+      code: "HTTP_ERROR",
+      status: 404,
+    });
   });
 });
 
@@ -337,6 +405,83 @@ describe("BE-12 & BE-45: identifyCompetitorUrls", () => {
       "https://comp-b.example.com/item-p-2",
     ]);
   });
+
+  it("prefers Google Shopping + Google Search plugins in parallel and skips DDG/Brave when candidates exist", async () => {
+    const scrapeMock = vi.fn();
+    const searchGoogleShopping = vi.fn().mockResolvedValue([
+      {
+        title: "AeroRun Pro - Trendyol",
+        url: "https://www.trendyol.com/aero/aerorun-pro-p-1",
+        price: "3.199 TL",
+        source: "Trendyol",
+      },
+      {
+        title: "Unsafe",
+        url: "http://127.0.0.1/bad",
+      },
+    ]);
+    const searchGoogle = vi.fn().mockResolvedValue([
+      {
+        title: "AeroRun Pro - Hepsiburada",
+        url: "https://www.hepsiburada.com/aerorun-pro-pm-2",
+      },
+    ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogleShopping,
+      searchGoogle,
+    };
+
+    const generateJson = vi.fn().mockResolvedValue({
+      urls: [
+        "https://www.trendyol.com/aero/aerorun-pro-p-1",
+        "https://www.hepsiburada.com/aerorun-pro-pm-2",
+        "https://invented-by-wiro.example.com/fake",
+      ],
+    });
+    const wiroClient = createMockWiroClient(generateJson);
+
+    const urls = await identifyCompetitorUrls(
+      sampleProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    expect(searchGoogleShopping).toHaveBeenCalledTimes(1);
+    expect(searchGoogle).toHaveBeenCalledTimes(1);
+    expect(scrapeMock).not.toHaveBeenCalled();
+    expect(urls).toEqual([
+      "https://www.trendyol.com/aero/aerorun-pro-p-1",
+      "https://www.hepsiburada.com/aerorun-pro-pm-2",
+    ]);
+  });
+
+  it("falls back to DuckDuckGo when both Google Shopping and Google Search return 0 candidates", async () => {
+    const scrapeMock = vi.fn().mockResolvedValue({
+      url: "https://html.duckduckgo.com/html/",
+      html: `<html><body><a href="https://comp-ddg.example.com/p-1">Comp DDG</a></body></html>`,
+      status: 200,
+    });
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogleShopping: vi.fn().mockResolvedValue([]),
+      searchGoogle: vi.fn().mockResolvedValue([]),
+    };
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValue({
+        urls: ["https://comp-ddg.example.com/p-1"],
+      }),
+    );
+
+    const urls = await identifyCompetitorUrls(sampleProduct, {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(scrapeMock).toHaveBeenCalledTimes(1);
+    expect(urls).toEqual(["https://comp-ddg.example.com/p-1"]);
+  });
 });
 
 describe("BE-13: scrapeCompetitors", () => {
@@ -590,5 +735,44 @@ describe("runAcquisition end-to-end", () => {
     expect(result.competitors).toEqual([]);
     expect(result.verifiedSourceUrls).toEqual(["https://shop.example.com/p/1"]);
     expect(result.hasMinimumSources).toBe(false);
+  });
+
+  it("passes AbortSignal through AcquisitionOptions into scrapeClient calls", async () => {
+    const controller = new AbortController();
+    const scrapeMock = vi.fn().mockResolvedValue({
+      url: "https://shop.example.com/p/1",
+      html: "<html><head><title>AeroRun</title></head><body><h1>AeroRun</h1></body></html>",
+      status: 200,
+    });
+    const searchGoogleShopping = vi.fn().mockResolvedValue([]);
+    const searchGoogle = vi.fn().mockResolvedValue([]);
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogleShopping,
+      searchGoogle,
+    };
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValueOnce({
+        name: "AeroRun Pro",
+        brand: "Aero",
+        category: "Shoes",
+        sku: "AR-42",
+        variants: ["42"],
+        imageUrls: [],
+        specs: {},
+      }),
+    );
+
+    await runAcquisition(
+      "https://shop.example.com/p/1",
+      { scrapeClient, wiroClient },
+      { signal: controller.signal },
+    );
+
+    expect(scrapeMock.mock.calls[0][1]?.signal).toBe(controller.signal);
+    expect(searchGoogleShopping.mock.calls[0][1]?.signal).toBe(
+      controller.signal,
+    );
+    expect(searchGoogle.mock.calls[0][1]?.signal).toBe(controller.signal);
   });
 });

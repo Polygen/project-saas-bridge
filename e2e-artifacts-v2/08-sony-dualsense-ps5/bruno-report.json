@@ -1,0 +1,1702 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:38:18 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 1120,
+          "duration": 1120,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "siCMpjAPZXH5sMTMVoykZ"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "070PXUFIHC0SJgLZFKq4O"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "p8kayq-1k1ifll6fug_MO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.391866188,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:18 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:18.863508+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 535,
+          "duration": 535,
+          "size": 548
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "8HMv73kLYlwrOMdnWLh0L"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "BpKpkiAJ5WWSJ-WBQWd34"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.707658141,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:19.132115+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 204,
+          "duration": 204,
+          "size": 561
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ktp6HRcuq_0q89C2D1DP8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.369891809,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:19.33468+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 1162,
+          "duration": 1162,
+          "size": 579
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VWkeBrgomat17HAi2aTDs"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.341524392,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:32 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:19.33468+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 1946,
+          "duration": 1946,
+          "size": 579
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "MhwbekjucicJlrRM1UCwt"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.12897332,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 374,
+          "duration": 374,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "-nspikdO5E64P60poy9ui"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.557063029,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:44 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 816,
+          "duration": 816,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "vMPJXOf6KY03T1okBxO-O"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.976157417,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:49 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 514,
+          "duration": 514,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "qjROvnEozlj9tDgFEyh-1"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.6817422010000005,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:38:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 613,
+          "duration": 613,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "OXysXSzSJqGxDjiizj8XX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.7882385020000005,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:01 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 488,
+          "duration": 488,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "imyz9KTbryKoKDDIUr-sS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.661683527,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 247,
+          "duration": 247,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "WuOZy16gb0Ke7kKBdGnlv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.400622819,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:12 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:38:34.784446+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 407,
+          "duration": 407,
+          "size": 2353
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "5tC5zxtCmd3vOspd9TteN"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.576055617,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:39:14.716803+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 261,
+          "duration": 261,
+          "size": 2516
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VTOgH2sJg852ymsodpL1d"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.431248185,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:39:14.716803+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 876,
+          "duration": 876,
+          "size": 2516
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VUOPsqxtDlIwl2IiA-B1E"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.035623032,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "processing",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:39:14.716803+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 1938,
+          "duration": 1938,
+          "size": 2516
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "4ZWxTqPoa0lT0jbfqZjBp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.088944359,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:56 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "user_id": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "ready",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu - Beyaz (Bilkom Garantili)",
+                "description": "PlayStation 5 deneyiminizi SONY Dualsense Controller ile bir üst seviyeye taşıyın. Hem kablolu hem de kablosuz bağlantı seçeneği sunan bu beyaz renkli oyun kolu, uyarlanabilir tetikler ve dokunsal geri bildirim özellikleri sayesinde oyun içindeki aksiyonları hissetmenizi sağlar. Yerleşik mikrofonu ile iletişim kurabilir, USB Type-C bağlantısı ile kolayca şarj edebilirsiniz. PlayStation 5, PC, Mac, Android ve iOS cihazlarla tam uyumlu olan bu ürün, Bilkom garantisi altındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4?[REDACTED]",
+                "videoPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368d-754f-7d52-85c3-6f7669902df5",
+                "videoPosterPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:39:56.066347+00:00"
+          },
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698",
+          "responseTime": 20372,
+          "duration": 20372,
+          "size": 5525
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "6HqFN9ZZGUX_b7y3-7P58"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "14vC4pjA6gIc05m-2OcYT"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "7EwcrRJfaiWQ7R-rNc2TX"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "bpXprWtF_nmnGfKFkN3pI"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "XHs1SXE_b4IlTvZRpWlj2"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "OEA5vzVBeHbU_4k2aTXdP"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "E4FVIZDnjvtFrwhwHwUEB"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "AFaMy5WQwRpwwLDnsY9oZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 20.527018474,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/9d750e73-b617-4e21-b605-dfa1ae082084",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:39:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "8aec817f-141c-4e68-834a-0171e7522698",
+            "share_token": "9d750e73-b617-4e21-b605-dfa1ae082084",
+            "title": "www.mediamarkt.com.tr",
+            "status": "ready",
+            "source_url": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu - Beyaz (Bilkom Garantili)",
+                "description": "PlayStation 5 deneyiminizi SONY Dualsense Controller ile bir üst seviyeye taşıyın. Hem kablolu hem de kablosuz bağlantı seçeneği sunan bu beyaz renkli oyun kolu, uyarlanabilir tetikler ve dokunsal geri bildirim özellikleri sayesinde oyun içindeki aksiyonları hissetmenizi sağlar. Yerleşik mikrofonu ile iletişim kurabilir, USB Type-C bağlantısı ile kolayca şarj edebilirsiniz. PlayStation 5, PC, Mac, Android ve iOS cihazlarla tam uyumlu olan bu ürün, Bilkom garantisi altındadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4?[REDACTED]",
+                "videoPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368d-754f-7d52-85c3-6f7669902df5",
+                "videoPosterPath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "153347180",
+                "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+                "brand": "SONY",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Garanti": "Bilkom Garantili",
+                  "Uyumluluk": "PlayStation 5, PC, Mac, Android, iOS",
+                  "Özellikler": "Uyarlanabilir Tetikler, Dokunsal Geri Bildirim, Yerleşik Mikrofon, USB Type-C",
+                  "Bağlantı Tipi": "Kablolu ve Kablosuz"
+                },
+                "category": "PlayStation 5 Aksesuarları",
+                "variants": [
+                  "Beyaz"
+                ],
+                "imageUrls": [
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?[REDACTED]",
+                  "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?[REDACTED]"
+                ],
+                "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+              ]
+            },
+            "created_at": "2026-12-02T11:38:18.863508+00:00",
+            "updated_at": "2026-12-02T11:39:56.066347+00:00"
+          },
+          "url": "http://localhost/api/public/kits/9d750e73-b617-4e21-b605-dfa1ae082084",
+          "responseTime": 1850,
+          "duration": 1850,
+          "size": 5459
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "gJroP5DQpx2QuXREHf9iL"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "CxpO5AZqOPHU89ZlhcX1Z"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "w9zCkg_Upr0_zLU-C4WkK"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 2.004291759,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/8aec817f-141c-4e68-834a-0171e7522698/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-8aec817f-141c-4e68-834a-0171e7522698.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:39:59 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_261699_CHARS]",
+          "url": "http://localhost/api/kits/8aec817f-141c-4e68-834a-0171e7522698/pdf",
+          "responseTime": 1271,
+          "duration": 1271,
+          "size": 275109
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 609 to be above 10000",
+            "uid": "1-Fk9kkE3tclN7XHTjM67"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "fwu4xKID8u4eYdogweXDS"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "lx50fgQCNCveqiMI11GHB"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.371584854,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/9d750e73-b617-4e21-b605-dfa1ae082084/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:40:01 GMT",
+            "content-type": "video/mp4",
+            "content-length": "4926035",
+            "connection": "close",
+            "cf-ray": "a63a0dea29405aa1-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"8e6216fe5af36499aa8847de8dc3da89\"",
+            "expires": "Wed, 02 Dec 2026 12:40:00 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:39:56 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368d-ee69-7a69-bc5b-928874fe06cc",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_4697217_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4fb255ab-f0a9-43cf-861c-9ee5efd0e520/8aec817f-141c-4e68-834a-0171e7522698/showcase.mp4?[REDACTED]",
+          "responseTime": 7169,
+          "duration": 7169,
+          "size": 4926035
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "wfMO70FXhxGLfXG_Q6ybQ"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "_BsVOsTgdfQOP7aNY0Lp8"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 8.146814156,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 19,
+      "passedRequests": 15,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 34,
+      "passedTests": 30,
+      "failedTests": 4,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

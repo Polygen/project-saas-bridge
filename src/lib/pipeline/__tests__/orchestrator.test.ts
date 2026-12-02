@@ -534,6 +534,136 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
     });
   });
 
+  it("passes bounded acquisitionSignal based on deadlineMs into acquireFn (V2-09)", async () => {
+    vi.useFakeTimers();
+    try {
+      const { updateStage } = createStageRecorder();
+      let capturedSignal: AbortSignal | undefined;
+
+      const acquire = vi.fn(
+        (
+          _url: string,
+          _deps?: unknown,
+          options?: { signal?: AbortSignal },
+        ) =>
+          new Promise<AcquisitionResult>((_resolve, reject) => {
+            capturedSignal = options?.signal;
+            options?.signal?.addEventListener(
+              "abort",
+              () => reject(new Error("Acquisition aborted by deadline")),
+              { once: true },
+            );
+          }),
+      );
+
+      const pipelinePromise = runSalesKitPipeline(
+        {
+          kitId: KIT_ID,
+          userId: USER_ID,
+          sourceUrl: SOURCE_URL,
+          deadlineMs: 20_000, // acquisitionSignal = Math.min(55_000, Math.floor(20_000 * 0.45)) = 9_000ms
+        },
+        {
+          acquire,
+          updateStage,
+          wiroClient: { generateText: vi.fn(), generateJson: vi.fn() },
+          falClient: {} as OrchestratorDeps["falClient"],
+          scrapeClient: {} as OrchestratorDeps["scrapeClient"],
+          supabase: {} as OrchestratorDeps["supabase"],
+        },
+      );
+
+      await vi.advanceTimersByTimeAsync(8_999);
+      expect(capturedSignal?.aborted).toBe(false);
+
+      await vi.advanceTimersByTimeAsync(2);
+      expect(capturedSignal?.aborted).toBe(true);
+
+      const result = await pipelinePromise;
+      expect(result.status).toBe("failed");
+      expect(result.payload.error).toContain("Acquisition aborted by deadline");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("wires multimodal wiroPromptRunner and creativeQc with inputAll into generateMedia (V2-09)", async () => {
+    const { updateStage } = createStageRecorder();
+    const acquire = vi.fn().mockResolvedValue(mockAcquisition);
+    const analyze = vi.fn().mockResolvedValue({
+      pricing: mockPricing,
+      insights: mockInsights,
+      copy: mockCopy,
+      dataQuality: mockDataQuality,
+    });
+    const wiroGenerateJson = vi
+      .fn()
+      .mockResolvedValueOnce({
+        lifestyleImagePrompt: "Countertop shot",
+        videoPrompt: "Pan",
+        durationSeconds: 6,
+      })
+      .mockResolvedValueOnce({
+        passed: true,
+        deformationDetected: false,
+        misleadingFeatureDetected: false,
+        issues: [],
+      });
+
+    const generateMedia = vi.fn(async (opts) => {
+      await opts.wiro({
+        systemPrompt: "sys",
+        userPrompt: "usr",
+        referenceImageUrl: "https://cdn.example.com/grinder.jpg",
+      });
+      await opts.creativeQc?.({
+        product: opts.product,
+        referenceImageUrl: "https://cdn.example.com/grinder.jpg",
+        generatedImageUrl: "https://fal.media/files/lifestyle.png",
+      });
+      return mockMedia;
+    });
+
+    const result = await runSalesKitPipeline(
+      { kitId: KIT_ID, userId: USER_ID, sourceUrl: SOURCE_URL },
+      {
+        acquire,
+        analyze,
+        generateMedia,
+        updateStage,
+        wiroClient: {
+          generateText: vi.fn(),
+          generateJson: wiroGenerateJson,
+        },
+        falClient: {} as OrchestratorDeps["falClient"],
+        scrapeClient: {} as OrchestratorDeps["scrapeClient"],
+        supabase: {} as OrchestratorDeps["supabase"],
+      },
+    );
+
+    expect(result.status).toBe("ready");
+    expect(wiroGenerateJson).toHaveBeenNthCalledWith(
+      1,
+      "usr",
+      expect.any(Object),
+      expect.objectContaining({
+        systemPrompt: "sys",
+        inputAll: ["https://cdn.example.com/grinder.jpg"],
+      }),
+    );
+    expect(wiroGenerateJson).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining("Pro Espresso Grinder"),
+      expect.any(Object),
+      expect.objectContaining({
+        inputAll: [
+          "https://cdn.example.com/grinder.jpg",
+          "https://fal.media/files/lifestyle.png",
+        ],
+      }),
+    );
+  });
+
   describe("sanitizeErrorMessage", () => {
     it("redacts Bearer tokens, key-value secrets, and truncates long messages", () => {
       const msg = sanitizeErrorMessage(

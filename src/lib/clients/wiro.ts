@@ -13,6 +13,29 @@ const TERMINAL_ERROR_STATUSES = new Set([
   "task_failed",
 ]);
 
+const WORKFLOW_ERROR_STATUSES = new Set([
+  "failed",
+  "error",
+  "aborted",
+  "cancelled",
+  "canceled",
+]);
+
+export const WIRO_WORKFLOWS = {
+  acquisition:
+    process.env.WIRO_ACQUISITION_WORKFLOW?.trim() ||
+    "acquisition-intelligence-workflow-h9bsK",
+  sales:
+    process.env.WIRO_SALES_WORKFLOW?.trim() ||
+    "sales-intelligence-workflow-2y57Y",
+  creative:
+    process.env.WIRO_CREATIVE_WORKFLOW?.trim() ||
+    "creative-intelligence-workflow-WQG17",
+  creativeQc:
+    process.env.WIRO_CREATIVE_QC_WORKFLOW?.trim() ||
+    "creative-quality-check-workflow-205RU",
+} as const;
+
 export type WiroErrorCode =
   | "MISSING_CREDENTIALS"
   | "HTTP_ERROR"
@@ -56,7 +79,16 @@ export interface WiroRunOptions {
   thinkingLevel?: WiroThinkingLevel;
   temperature?: number;
   timeoutMs?: number;
+  inputAll?: string[];
+  signal?: AbortSignal;
   extraParams?: Record<string, unknown>;
+}
+
+export type WiroGenerateOptions = WiroRunOptions;
+
+export interface WiroWorkflowOptions {
+  timeoutMs?: number;
+  signal?: AbortSignal;
 }
 
 export interface WiroClient {
@@ -66,6 +98,11 @@ export interface WiroClient {
     schema: z.ZodType<T>,
     options?: WiroRunOptions,
   ): Promise<T>;
+  runWorkflow?(
+    slug: string,
+    inputs: Record<string, unknown>,
+    options?: WiroWorkflowOptions,
+  ): Promise<Record<string, unknown>>;
 }
 
 interface WiroRunResponse {
@@ -92,6 +129,40 @@ interface WiroTaskDetailResponse {
   errors?: unknown[];
 }
 
+interface WiroWorkflowRunResponse {
+  result?: boolean;
+  workflowtoken?: string;
+  errors?: unknown[];
+}
+
+interface WiroWorkflowRunNode {
+  nodeId?: string;
+  status?: string;
+  error?: string | null;
+  outputs?: unknown;
+}
+
+interface WiroWorkflowRunDetailResponse {
+  result?: boolean;
+  errors?: unknown[];
+  workflowrun?: {
+    status?: string;
+    outcome?: string;
+    failedNodeCount?: number;
+    abortedNodeCount?: number;
+    cancelledNodeCount?: number;
+    contents?: {
+      output?: Record<string, string>;
+      nodes?: {
+        output?: {
+          fields?: Record<string, string>;
+        };
+      };
+    };
+  };
+  workflowrunnodes?: WiroWorkflowRunNode[];
+}
+
 export function createWiroAuthHeaders(
   apiKey: string,
   apiSecret: string,
@@ -109,15 +180,159 @@ export function createWiroAuthHeaders(
   };
 }
 
-function sleep(ms: number): Promise<void> {
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.reject(
+      new WiroError("Wiro API request aborted", "TIMEOUT", {
+        cause: signal.reason,
+      }),
+    );
+  }
   if (ms <= 0) return Promise.resolve();
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(
+        new WiroError("Wiro API request aborted", "TIMEOUT", {
+          cause: signal?.reason,
+        }),
+      );
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
 }
 
 function stripJsonCodeFence(raw: string): string {
   const trimmed = raw.trim();
   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
   return fenced ? fenced[1].trim() : trimmed;
+}
+
+function tryParseJsonString(raw: string): unknown {
+  const cleaned = stripJsonCodeFence(raw);
+  if (!cleaned.startsWith("{") && !cleaned.startsWith("[")) {
+    return cleaned;
+  }
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    return cleaned;
+  }
+}
+
+function unwrapWorkflowNodeValue(raw: unknown): unknown {
+  if (typeof raw === "string") {
+    return tryParseJsonString(raw);
+  }
+
+  if (Array.isArray(raw)) {
+    if (raw.length === 0) return raw;
+    const first = raw[0];
+    if (typeof first === "string") {
+      return tryParseJsonString(first);
+    }
+    if (first && typeof first === "object") {
+      const record = first as Record<string, unknown>;
+      const content = record.content;
+      if (content && typeof content === "object") {
+        const contentObj = content as Record<string, unknown>;
+        if (
+          Array.isArray(contentObj.answer) &&
+          typeof contentObj.answer[0] === "string"
+        ) {
+          return tryParseJsonString(contentObj.answer[0]);
+        }
+        if (typeof contentObj.raw === "string") {
+          return tryParseJsonString(contentObj.raw);
+        }
+        if (Array.isArray(contentObj.segments)) {
+          const answerSeg = contentObj.segments.find(
+            (s): s is Record<string, unknown> =>
+              Boolean(s && typeof s === "object" && "text" in s),
+          );
+          if (answerSeg && typeof answerSeg.text === "string") {
+            return tryParseJsonString(answerSeg.text);
+          }
+        }
+      }
+      for (const key of ["text", "content", "message", "output", "result"]) {
+        if (typeof record[key] === "string") {
+          return tryParseJsonString(record[key] as string);
+        }
+      }
+    }
+    return raw;
+  }
+
+  if (raw && typeof raw === "object") {
+    const record = raw as Record<string, unknown>;
+    if ("result" in record) {
+      return unwrapWorkflowNodeValue(record.result);
+    }
+    for (const key of ["text", "content", "message", "output"]) {
+      if (typeof record[key] === "string") {
+        return tryParseJsonString(record[key] as string);
+      }
+    }
+  }
+
+  return raw;
+}
+
+function extractWorkflowOutputs(
+  detail: WiroWorkflowRunDetailResponse,
+): Record<string, unknown> {
+  const nodesById = new Map<string, WiroWorkflowRunNode>();
+  for (const node of detail.workflowrunnodes ?? []) {
+    if (node.nodeId) {
+      nodesById.set(node.nodeId, node);
+    }
+  }
+
+  const outputMap =
+    detail.workflowrun?.contents?.output ??
+    detail.workflowrun?.contents?.nodes?.output?.fields ??
+    {};
+
+  const entries = Object.entries(outputMap);
+  if (entries.length === 0) {
+    const fallback: Record<string, unknown> = {};
+    for (const [nodeId, node] of nodesById) {
+      if (node.outputs !== undefined) {
+        fallback[nodeId] = unwrapWorkflowNodeValue(node.outputs);
+      }
+    }
+    return fallback;
+  }
+
+  const resolved: Record<string, unknown> = {};
+  for (const [key, ref] of entries) {
+    const match = /^\$([^.]+)\.(.+)$/.exec(String(ref).trim());
+    if (!match) {
+      resolved[key] = ref;
+      continue;
+    }
+    const [, nodeId, fieldPath] = match;
+    const node = nodesById.get(nodeId);
+    if (!node) continue;
+
+    let rawVal: unknown = node.outputs;
+    if (
+      fieldPath !== "outputs" &&
+      node.outputs &&
+      typeof node.outputs === "object" &&
+      !Array.isArray(node.outputs)
+    ) {
+      rawVal = (node.outputs as Record<string, unknown>)[fieldPath];
+    }
+    resolved[key] = unwrapWorkflowNodeValue(rawVal);
+  }
+
+  return resolved;
 }
 
 function extractTextFromTask(task: WiroTaskItem): string {
@@ -149,8 +364,17 @@ async function fetchJsonWithTimeout<T>(
   url: string,
   init: RequestInit,
   timeoutMs: number,
+  externalSignal?: AbortSignal,
 ): Promise<T> {
+  if (externalSignal?.aborted) {
+    throw new WiroError("Wiro API request aborted", "TIMEOUT", {
+      cause: externalSignal.reason,
+    });
+  }
+
   const controller = new AbortController();
+  const onExternalAbort = () => controller.abort(externalSignal?.reason);
+  externalSignal?.addEventListener("abort", onExternalAbort, { once: true });
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
@@ -190,12 +414,13 @@ async function fetchJsonWithTimeout<T>(
     );
   } finally {
     clearTimeout(timer);
+    externalSignal?.removeEventListener("abort", onExternalAbort);
   }
 }
 
 export function createWiroClient(
   clientOptions: WiroClientOptions = {},
-): WiroClient {
+): Required<WiroClient> {
   const baseUrl = (clientOptions.baseUrl ?? DEFAULT_BASE_URL).replace(
     /\/+$/,
     "",
@@ -247,6 +472,9 @@ export function createWiroClient(
       ...(options.systemPrompt
         ? { systemInstructions: options.systemPrompt }
         : {}),
+      ...(options.inputAll && options.inputAll.length > 0
+        ? { inputAll: options.inputAll }
+        : {}),
       ...(options.extraParams ?? {}),
     };
 
@@ -260,6 +488,7 @@ export function createWiroClient(
         body: JSON.stringify(payload),
       },
       timeoutMs,
+      options.signal,
     );
 
     if (runData.result === false) {
@@ -303,11 +532,12 @@ export function createWiroClient(
           body: JSON.stringify({ tasktoken: taskToken }),
         },
         remainingMs,
+        options.signal,
       );
 
       const task = detail.tasklist?.[0];
       if (!task) {
-        await sleep(pollIntervalMs);
+        await sleep(pollIntervalMs, options.signal);
         continue;
       }
 
@@ -330,11 +560,103 @@ export function createWiroClient(
         return extractTextFromTask(task);
       }
 
-      await sleep(pollIntervalMs);
+      await sleep(pollIntervalMs, options.signal);
     }
 
     throw new WiroError(
       `Wiro task exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
+      "TIMEOUT",
+    );
+  }
+
+  async function runWorkflow(
+    slug: string,
+    inputs: Record<string, unknown>,
+    options: WiroWorkflowOptions = {},
+  ): Promise<Record<string, unknown>> {
+    const { apiKey, apiSecret } = resolveCredentials();
+    const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+    const deadline = Date.now() + timeoutMs;
+
+    const runUrl = `${baseUrl}/v1/Workflow/Run`;
+    const runData = await fetchJsonWithTimeout<WiroWorkflowRunResponse>(
+      fetchFn,
+      runUrl,
+      {
+        method: "POST",
+        headers: createWiroAuthHeaders(apiKey, apiSecret),
+        body: JSON.stringify({ slug, input: inputs }),
+      },
+      timeoutMs,
+      options.signal,
+    );
+
+    if (runData.result === false || !runData.workflowtoken) {
+      throw new WiroError(
+        `Wiro workflow run rejected: ${JSON.stringify(runData.errors ?? [])}`,
+        "TASK_FAILED",
+      );
+    }
+
+    const detailUrl = `${baseUrl}/v1/Workflow/RunDetail`;
+    for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        throw new WiroError(
+          `Wiro workflow timed out after ${timeoutMs}ms`,
+          "TIMEOUT",
+        );
+      }
+
+      const detail = await fetchJsonWithTimeout<WiroWorkflowRunDetailResponse>(
+        fetchFn,
+        detailUrl,
+        {
+          method: "POST",
+          headers: createWiroAuthHeaders(apiKey, apiSecret),
+          body: JSON.stringify({ workflowtoken: runData.workflowtoken }),
+        },
+        remainingMs,
+        options.signal,
+      );
+
+      if (detail.result === false) {
+        throw new WiroError(
+          `Wiro workflow detail failed: ${JSON.stringify(detail.errors ?? [])}`,
+          "TASK_FAILED",
+        );
+      }
+
+      const status = (detail.workflowrun?.status ?? "").toLowerCase();
+      const failedCount = detail.workflowrun?.failedNodeCount ?? 0;
+
+      if (WORKFLOW_ERROR_STATUSES.has(status)) {
+        const failedNode = (detail.workflowrunnodes ?? []).find((n) => n.error);
+        throw new WiroError(
+          failedNode?.error || `Wiro workflow failed with status ${status}`,
+          "TASK_FAILED",
+        );
+      }
+
+      if (status === "completed") {
+        if (failedCount > 0) {
+          const failedNode = (detail.workflowrunnodes ?? []).find(
+            (n) => n.error,
+          );
+          throw new WiroError(
+            failedNode?.error ||
+              `Wiro workflow completed with ${failedCount} failed node(s)`,
+            "TASK_FAILED",
+          );
+        }
+        return extractWorkflowOutputs(detail);
+      }
+
+      await sleep(pollIntervalMs, options.signal);
+    }
+
+    throw new WiroError(
+      `Wiro workflow exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
       "TIMEOUT",
     );
   }
@@ -374,5 +696,6 @@ export function createWiroClient(
   return {
     generateText,
     generateJson,
+    runWorkflow,
   };
 }

@@ -1,0 +1,1735 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 523,
+          "duration": 523,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "6Kak3I6ZnSzWqHLpGAeMR"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "ssa-st27Q2l3_c_G6KMPX"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "7llA7OPLnFN_9sivqkmsn"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.812722702,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:13.640258+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 420,
+          "duration": 420,
+          "size": 510
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "Fsjk4RKntiOjiEff88DD0"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "J-YlviCIil_4-LsT1K0WE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.57580454,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:13.912568+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 288,
+          "duration": 288,
+          "size": 523
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "_ws_6nxkHdQP3SLWKfIdS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.438214316,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:14.21808+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 247,
+          "duration": 247,
+          "size": 541
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "WLmi9LmZ9Xz-53iv8zTJ_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.431278171,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:14.21808+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 318,
+          "duration": 318,
+          "size": 541
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "aSFO0q4rzqK1wlpUm3BFw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.50781301,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:25.453873+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 858,
+          "duration": 858,
+          "size": 1657
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "haYjtCo8Gfikxdsws0AHT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.042718012,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:25.453873+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 257,
+          "duration": 257,
+          "size": 1657
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "UJxkglAMshjP9ZS_JfqHm"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.444094648,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:25.453873+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 281,
+          "duration": 281,
+          "size": 1657
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "E9q2WBF2ZcgA0JvvXOhxd"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.460057505,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:47 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:25.453873+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 158,
+          "duration": 158,
+          "size": 1657
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "VfjQtDoebZxqLkC4rC_h7"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.322250535,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:53 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:48.374758+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 702,
+          "duration": 702,
+          "size": 2156
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "taLnk5EQhcuB1xQaTS8lZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.860336946,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:40:58 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:48.374758+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 469,
+          "duration": 469,
+          "size": 2156
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ZpPflwPqpgVs1vgNvE_Bv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.652574055,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:04 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "processing",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "progress": 60,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:40:48.374758+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 584,
+          "duration": 584,
+          "size": 2156
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "BKMtHxYid0Wc1ZYQSU3pV"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.759427938,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:10 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge - Siyah",
+                "description": "Xiaomi Mi Robot Vacuum S10T, 8000 Pa yüksek emiş gücü ve akıllı navigasyon teknolojisi ile düz zeminlerde üstün temizlik performansı sunar. 450 ml toz kapasitesi ve 250 ml su tankı kapasitesine sahip olan bu cihaz, 150 dakikalık uzun çalışma süresiyle geniş alanları tek seferde temizleyebilir. 20 mm'ye kadar engel aşma özelliği, EPA/HEPA filtresi ve 3 farklı çalışma modu ile donatılmıştır. 5200 mAh Li-ion pili 2,5 saatte şarj olurken, 45 dB ses seviyesi ile sessiz bir kullanım sağlar. 24 ay garanti süresi ile sunulan bu 3,7 kg ağırlığındaki akıllı robot süpürge, siyah renk seçeneğiyle modern bir tasarıma sahiptir."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368e-f806-7801-b433-256ffc63174e",
+                "videoPosterPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:41:09.349484+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 668,
+          "duration": 668,
+          "size": 4659
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "JNg1d5LJYyYCRo76QGsz4"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.826615378,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:22 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "user_id": "082ab322-3ec6-4df8-bfa7-cd73b9b08468",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge - Siyah",
+                "description": "Xiaomi Mi Robot Vacuum S10T, 8000 Pa yüksek emiş gücü ve akıllı navigasyon teknolojisi ile düz zeminlerde üstün temizlik performansı sunar. 450 ml toz kapasitesi ve 250 ml su tankı kapasitesine sahip olan bu cihaz, 150 dakikalık uzun çalışma süresiyle geniş alanları tek seferde temizleyebilir. 20 mm'ye kadar engel aşma özelliği, EPA/HEPA filtresi ve 3 farklı çalışma modu ile donatılmıştır. 5200 mAh Li-ion pili 2,5 saatte şarj olurken, 45 dB ses seviyesi ile sessiz bir kullanım sağlar. 24 ay garanti süresi ile sunulan bu 3,7 kg ağırlığındaki akıllı robot süpürge, siyah renk seçeneğiyle modern bir tasarıma sahiptir."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4?[REDACTED]",
+                "videoPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368e-f806-7801-b433-256ffc63174e",
+                "videoPosterPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:41:22.667805+00:00"
+          },
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2",
+          "responseTime": 7253,
+          "duration": 7253,
+          "size": 5299
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "hQTVaS8wqe4xSmIWHKkmG"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "1MExmy6mCSLhir8CO76EL"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "wcPZAHbaaTiSEDgfzF_3Y"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "TWfkmxh7mWdcz1vw1mZV9"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "120uiukafbrxq7Hp6dgz4"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "YUswQEwSpIib1UbDsIsGQ"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "caTNgdVG5ccX0sTSiaGla"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "QSCsXj1bs-iWIQKmsolYu"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 7.407020834,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/399efe38-bfcb-4f24-8040-1a43d0b5718e",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:41:23 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "62ebc819-ddd4-4833-94d3-26281e5758f2",
+            "share_token": "399efe38-bfcb-4f24-8040-1a43d0b5718e",
+            "title": "www.hepsiburada.com",
+            "status": "ready",
+            "source_url": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge - Siyah",
+                "description": "Xiaomi Mi Robot Vacuum S10T, 8000 Pa yüksek emiş gücü ve akıllı navigasyon teknolojisi ile düz zeminlerde üstün temizlik performansı sunar. 450 ml toz kapasitesi ve 250 ml su tankı kapasitesine sahip olan bu cihaz, 150 dakikalık uzun çalışma süresiyle geniş alanları tek seferde temizleyebilir. 20 mm'ye kadar engel aşma özelliği, EPA/HEPA filtresi ve 3 farklı çalışma modu ile donatılmıştır. 5200 mAh Li-ion pili 2,5 saatte şarj olurken, 45 dB ses seviyesi ile sessiz bir kullanım sağlar. 24 ay garanti süresi ile sunulan bu 3,7 kg ağırlığındaki akıllı robot süpürge, siyah renk seçeneğiyle modern bir tasarıma sahiptir."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4?[REDACTED]",
+                "videoPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a2368e-f806-7801-b433-256ffc63174e",
+                "videoPosterPath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "HBCV000034F8D6",
+                "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+                "brand": "Xiaomi",
+                "specs": {
+                  "En": "345 mm",
+                  "Boy": "345 mm",
+                  "Renk": "Siyah",
+                  "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+                  "Derinlik": "100,3 mm",
+                  "Pil Tipi": "Li-ion",
+                  "Teknoloji": "Akıllı Navigasyon",
+                  "Emiş Gücü": "8000 Pa",
+                  "Siklon Filtre": "Var",
+                  "Şarj Süresi": "2,5 Saat",
+                  "Toz Kapasitesi": "450 ml",
+                  "Ağırlık (kg)": "3,7 kg",
+                  "EPA/HEPA Filtre": "Var",
+                  "Kullanım Alanı": "Düz Zemin",
+                  "Ses Seviyesi (dB)": "45",
+                  "Aşılabilir Engel": "20 mm",
+                  "Çalışma Süresi": "150 dk",
+                  "Garanti Süresi (Ay)": "24",
+                  "Su Tankı Kapasitesi (L)": "250 ml",
+                  "Çalışma Modu Sayısı": "3"
+                },
+                "category": "Robot Süpürge",
+                "variants": [
+                  "Siyah"
+                ],
+                "imageUrls": [
+                  "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+                  "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+                  "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+                ],
+                "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [
+                {
+                  "price": null,
+                  "title": "Xiaomi Mi Robot Vacuum S10t 8000pa Akıllı Robot Süpürge",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649",
+                  "variantMatch": true
+                }
+              ],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 2
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5",
+                "https://www.ciceksepeti.com/xiaomi-mi-robot-vacuum-s10t-8000pa-akilli-robot-supurge-kcm77267649"
+              ]
+            },
+            "created_at": "2026-12-02T11:40:13.640258+00:00",
+            "updated_at": "2026-12-02T11:41:22.667805+00:00"
+          },
+          "url": "http://localhost/api/public/kits/399efe38-bfcb-4f24-8040-1a43d0b5718e",
+          "responseTime": 395,
+          "duration": 395,
+          "size": 5233
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "xQS7Wwmv1FjYN1lS8vtAp"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "LWcmPcuHeTihsJtkaU_G5"
+          },
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "pass",
+            "uid": "Pef2crs2DIUKoLMuN_M8n"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.547367154,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-62ebc819-ddd4-4833-94d3-26281e5758f2.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:41:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_327329_CHARS]",
+          "url": "http://localhost/api/kits/62ebc819-ddd4-4833-94d3-26281e5758f2/pdf",
+          "responseTime": 956,
+          "duration": 956,
+          "size": 344440
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 1997 to be above 10000",
+            "uid": "gUvJfUB9qJNRxd2qP3fv7"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "maMvI8c1R8KiMTWG7oVJW"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "s1iWxjk--35uVCh98W-3D"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.057712553,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/399efe38-bfcb-4f24-8040-1a43d0b5718e/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:41:25 GMT",
+            "content-type": "video/mp4",
+            "content-length": "6721697",
+            "connection": "close",
+            "cf-ray": "a63a0ff9eaaac1f9-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"d78019e3623e0de888b9d1e749cdc9fb\"",
+            "expires": "Wed, 02 Dec 2026 12:41:24 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:41:23 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a2368f-3836-77a5-aac4-084e6b7e7abb",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_6392346_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/082ab322-3ec6-4df8-bfa7-cd73b9b08468/62ebc819-ddd4-4833-94d3-26281e5758f2/showcase.mp4?[REDACTED]",
+          "responseTime": 3151,
+          "duration": 3151,
+          "size": 6721697
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "QMsv_22qtM_wkcaqWGn93"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "gIsv0atFOpPyhrFrN5EEJ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 4.266352753,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 17,
+      "passedRequests": 15,
+      "failedRequests": 2,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 32,
+      "passedTests": 30,
+      "failedTests": 2,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

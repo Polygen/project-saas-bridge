@@ -1,0 +1,1695 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 228,
+          "duration": 228,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "nEJTtrcBtASw_bZgJ7_cK"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "Y-yk1VfAbK_Fazo1PhXil"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "hofy9pujiaStrmObx6iwy"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.508040976,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:02.608116+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 166,
+          "duration": 166,
+          "size": 507
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "FeE8-QdfNTaS6KXaP08C_"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "DO4VR7slIHsvaiQrhnTU2"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.342269826,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:03 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:02.812496+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 210,
+          "duration": 210,
+          "size": 520
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "YmGcmsortrf0ofsnInIMs"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.401281594,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:08 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "progress": 20,
+              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:03.038985+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 554,
+          "duration": 554,
+          "size": 539
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Itmh7VTHOiQiaT4uitlZS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.750773671,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:14 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:11.795617+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 300,
+          "duration": 300,
+          "size": 3081
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "GpUDF2_7e6VCpNcBttvUE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.491333584,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:19 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:11.795617+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 292,
+          "duration": 292,
+          "size": 3081
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "1_Hse8sBzMhT2PVNIN9QJ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.483442558,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:25 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "acquiring",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:11.795617+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 735,
+          "duration": 735,
+          "size": 3081
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "9FAUI9Zn9zBlHD1nGXZmT"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.927498498,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:28.341211+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 277,
+          "duration": 277,
+          "size": 3207
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "PGeLnrmVXykzAoe8u7tSx"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.46238403,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:36 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:28.341211+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 443,
+          "duration": 443,
+          "size": 3207
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "sxp6MoVBAWRHNWCJ6BCO0"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.613814147,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:42 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "processing",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "error": null,
+              "stage": "analyzing",
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "progress": 60,
+              "competitors": [],
+              "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:28.341211+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 416,
+          "duration": 416,
+          "size": 3207
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "x_5CQoH0AGG-NuP-E9whB"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.618703699,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:48 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "description": "Oral-B Pro3-3500 şarj edilebilir diş fırçası ile profesyonel temizlik deneyimini keşfedin. Yetişkinler için tasarlanan bu cihaz, 360° diş eti basınç kontrolü özelliği sayesinde diş etlerinizi korurken, yuvarlak başlık yapısı ve orta sertlikteki fırçasıyla etkili temizlik sunar. Lityum İyon batarya ile güçlendirilen bu model, 4 farklı fırçalama modu ve entegre zamanlayıcı özelliği ile ağız bakım rutininizi optimize eder. Paket içeriğinde bir adet beyaz renkli diş fırçası ve pratik kullanım için bir adet seyahat kabı bulunmaktadır."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-7629-7310-b7bb-da64cda0292f",
+                "videoPosterPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:47.473753+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 904,
+          "duration": 904,
+          "size": 5639
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "xXuEWcot_XWaFbdnQzMv6"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.085686409,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:42:55 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "description": "Oral-B Pro3-3500 şarj edilebilir diş fırçası ile profesyonel temizlik deneyimini keşfedin. Yetişkinler için tasarlanan bu cihaz, 360° diş eti basınç kontrolü özelliği sayesinde diş etlerinizi korurken, yuvarlak başlık yapısı ve orta sertlikteki fırçasıyla etkili temizlik sunar. Lityum İyon batarya ile güçlendirilen bu model, 4 farklı fırçalama modu ve entegre zamanlayıcı özelliği ile ağız bakım rutininizi optimize eder. Paket içeriğinde bir adet beyaz renkli diş fırçası ve pratik kullanım için bir adet seyahat kabı bulunmaktadır."
+              },
+              "error": null,
+              "media": {
+                "status": "processing",
+                "videoUrl": null,
+                "videoPath": null,
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-7629-7310-b7bb-da64cda0292f",
+                "videoPosterPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:42:47.473753+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 1501,
+          "duration": 1501,
+          "size": 5639
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "f2qUohe-pdGYyWkDfvZTh"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 6.681443721,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:05 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "user_id": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "description": "Oral-B Pro3-3500 şarj edilebilir diş fırçası ile profesyonel temizlik deneyimini keşfedin. Yetişkinler için tasarlanan bu cihaz, 360° diş eti basınç kontrolü özelliği sayesinde diş etlerinizi korurken, yuvarlak başlık yapısı ve orta sertlikteki fırçasıyla etkili temizlik sunar. Lityum İyon batarya ile güçlendirilen bu model, 4 farklı fırçalama modu ve entegre zamanlayıcı özelliği ile ağız bakım rutininizi optimize eder. Paket içeriğinde bir adet beyaz renkli diş fırçası ve pratik kullanım için bir adet seyahat kabı bulunmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4?[REDACTED]",
+                "videoPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-7629-7310-b7bb-da64cda0292f",
+                "videoPosterPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:43:05.267466+00:00"
+          },
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+          "responseTime": 5181,
+          "duration": 5181,
+          "size": 6279
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "hRayNltYYbnbu95o3vRa9"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "iotQ34YHcqWJtrL3vpXIm"
+          },
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "pass",
+            "uid": "x2dIrY82pf7-UPzUfa9rJ"
+          },
+          {
+            "description": "totalVideoMs is within 180s demo cap",
+            "status": "pass",
+            "uid": "SMgWodeLI5ZGpbdViJ128"
+          },
+          {
+            "description": "payload.product.name is a non-empty string",
+            "status": "pass",
+            "uid": "HOTuOqJknxXltCVY-gXMh"
+          },
+          {
+            "description": "payload.copy has non-empty salesTitle and description",
+            "status": "pass",
+            "uid": "6AndAT0fMuFypgfsSKMwz"
+          },
+          {
+            "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
+            "status": "pass",
+            "uid": "CKSHJFPnR7ag-miPTIsiQ"
+          },
+          {
+            "description": "every insight item has a non-empty sourceUrls array",
+            "status": "pass",
+            "uid": "y9kS7D6LjILwpX4pFpqci"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.341314311,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/80ff8e2c-896e-41ff-bf5c-0c120c460300",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 11:43:06 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7",
+            "share_token": "80ff8e2c-896e-41ff-bf5c-0c120c460300",
+            "title": "www.amazon.com.tr",
+            "status": "ready",
+            "source_url": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X",
+            "payload": {
+              "copy": {
+                "faqAnswers": [],
+                "salesTitle": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "description": "Oral-B Pro3-3500 şarj edilebilir diş fırçası ile profesyonel temizlik deneyimini keşfedin. Yetişkinler için tasarlanan bu cihaz, 360° diş eti basınç kontrolü özelliği sayesinde diş etlerinizi korurken, yuvarlak başlık yapısı ve orta sertlikteki fırçasıyla etkili temizlik sunar. Lityum İyon batarya ile güçlendirilen bu model, 4 farklı fırçalama modu ve entegre zamanlayıcı özelliği ile ağız bakım rutininizi optimize eder. Paket içeriğinde bir adet beyaz renkli diş fırçası ve pratik kullanım için bir adet seyahat kabı bulunmaktadır."
+              },
+              "error": null,
+              "media": {
+                "error": null,
+                "status": "ready",
+                "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4?[REDACTED]",
+                "videoPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4",
+                "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "videoRequestId": "01a23690-7629-7310-b7bb-da64cda0292f",
+                "videoPosterPath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg",
+                "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg?[REDACTED]",
+                "lifestyleImagePath": "4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/lifestyle.jpg"
+              },
+              "stage": "ready",
+              "pricing": {
+                "currency": "TRY",
+                "maxPrice": 0,
+                "minPrice": 0,
+                "sourceUrls": [],
+                "medianPrice": 0,
+                "marketPosition": "insufficient_data"
+              },
+              "product": {
+                "sku": "B09DGPF71X",
+                "name": "Oral-B Pro3-3500 Şarj Edilebilir Diş Fırçası Beyaz (Seyahat Kabı Hediyeli)",
+                "brand": "Oral-B",
+                "specs": {
+                  "Renk": "Beyaz",
+                  "Boyutlar": "24.8 x 17 x 9.4 cm",
+                  "Pil Tipi": "Lityum İyon",
+                  "Ağırlık": "557.5 gram",
+                  "Başlık Şekli": "Yuvarlak",
+                  "Güç Kaynağı": "Batarya Enerjili",
+                  "Yaş Aralığı": "Yetişkin",
+                  "Paket İçeriği": "Diş Fırçası, Seyahat Kabı",
+                  "Ürün Sertliği": "Orta",
+                  "Önemli Özellikler": "360° Diş Eti Basınç Kontrolü, Zamanlayıcı, Şarj Edilebilir",
+                  "Fırçalama Modu Sayısı": "4"
+                },
+                "category": "Sağlık ve Bakım > Diş Bakımı > Elektrikli Diş Fırçaları",
+                "variants": [
+                  "Açık Pembe",
+                  "Mavi",
+                  "Siyah",
+                  "Jet Beyazı"
+                ],
+                "imageUrls": [
+                  "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+                  "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+                  "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+                  "https://m.media-amazon.com/images/I/71VCUQ0aRuL._AC_SX342_SY445_QL70_ML2_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a95ef7b1-3bc8-4e00-a2c1-81a10c4e08f6.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9dad6d01-136f-4976-806b-bf3273a940e9.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f0fb54ab-02fc-4e30-b379-c6d327d75e34.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/01d48a8f-acb6-4a9e-9833-853a3b3b640c.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/c217f670-67d1-4689-8922-5844e4fc208a.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1f7ed35b-7b2b-4cea-b65b-b4766e43a39e.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/S/aplus-media-library-service-media/07720c20-5dd4-4806-b434-4c4a0534d777.__CR0,0,200,225_PT0_SX200_V1___.jpg",
+                  "https://m.media-amazon.com/images/I/41lwfsY787L._SS75_.jpg",
+                  "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+                  "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+                ],
+                "sourceUrl": "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              },
+              "insights": [],
+              "progress": 100,
+              "competitors": [],
+              "dataQuality": {
+                "hasPricing": false,
+                "hasReviews": false,
+                "hasQuestions": false,
+                "hasMinimumSources": false,
+                "verifiedSourceCount": 1
+              },
+              "stageMessage": "Satış kiti hazır",
+              "verifiedSourceUrls": [
+                "https://www.amazon.com.tr/Oral-B-Pro3-3500-EdilebilirF%C4%B1r%C3%A7as%C4%B1-Hediyeli/dp/B09DGPF71X"
+              ]
+            },
+            "created_at": "2026-12-02T11:42:02.608116+00:00",
+            "updated_at": "2026-12-02T11:43:05.267466+00:00"
+          },
+          "url": "http://localhost/api/public/kits/80ff8e2c-896e-41ff-bf5c-0c120c460300",
+          "responseTime": 402,
+          "duration": 402,
+          "size": 6213
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes verified sources and signed media URLs",
+            "status": "fail",
+            "error": "expected 1 to be at least 2",
+            "uid": "4-ZjaKoJiVEpcwfzJKVLU"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "v_42g1X1qGgGh19vc8Pri"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "ywDZm1nzPIC_e1pUcWQPw"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.557472452,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 11:43:07 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "[BINARY_TRUNCATED_186175_CHARS]",
+          "url": "http://localhost/api/kits/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/pdf",
+          "responseTime": 1183,
+          "duration": 1183,
+          "size": 194943
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "fail",
+            "error": "expected 621 to be above 10000",
+            "uid": "TtxGbBPgBInNOaCQuK63b"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "xmfclb8sVCXeqpTYM19E6"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "28zlrbCak6ei55cI74bTv"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 1.280976931,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/80ff8e2c-896e-41ff-bf5c-0c120c460300/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "date": "Wed, 02 Dec 2026 11:43:08 GMT",
+            "content-type": "video/mp4",
+            "content-length": "4752458",
+            "connection": "close",
+            "cf-ray": "a63a127d79019e0f-VIE",
+            "cf-cache-status": "MISS",
+            "accept-ranges": "bytes",
+            "access-control-allow-origin": "*",
+            "etag": "\"fe803a04ad514056faae421a00d88fbc\"",
+            "expires": "Wed, 02 Dec 2026 12:43:07 GMT",
+            "last-modified": "Wed, 02 Dec 2026 11:43:06 GMT",
+            "server": "cloudflare",
+            "sb-gateway-mode": "direct",
+            "sb-gateway-version": "1",
+            "sb-project-ref": "qtyuqwesuppjulvnvqqr",
+            "sb-request-id": "01a23690-ca6d-7015-b936-fbae81f1b46a",
+            "x-robots-tag": "none",
+            "x-smart-cdn": "true",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "set-cookie": "[REDACTED]",
+            "alt-svc": "h3=\":443\"; ma=86400"
+          },
+          "data": "[BINARY_TRUNCATED_4523475_CHARS]",
+          "url": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/4cca8eaf-9e52-47d4-9712-5baf9dabc2d5/d24dc0d9-9e4f-4fa4-b9bd-9158ebaaa6e7/showcase.mp4?[REDACTED]",
+          "responseTime": 3411,
+          "duration": 3411,
+          "size": 4752458
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
+            "status": "fail",
+            "error": "expected +0 to be above 50000",
+            "uid": "Sy7TZhuN0hVuLk30kLzV6"
+          },
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "pass",
+            "uid": "YJac8wwhcH7mqWBRyQHyW"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 4.188003142,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 16,
+      "passedRequests": 12,
+      "failedRequests": 4,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 31,
+      "passedTests": 27,
+      "failedTests": 4,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

@@ -27,8 +27,11 @@ tests {
     expect(body.file_path).to.equal(undefined);
   });
 
-  test("includes signed lifestyleImageUrl", function () {
+  test("includes verified sources and signed media URLs", function () {
     const body = res.getBody();
+    expect(body.payload.dataQuality).to.be.an("object");
+    expect(body.payload.dataQuality.verifiedSourceCount).to.be.at.least(2);
     expect(body.payload.media.lifestyleImageUrl).to.be.a("string").and.not.empty;
+    expect(body.payload.media.videoUrl).to.be.a("string").and.not.empty;
   });
 }

@@ -26,11 +26,16 @@ tests {
     expect(contentDisposition).to.include("sales-kit-");
   });
 
-  test("body starts with %PDF- signature", function () {
+  test("body starts with %PDF- signature and exceeds 10000 bytes", function () {
     const body = res.getBody();
     const header = Buffer.isBuffer(body)
       ? body.subarray(0, 5).toString("utf8")
       : String(body).slice(0, 5);
     expect(header).to.equal("%PDF-");
+
+    const sizeBytes = Buffer.isBuffer(body)
+      ? body.length
+      : Buffer.byteLength(String(body || ""), "utf8");
+    expect(sizeBytes).to.be.above(10000);
   });
 }
