@@ -25,6 +25,9 @@ const DEFAULT_CONCURRENCY = 3;
 const MAX_SEARCH_CANDIDATES = 20;
 const IGNORED_SEARCH_DOMAINS = [
   "duckduckgo.com",
+  "brave.com",
+  "brave.app",
+  "hackerone.com",
   "google.com",
   "bing.com",
   "yahoo.com",
@@ -126,15 +129,38 @@ function isIgnoredSearchDomain(hostname: string): boolean {
   );
 }
 
+function shortenProductNameForSearch(rawName: string): string {
+  const trimmed = rawName.trim();
+  const commaParts = trimmed.split(/\s*,\s*/);
+  const base =
+    commaParts.length > 1 && commaParts[0].split(/\s+/).length >= 2
+      ? commaParts[0]
+      : trimmed;
+  const words = base.split(/\s+/).filter(Boolean);
+  return words.slice(0, 6).join(" ");
+}
+
 function buildCompetitorSearchQuery(product: ProductIdentity): string {
   const parts: string[] = [];
   const brand = product.brand?.trim();
-  const name = product.name.trim();
+  const name = shortenProductNameForSearch(product.name);
   if (brand && !name.toLowerCase().includes(brand.toLowerCase())) {
     parts.push(brand);
   }
   parts.push(name, "fiyat");
   return parts.join(" ");
+}
+
+function buildBraveFallbackQuery(product: ProductIdentity): string {
+  const base = buildCompetitorSearchQuery(product).replace(/\s+fiyat$/, "");
+  const host = new URL(assertSafeExternalUrl(product.sourceUrl).toString())
+    .hostname;
+  const isTurkish =
+    host.endsWith(".tr") ||
+    host.includes("trendyol") ||
+    host.includes("hepsiburada") ||
+    host.includes("n11");
+  return isTurkish ? `${base} trendyol hepsiburada` : `${base} price`;
 }
 
 function extractSearchCandidateUrls(
@@ -143,12 +169,15 @@ function extractSearchCandidateUrls(
 ): string[] {
   const seen = new Set<string>([normalizedSourceUrl]);
   const candidates: string[] = [];
-  const hrefRegex = /href=["']([^"']+)["']/gi;
+  const rawMatches: string[] = [
+    ...[...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => m[1]),
+    ...[...html.matchAll(/url:"(https?:\/\/[^"]+)"/gi)].map((m) => m[1]),
+  ];
 
-  for (const match of html.matchAll(hrefRegex)) {
+  for (const rawMatch of rawMatches) {
     if (candidates.length >= MAX_SEARCH_CANDIDATES) break;
 
-    let rawHref = match[1].replace(/&amp;/g, "&").trim();
+    let rawHref = rawMatch.replace(/&amp;/g, "&").trim();
     if (!rawHref || rawHref.startsWith("#")) continue;
     if (rawHref.startsWith("//")) rawHref = `https:${rawHref}`;
 
@@ -283,6 +312,20 @@ export async function identifyCompetitorUrls(
     } catch {
       candidateUrls = [];
     }
+
+    if (candidateUrls.length === 0) {
+      try {
+        const braveQuery = buildBraveFallbackQuery(product);
+        const braveUrl = `https://search.brave.com/search?q=${encodeURIComponent(braveQuery)}`;
+        const braveResult = await scrapeClient.scrape(braveUrl);
+        candidateUrls = extractSearchCandidateUrls(
+          braveResult.html,
+          normalizedSource,
+        );
+      } catch {
+        candidateUrls = [];
+      }
+    }
   }
 
   const productPayload = JSON.stringify({
@@ -297,7 +340,7 @@ export async function identifyCompetitorUrls(
   const prompt =
     candidateUrls.length > 0
       ? [
-          `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product.`,
+          `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product (include different colors or editions of the same model; exclude category, search, or country-selector pages).`,
           'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
           `Product: ${productPayload}`,
           `Candidate URLs:\n${candidateUrls.map((url) => `- ${url}`).join("\n")}`,
@@ -325,6 +368,32 @@ export async function identifyCompetitorUrls(
 
     seen.add(normalized);
     safeUrls.push(normalized);
+  }
+
+  if (safeUrls.length === 0 && candidateUrls.length > 0) {
+    const nonUtility = candidateUrls.filter(
+      (u) =>
+        !/\/(?:select-country|login|register|cart|checkout|siparislerim|cuzdanim|sepetim|hesabim|favorilerim|gunun-firsati-teklifi)\b/i.test(
+          u,
+        ),
+    );
+    const productTokens = [
+      ...(product.brand ? [product.brand] : []),
+      ...shortenProductNameForSearch(product.name).split(/\s+/),
+    ]
+      .map((t) => t.toLowerCase().replace(/[^a-z0-9]/g, ""))
+      .filter((t) => t.length >= 3);
+
+    const productLike = nonUtility.filter(
+      (u) =>
+        /(?:-p-\d+|\/dp\/|-pm-|\.html|\/p\/)/i.test(u) ||
+        productTokens.some((tok) => u.toLowerCase().includes(tok)),
+    );
+    const ordered = [
+      ...productLike.filter((u) => /(?:-p-\d+|\/dp\/|-pm-|\.html)/i.test(u)),
+      ...productLike.filter((u) => !/(?:-p-\d+|\/dp\/|-pm-|\.html)/i.test(u)),
+    ];
+    return ordered.slice(0, maxCompetitors);
   }
 
   return safeUrls;
@@ -388,7 +457,8 @@ export async function matchCompetitorVariant(
   const wiroClient = getWiroClient(deps);
 
   const prompt = [
-    "Determine whether the competitor page below lists the same product as the target product, and whether the variant (size, color, capacity, model) matches.",
+    "Determine whether the competitor page below lists the same base product model as the target product, and whether the exact variant (size, color, capacity, edition) matches.",
+    "Set isSameProduct=true if it is the same product model even when color or edition differs; set variantMatch=false in that case.",
     'Return JSON with keys: "isSameProduct" (boolean), "variantMatch" (boolean), "reason" (optional string).',
     `Target Product: ${JSON.stringify({
       name: product.name,

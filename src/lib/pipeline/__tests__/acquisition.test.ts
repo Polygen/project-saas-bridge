@@ -235,6 +235,99 @@ describe("BE-12: identifyCompetitorUrls", () => {
       "Candidate URLs:",
     );
   });
+
+  it("falls back to Brave Search and shortens noisy product names when DuckDuckGo yields no candidates", async () => {
+    const noisyProduct: ProductIdentity = {
+      ...sampleProduct,
+      name: "Logitech MX Master 3S Performans Kablosuz Mouse, 8.000 DPI, Sessiz, Ergonomik, Ultra Hızlı Kaydırma, Siyah",
+      brand: "Logitech",
+      sourceUrl: "https://www.amazon.com.tr/dp/B07W5JKHFZ",
+    };
+
+    const braveHtml = `
+      <html><body>
+        <a href="https://status.brave.app/">Brave Status</a>
+        <a href="https://hackerone.com/brave">HackerOne</a>
+        <a href="https://www.trendyol.com/logitech/mx-master-3s-p-320233639">Trendyol</a>
+        <a href="https://www.hepsiburada.com/logitech-mx-master-3s-p-123">Hepsiburada</a>
+      </body></html>
+    `;
+
+    const scrapeMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        url: "https://html.duckduckgo.com/html/",
+        html: "<html><body><div>anomaly challenge</div></body></html>",
+        status: 200,
+      })
+      .mockResolvedValueOnce({
+        url: "https://search.brave.com/search",
+        html: braveHtml,
+        status: 200,
+      });
+
+    const scrapeClient = createMockScrapeClient(scrapeMock);
+    const generateJson = vi.fn().mockResolvedValue({
+      urls: [
+        "https://www.trendyol.com/logitech/mx-master-3s-p-320233639",
+        "https://www.hepsiburada.com/logitech-mx-master-3s-p-123",
+      ],
+    });
+    const wiroClient = createMockWiroClient(generateJson);
+
+    const urls = await identifyCompetitorUrls(
+      noisyProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    expect(scrapeMock).toHaveBeenCalledTimes(2);
+    const ddgUrl = decodeURIComponent(String(scrapeMock.mock.calls[0][0]));
+    expect(ddgUrl).not.toContain("Ultra Hızlı Kaydırma");
+
+    const braveUrl = String(scrapeMock.mock.calls[1][0]);
+    expect(braveUrl).toContain("https://search.brave.com/search?q=");
+
+    const wiroPrompt = String(generateJson.mock.calls[0][0]);
+    expect(wiroPrompt).toContain(
+      "https://www.trendyol.com/logitech/mx-master-3s-p-320233639",
+    );
+    expect(wiroPrompt).not.toContain("status.brave.app");
+    expect(wiroPrompt).not.toContain("hackerone.com");
+    expect(urls).toEqual([
+      "https://www.trendyol.com/logitech/mx-master-3s-p-320233639",
+      "https://www.hepsiburada.com/logitech-mx-master-3s-p-123",
+    ]);
+  });
+
+  it("falls back to filtered search candidates if Wiro returns empty urls despite non-empty candidates", async () => {
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockResolvedValue({
+        url: "https://html.duckduckgo.com/html/?q=test",
+        html: `<html><body>
+          <a href="https://comp-a.example.com/en/select-country">Country</a>
+          <a href="https://comp-a.example.com/category">Category</a>
+          <a href="https://comp-a.example.com/item-p-1">Comp A</a>
+          <a href="https://comp-b.example.com/item-p-2">Comp B</a>
+        </body></html>`,
+        status: 200,
+      }),
+    );
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValue({ urls: [] }),
+    );
+
+    const urls = await identifyCompetitorUrls(
+      sampleProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 2 },
+    );
+
+    expect(urls).toEqual([
+      "https://comp-a.example.com/item-p-1",
+      "https://comp-b.example.com/item-p-2",
+    ]);
+  });
 });
 
 describe("BE-13: scrapeCompetitors", () => {
