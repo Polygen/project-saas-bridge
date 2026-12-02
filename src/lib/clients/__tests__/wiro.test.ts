@@ -280,4 +280,28 @@ describe("Wiro client", () => {
       code: "TIMEOUT",
     });
   });
+
+  it("defaults to google/gemini-3-flash when no model or WIRO_LLM_MODEL is set", async () => {
+    const prevModel = process.env.WIRO_LLM_MODEL;
+    delete process.env.WIRO_LLM_MODEL;
+    try {
+      const fetchFn = vi.fn().mockResolvedValueOnce(
+        new Response(JSON.stringify({ result: true, output: "ok" }), {
+          status: 200,
+        }),
+      );
+
+      const client = createWiroClient({
+        apiKey: "k",
+        apiSecret: "s",
+        fetchFn,
+      });
+
+      await expect(client.generateText("ping")).resolves.toBe("ok");
+      const [runUrl] = fetchFn.mock.calls[0];
+      expect(runUrl).toBe("https://api.wiro.ai/v1/Run/google/gemini-3-flash");
+    } finally {
+      if (prevModel !== undefined) process.env.WIRO_LLM_MODEL = prevModel;
+    }
+  });
 });
