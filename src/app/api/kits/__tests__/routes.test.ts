@@ -1,27 +1,62 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { SalesKit } from "@/types/sales-kit";
+import type { MediaAssets, SalesKit } from "@/types/sales-kit";
+
+const afterCallbacks: Array<() => Promise<void> | void> = [];
+const mockAfter = vi.fn((cb: () => Promise<void> | void) => {
+  afterCallbacks.push(cb);
+});
+
+vi.mock("next/server", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next/server")>();
+  return {
+    ...actual,
+    after: mockAfter,
+  };
+});
 
 const mockGetUser = vi.fn();
+const mockSignInAnonymously = vi.fn();
 const mockCreateClient = vi.fn(async () => ({
   auth: {
     getUser: mockGetUser,
+    signInAnonymously: mockSignInAnonymously,
   },
 }));
 
+const mockAdminClient = {
+  storage: { from: vi.fn() },
+};
+const mockCreateAdminClient = vi.fn(() => mockAdminClient);
+
 const mockCreateSalesKit = vi.fn();
 const mockGetSalesKitById = vi.fn();
+const mockGetSalesKitByShareToken = vi.fn();
 const mockUpdateSalesKit = vi.fn();
 const mockRunSalesKitPipeline = vi.fn();
 const mockRenderSalesKitPdf = vi.fn();
 const mockSyncPendingVideoMedia = vi.fn();
+const mockCreateSignedMediaUrls = vi.fn(async (media: MediaAssets) => media);
+const mockDownloadStorageFile = vi.fn<() => Promise<Buffer | null>>(
+  async () => null,
+);
 
 vi.mock("@/lib/supabase/server", () => ({
   createClient: mockCreateClient,
 }));
 
+vi.mock("@/lib/supabase/admin", () => ({
+  createAdminClient: mockCreateAdminClient,
+}));
+
+vi.mock("@/lib/supabase/storage", () => ({
+  createSignedMediaUrls: mockCreateSignedMediaUrls,
+  downloadStorageFile: mockDownloadStorageFile,
+}));
+
 vi.mock("@/lib/db/sales-kits", () => ({
   createSalesKit: mockCreateSalesKit,
   getSalesKitById: mockGetSalesKitById,
+  getSalesKitByShareToken: mockGetSalesKitByShareToken,
   updateSalesKit: mockUpdateSalesKit,
 }));
 
@@ -57,6 +92,13 @@ function makeKit(overrides: Partial<SalesKit> = {}): SalesKit {
 describe("API routes (BE-32, BE-33, BE-37)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    afterCallbacks.length = 0;
+    mockSignInAnonymously.mockResolvedValue({
+      data: { user: null },
+      error: { message: "No anonymous user" },
+    });
+    mockCreateSignedMediaUrls.mockImplementation(async (media: MediaAssets) => media);
+    mockDownloadStorageFile.mockResolvedValue(null);
   });
 
   describe("POST /api/kits (BE-32)", () => {
@@ -110,14 +152,22 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
       expect(mockCreateSalesKit).not.toHaveBeenCalled();
     });
 
-    it("creates sales_kit, runs pipeline, and returns 201 with kit JSON", async () => {
+    it("creates sales_kit, schedules pipeline via after(), and returns 202 with queued kit JSON (BE-43)", async () => {
       const userId = "33333333-3333-4333-8333-333333333333";
       mockGetUser.mockResolvedValue({
         data: { user: { id: userId } },
         error: null,
       });
 
-      const created = makeKit({ user_id: userId, status: "processing" });
+      const created = makeKit({
+        user_id: userId,
+        status: "processing",
+        payload: {
+          stage: "queued",
+          progress: 5,
+          stageMessage: "İstek sıraya alındı",
+        },
+      });
       const completed = makeKit({ user_id: userId, status: "ready" });
 
       mockCreateSalesKit.mockResolvedValue(created);
@@ -135,18 +185,27 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
       });
 
       const res = await POST(req);
-      expect(res.status).toBe(201);
+      expect(res.status).toBe(202);
       const json = await res.json();
-      expect(json).toEqual(completed);
+      expect(json).toEqual(created);
       expect(mockCreateSalesKit).toHaveBeenCalledWith(
         expect.objectContaining({
           user_id: userId,
           title: "My Widget",
           source_url: "https://example.com/products/widget",
           status: "processing",
+          payload: {
+            stage: "queued",
+            progress: 5,
+            stageMessage: "İstek sıraya alındı",
+          },
         }),
         expect.anything(),
       );
+      expect(mockAfter).toHaveBeenCalledTimes(1);
+      expect(mockRunSalesKitPipeline).not.toHaveBeenCalled();
+
+      await afterCallbacks[0]?.();
       expect(mockRunSalesKitPipeline).toHaveBeenCalledWith(
         {
           kitId: created.id,
@@ -155,6 +214,50 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
         },
         expect.objectContaining({ supabase: expect.anything() }),
       );
+    });
+
+    it("automatically establishes an anonymous session when no user is signed in (BE-41)", async () => {
+      const anonUserId = "55555555-5555-4555-8555-555555555555";
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+      mockSignInAnonymously.mockResolvedValue({
+        data: { user: { id: anonUserId, is_anonymous: true } },
+        error: null,
+      });
+      const created = makeKit({ user_id: anonUserId, status: "processing" });
+      mockCreateSalesKit.mockResolvedValue(created);
+
+      const { POST } = await import("@/app/api/kits/route");
+      const req = new Request("http://localhost/api/kits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_url: "https://example.com/products/widget" }),
+      });
+
+      const res = await POST(req);
+      expect(res.status).toBe(202);
+      expect(mockSignInAnonymously).toHaveBeenCalledTimes(1);
+      expect(mockCreateSalesKit).toHaveBeenCalledWith(
+        expect.objectContaining({ user_id: anonUserId }),
+        expect.anything(),
+      );
+    });
+
+    it("returns 503 when anonymous sign-ins are disabled on Supabase (BE-41)", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+      mockSignInAnonymously.mockResolvedValue({
+        data: { user: null },
+        error: { message: "Anonymous sign-ins are disabled" },
+      });
+
+      const { POST } = await import("@/app/api/kits/route");
+      const req = new Request("http://localhost/api/kits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_url: "https://example.com/products/widget" }),
+      });
+
+      const res = await POST(req);
+      expect(res.status).toBe(503);
     });
 
     it("returns 429 when rate limit is exceeded", async () => {
@@ -327,7 +430,47 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
 
       expect(res.status).toBe(200);
       expect(mockUpdateSalesKit).not.toHaveBeenCalled();
+      expect(mockCreateSignedMediaUrls).toHaveBeenCalledTimes(1);
       expect(await res.json()).toEqual(processingKit);
+    });
+
+    it("attaches fresh signed storage URLs to media in GET /api/kits/[id] (BE-52)", async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: "user-1" } },
+        error: null,
+      });
+      const kitWithMedia = makeKit({
+        payload: {
+          stage: "ready",
+          media: {
+            lifestyleImagePath: "u1/k1/lifestyle.png",
+            videoPath: "u1/k1/showcase.mp4",
+            status: "ready",
+          },
+        },
+      });
+      mockGetSalesKitById.mockResolvedValue(kitWithMedia);
+      mockCreateSignedMediaUrls.mockResolvedValue({
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoPath: "u1/k1/showcase.mp4",
+        lifestyleImageUrl: "https://signed.example.com/lifestyle.png",
+        videoUrl: "https://signed.example.com/showcase.mp4",
+        status: "ready",
+      });
+
+      const { GET } = await import("@/app/api/kits/[id]/route");
+      const res = await GET(new Request(`http://localhost/api/kits/${KIT_ID}`), {
+        params: Promise.resolve({ id: KIT_ID }),
+      });
+
+      expect(res.status).toBe(200);
+      const json = await res.json();
+      expect(json.payload.media.lifestyleImageUrl).toBe(
+        "https://signed.example.com/lifestyle.png",
+      );
+      expect(json.payload.media.videoUrl).toBe(
+        "https://signed.example.com/showcase.mp4",
+      );
     });
   });
 
@@ -399,6 +542,156 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
       const body = new Uint8Array(await res.arrayBuffer());
       expect(Buffer.from(body).toString()).toBe("%PDF-1.4 mock pdf");
       expect(mockRenderSalesKitPdf).toHaveBeenCalledWith(kit);
+    });
+
+    it("resolves storage image buffer and signed video URL into PDF media options (BE-53/54)", async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: "user-1" } },
+        error: null,
+      });
+      const kit = makeKit({
+        payload: {
+          stage: "ready",
+          media: {
+            lifestyleImagePath: "u1/k1/lifestyle.png",
+            videoPath: "u1/k1/showcase.mp4",
+            status: "ready",
+          },
+        },
+      });
+      mockGetSalesKitById.mockResolvedValue(kit);
+
+      const imgBuffer = Buffer.from("png-bytes");
+      mockDownloadStorageFile.mockResolvedValue(imgBuffer);
+      mockCreateSignedMediaUrls.mockResolvedValue({
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoPath: "u1/k1/showcase.mp4",
+        lifestyleImageUrl: "https://signed.example.com/lifestyle.png",
+        videoUrl: "https://signed.example.com/showcase.mp4",
+        status: "ready",
+      });
+      const pdfBytes = Buffer.from("%PDF-1.4 media pdf");
+      mockRenderSalesKitPdf.mockResolvedValue(pdfBytes);
+
+      const { GET } = await import("@/app/api/kits/[id]/pdf/route");
+      const res = await GET(
+        new Request(`http://localhost/api/kits/${KIT_ID}/pdf`),
+        { params: Promise.resolve({ id: KIT_ID }) },
+      );
+
+      expect(res.status).toBe(200);
+      expect(mockDownloadStorageFile).toHaveBeenCalledWith(
+        "u1/k1/lifestyle.png",
+        expect.anything(),
+      );
+      expect(mockCreateSignedMediaUrls).toHaveBeenCalledWith(
+        kit.payload.media,
+        expect.anything(),
+      );
+      expect(mockRenderSalesKitPdf).toHaveBeenCalledWith(kit, {
+        media: {
+          lifestyleImageSrc: imgBuffer,
+          videoCoverSrc: imgBuffer,
+          videoLinkUrl: "https://signed.example.com/showcase.mp4",
+        },
+      });
+    });
+  });
+
+  describe("POST /api/auth/anonymous (BE-41)", () => {
+    it("returns 200 with userId and isAnonymous when session is established", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+      mockSignInAnonymously.mockResolvedValue({
+        data: { user: { id: "anon-user-1", is_anonymous: true } },
+        error: null,
+      });
+
+      const { POST } = await import("@/app/api/auth/anonymous/route");
+      const res = await POST();
+
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({
+        userId: "anon-user-1",
+        isAnonymous: true,
+      });
+    });
+
+    it("returns 503 when anonymous sign-ins are disabled", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+      mockSignInAnonymously.mockResolvedValue({
+        data: { user: null },
+        error: { message: "Anonymous sign-ins are disabled" },
+      });
+
+      const { POST } = await import("@/app/api/auth/anonymous/route");
+      const res = await POST();
+
+      expect(res.status).toBe(503);
+    });
+  });
+
+  describe("GET /api/public/kits/[token] (BE-42, BE-52)", () => {
+    const SHARE_TOKEN = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+
+    it("returns 400 for invalid share token", async () => {
+      const { GET } = await import("@/app/api/public/kits/[token]/route");
+      const res = await GET(
+        new Request("http://localhost/api/public/kits/bad-token"),
+        { params: Promise.resolve({ token: "bad-token" }) },
+      );
+      expect(res.status).toBe(400);
+    });
+
+    it("returns 404 when share token is not found", async () => {
+      mockGetSalesKitByShareToken.mockResolvedValue(null);
+      const { GET } = await import("@/app/api/public/kits/[token]/route");
+      const res = await GET(
+        new Request(`http://localhost/api/public/kits/${SHARE_TOKEN}`),
+        { params: Promise.resolve({ token: SHARE_TOKEN }) },
+      );
+      expect(res.status).toBe(404);
+    });
+
+    it("returns sanitized public kit without user_id or file_path, with fresh signed URLs and Cache-Control", async () => {
+      const kit = makeKit({
+        share_token: SHARE_TOKEN,
+        file_path: "secret/path.pdf",
+        payload: {
+          stage: "ready",
+          media: {
+            lifestyleImagePath: "u1/k1/lifestyle.png",
+            videoPath: "u1/k1/showcase.mp4",
+            status: "ready",
+          },
+        },
+      });
+      mockGetSalesKitByShareToken.mockResolvedValue(kit);
+      mockCreateSignedMediaUrls.mockResolvedValue({
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoPath: "u1/k1/showcase.mp4",
+        lifestyleImageUrl: "https://signed.example.com/lifestyle.png",
+        videoUrl: "https://signed.example.com/showcase.mp4",
+        status: "ready",
+      });
+
+      const { GET } = await import("@/app/api/public/kits/[token]/route");
+      const res = await GET(
+        new Request(`http://localhost/api/public/kits/${SHARE_TOKEN}`),
+        { params: Promise.resolve({ token: SHARE_TOKEN }) },
+      );
+
+      expect(res.status).toBe(200);
+      expect(res.headers.get("Cache-Control")).toBe("private, no-store");
+      const json = await res.json();
+      expect(json.user_id).toBeUndefined();
+      expect(json.file_path).toBeUndefined();
+      expect(json.share_token).toBe(SHARE_TOKEN);
+      expect(json.payload.media.lifestyleImageUrl).toBe(
+        "https://signed.example.com/lifestyle.png",
+      );
+      expect(json.payload.media.videoUrl).toBe(
+        "https://signed.example.com/showcase.mp4",
+      );
     });
   });
 });

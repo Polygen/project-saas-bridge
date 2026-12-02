@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type {
   competitorListingSchema,
   createSalesKitSchema,
+  dataQualitySchema,
   faqAnswerSchema,
   generatedCopySchema,
   insightItemSchema,
@@ -10,6 +11,7 @@ import type {
   pipelineStageSchema,
   pricingAnalysisSchema,
   productIdentitySchema,
+  publicSalesKitSchema,
   salesKitPayloadSchema,
   salesKitSchema,
   salesKitStatusSchema,
@@ -26,7 +28,9 @@ export type FaqAnswer = z.infer<typeof faqAnswerSchema>;
 export type GeneratedCopy = z.infer<typeof generatedCopySchema>;
 export type MediaStatus = z.infer<typeof mediaStatusSchema>;
 export type MediaAssets = z.infer<typeof mediaAssetsSchema>;
+export type DataQuality = z.infer<typeof dataQualitySchema>;
 export type SalesKitPayload = z.infer<typeof salesKitPayloadSchema>;
 export type SalesKit = z.infer<typeof salesKitSchema>;
+export type PublicSalesKit = z.infer<typeof publicSalesKitSchema>;
 export type CreateSalesKitInput = z.infer<typeof createSalesKitSchema>;
 export type UpdateSalesKitInput = z.infer<typeof updateSalesKitSchema>;

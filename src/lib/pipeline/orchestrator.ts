@@ -30,6 +30,7 @@ import {
 import type {
   MediaAssets,
   PipelineStage,
+  ProductIdentity,
   SalesKit,
 } from "@/types/sales-kit";
 
@@ -133,25 +134,24 @@ export async function runSalesKitPipeline(
   ) => persistStage(input.kitId, stage, options, deps?.supabase);
 
   try {
-    await persist("queued", { status: "processing", error: null });
-    await persist("acquiring", { status: "processing" });
+    await persist("queued", {
+      status: "processing",
+      error: null,
+      payloadPatch: {
+        progress: 5,
+        stageMessage: "İstek sıraya alındı",
+      },
+    });
+    await persist("acquiring", {
+      status: "processing",
+      payloadPatch: {
+        progress: 20,
+        stageMessage: "Ürün sayfası ve rakipler taranıyor",
+      },
+    });
 
     const scrapeClient = deps?.scrapeClient ?? createScrapeDoClient();
     const wiroClient = deps?.wiroClient ?? createWiroClient();
-
-    const acquisition = await acquireFn(
-      input.sourceUrl,
-      { scrapeClient, wiroClient },
-      input.acquisitionOptions,
-    );
-
-    await persist("analyzing", {
-      status: "processing",
-      payloadPatch: {
-        product: acquisition.product,
-        competitors: acquisition.competitors,
-      },
-    });
 
     const wiroPromptRunner: WiroPromptRunner = async ({
       systemPrompt,
@@ -161,28 +161,77 @@ export async function runSalesKitPipeline(
         systemPrompt,
       });
 
+    let mediaPromise: Promise<MediaAssets> | null = null;
+    const startMediaPipeline = (product: ProductIdentity): Promise<MediaAssets> => {
+      if (!mediaPromise) {
+        mediaPromise = (async () => {
+          const falClient = deps?.falClient ?? createFalMediaClient();
+          return generateMediaFn({
+            product,
+            userId: input.userId,
+            kitId: input.kitId,
+            wiro: wiroPromptRunner,
+            falClient,
+            supabase: deps?.supabase as unknown as StorageClientLike | undefined,
+            awaitVideo: input.awaitVideo,
+          });
+        })();
+        // Prevent unhandled rejection if acquisition fails before Promise.allSettled runs.
+        mediaPromise.catch(() => {});
+      }
+      return mediaPromise;
+    };
+
+    let productIdentifiedPersist: Promise<unknown> | null = null;
+    const userOnProductIdentified = input.acquisitionOptions?.onProductIdentified;
+
+    const acquisition = await acquireFn(
+      input.sourceUrl,
+      { scrapeClient, wiroClient },
+      {
+        ...input.acquisitionOptions,
+        onProductIdentified: (product) => {
+          userOnProductIdentified?.(product);
+          startMediaPipeline(product);
+          productIdentifiedPersist = persist("acquiring", {
+            status: "processing",
+            payloadPatch: {
+              product,
+              progress: 35,
+              stageMessage:
+                "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı",
+            },
+          }).catch(() => {});
+        },
+      },
+    );
+
+    const activeMediaPromise = startMediaPipeline(acquisition.product);
+
+    if (productIdentifiedPersist) {
+      await productIdentifiedPersist;
+    }
+
+    await persist("analyzing", {
+      status: "processing",
+      payloadPatch: {
+        product: acquisition.product,
+        competitors: acquisition.competitors,
+        verifiedSourceUrls: acquisition.verifiedSourceUrls,
+        progress: 60,
+        stageMessage: "Pazar ve müşteri içgörüleri analiz ediliyor",
+      },
+    });
+
     const intelPromise = analyzeFn({
       product: acquisition.product,
       competitors: acquisition.competitors,
       wiro: wiroClient,
     });
 
-    const mediaPromise = (async () => {
-      const falClient = deps?.falClient ?? createFalMediaClient();
-      return generateMediaFn({
-        product: acquisition.product,
-        userId: input.userId,
-        kitId: input.kitId,
-        wiro: wiroPromptRunner,
-        falClient,
-        supabase: deps?.supabase as unknown as StorageClientLike | undefined,
-        awaitVideo: input.awaitVideo,
-      });
-    })();
-
     const [intelOutcome, mediaOutcome] = await Promise.allSettled([
       intelPromise,
-      mediaPromise,
+      activeMediaPromise,
     ]);
 
     if (intelOutcome.status === "rejected") {
@@ -195,7 +244,10 @@ export async function runSalesKitPipeline(
       return await persist("failed", {
         status: "failed",
         error: errorMessage,
-        payloadPatch: partialMedia,
+        payloadPatch: {
+          ...partialMedia,
+          stageMessage: "İşlem başarısız oldu",
+        },
       });
     }
 
@@ -205,6 +257,9 @@ export async function runSalesKitPipeline(
         pricing: intelOutcome.value.pricing,
         insights: intelOutcome.value.insights,
         copy: intelOutcome.value.copy,
+        dataQuality: intelOutcome.value.dataQuality,
+        progress: 80,
+        stageMessage: "Satış metni hazır, medya tamamlanıyor",
       },
     });
 
@@ -213,6 +268,8 @@ export async function runSalesKitPipeline(
         status: "ready",
         payloadPatch: {
           media: mediaOutcome.value,
+          progress: 100,
+          stageMessage: "Satış kiti hazır",
         },
       });
     }
@@ -222,12 +279,17 @@ export async function runSalesKitPipeline(
       payloadPatch: {
         media: { status: "failed" },
         mediaError: sanitizeErrorMessage(mediaOutcome.reason),
+        progress: 100,
+        stageMessage: "Satış kiti hazır",
       },
     });
   } catch (err) {
     return persist("failed", {
       status: "failed",
       error: sanitizeErrorMessage(err),
+      payloadPatch: {
+        stageMessage: "İşlem başarısız oldu",
+      },
     });
   }
 }

@@ -18,6 +18,38 @@ export const SALES_KITS_BUCKET = "sales-kits";
 const DEFAULT_MAX_MEDIA_BYTES = 50 * 1024 * 1024; // 50 MB
 const DEFAULT_POLL_INTERVAL_MS = 3_000;
 const DEFAULT_POLL_TIMEOUT_MS = 5 * 60 * 1000; // 5 min
+const MAX_MEDIA_ERROR_LENGTH = 240;
+
+function sanitizeMediaError(error: unknown): string {
+  let message =
+    error instanceof Error
+      ? error.message
+      : typeof error === "string"
+        ? error
+        : String(error ?? "");
+
+  message = message.replace(/\s+/g, " ").trim();
+  if (!message) {
+    return "Media generation failed";
+  }
+
+  for (const envKey of ["FAL_KEY", "SUPABASE_SERVICE_ROLE_KEY"] as const) {
+    const secret = process.env[envKey]?.trim();
+    if (secret && secret.length >= 4 && message.includes(secret)) {
+      message = message.split(secret).join("[REDACTED]");
+    }
+  }
+
+  message = message
+    .replace(/\b(Bearer|Key)\s+[A-Za-z0-9._:/-]{8,}\b/gi, "$1 [REDACTED]")
+    .replace(/(https?:\/\/[^\s?]+)\?[^\s]+/gi, "$1?[REDACTED]");
+
+  if (message.length > MAX_MEDIA_ERROR_LENGTH) {
+    return `${message.slice(0, MAX_MEDIA_ERROR_LENGTH)}...`;
+  }
+
+  return message;
+}
 
 export type MediaPipelineErrorCode =
   | "PROMPT_GENERATION_FAILED"
@@ -618,18 +650,35 @@ export async function runMediaPipeline(
     fetchFn: options.fetchFn,
   });
 
-  const videoJob = await startVideoGeneration({
-    imageUrl: lifestyle.imageUrl,
-    prompt: prompts.videoPrompt,
-    durationSeconds: prompts.durationSeconds,
-    falClient: options.falClient,
-    webhookUrl: options.webhookUrl,
-  });
+  let videoJob: { requestId: string; model: string; status: MediaStatus };
+  try {
+    videoJob = await startVideoGeneration({
+      imageUrl: lifestyle.imageUrl,
+      prompt: prompts.videoPrompt,
+      durationSeconds: prompts.durationSeconds,
+      falClient: options.falClient,
+      webhookUrl: options.webhookUrl,
+    });
+  } catch (error) {
+    return mediaAssetsSchema.parse({
+      lifestyleImageUrl: lifestyle.imageUrl,
+      lifestyleImagePath: savedImage.path,
+      videoPosterPath: savedImage.path,
+      videoPosterUrl: lifestyle.imageUrl,
+      videoRequestId: null,
+      videoUrl: null,
+      videoPath: null,
+      error: sanitizeMediaError(error),
+      status: "failed",
+    });
+  }
 
   if (!options.awaitVideo) {
     return mediaAssetsSchema.parse({
       lifestyleImageUrl: lifestyle.imageUrl,
       lifestyleImagePath: savedImage.path,
+      videoPosterPath: savedImage.path,
+      videoPosterUrl: lifestyle.imageUrl,
       videoRequestId: videoJob.requestId,
       videoUrl: null,
       videoPath: null,
@@ -648,9 +697,12 @@ export async function runMediaPipeline(
     return mediaAssetsSchema.parse({
       lifestyleImageUrl: lifestyle.imageUrl,
       lifestyleImagePath: savedImage.path,
+      videoPosterPath: savedImage.path,
+      videoPosterUrl: lifestyle.imageUrl,
       videoRequestId: videoJob.requestId,
       videoUrl: null,
       videoPath: null,
+      error: sanitizeMediaError(outcome.error),
       status: "failed",
     });
   }
@@ -669,6 +721,8 @@ export async function runMediaPipeline(
   return mediaAssetsSchema.parse({
     lifestyleImageUrl: lifestyle.imageUrl,
     lifestyleImagePath: savedImage.path,
+    videoPosterPath: savedImage.path,
+    videoPosterUrl: lifestyle.imageUrl,
     videoRequestId: videoJob.requestId,
     videoUrl: outcome.videoUrl,
     videoPath: savedVideo.path,
@@ -713,30 +767,48 @@ export async function syncPendingVideoMedia(
   });
 
   if (statusResult.status === "ready") {
-    const videoResult = await falClient.getVideoResult({
-      requestId: videoRequestId,
-      model: deps.model,
-    });
-    const videoExt = extensionForContentType(videoResult.contentType, "mp4");
-    const savedVideo = await saveMediaToStorage({
-      url: videoResult.videoUrl,
-      userId: kit.user_id,
-      kitId: kit.id,
-      filename: `showcase.${videoExt}`,
-      contentType: videoResult.contentType,
-      supabase: deps.supabase,
-      fetchFn: deps.fetchFn,
-    });
+    try {
+      const videoResult = await falClient.getVideoResult({
+        requestId: videoRequestId,
+        model: deps.model,
+      });
+      const videoExt = extensionForContentType(videoResult.contentType, "mp4");
+      const savedVideo = await saveMediaToStorage({
+        url: videoResult.videoUrl,
+        userId: kit.user_id,
+        kitId: kit.id,
+        filename: `showcase.${videoExt}`,
+        contentType: videoResult.contentType,
+        supabase: deps.supabase,
+        fetchFn: deps.fetchFn,
+      });
 
-    return {
-      updated: true,
-      media: mediaAssetsSchema.parse({
-        ...media,
-        videoUrl: videoResult.videoUrl,
-        videoPath: savedVideo.path,
-        status: "ready",
-      }),
-    };
+      return {
+        updated: true,
+        media: mediaAssetsSchema.parse({
+          ...media,
+          videoUrl: videoResult.videoUrl,
+          videoPath: savedVideo.path,
+          videoPosterPath: media.videoPosterPath ?? media.lifestyleImagePath,
+          videoPosterUrl: media.videoPosterUrl ?? media.lifestyleImageUrl,
+          status: "ready",
+          error: null,
+        }),
+      };
+    } catch (error) {
+      return {
+        updated: true,
+        media: mediaAssetsSchema.parse({
+          ...media,
+          videoUrl: null,
+          videoPath: null,
+          videoPosterPath: media.videoPosterPath ?? media.lifestyleImagePath,
+          videoPosterUrl: media.videoPosterUrl ?? media.lifestyleImageUrl,
+          status: "failed",
+          error: sanitizeMediaError(error),
+        }),
+      };
+    }
   }
 
   if (statusResult.status === "failed") {
@@ -746,7 +818,12 @@ export async function syncPendingVideoMedia(
         ...media,
         videoUrl: null,
         videoPath: null,
+        videoPosterPath: media.videoPosterPath ?? media.lifestyleImagePath,
+        videoPosterUrl: media.videoPosterUrl ?? media.lifestyleImageUrl,
         status: "failed",
+        error: sanitizeMediaError(
+          `Video generation failed with status: ${statusResult.rawStatus}`,
+        ),
       }),
     };
   }

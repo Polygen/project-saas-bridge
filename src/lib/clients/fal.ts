@@ -204,9 +204,32 @@ function buildVideoInput(
     image_url: imageUrl,
   };
   if (model.includes("ltx-video")) {
+    input.num_inference_steps = 24;
+    input.guidance_scale = 3;
     return input;
   }
   input.duration = model.includes("kling-video") ? "5" : String(duration);
+  return input;
+}
+
+function buildImageInput(
+  model: string,
+  params: { prompt: string; imageUrl?: string; strength?: number },
+): Record<string, unknown> {
+  const input: Record<string, unknown> = { prompt: params.prompt };
+  if (params.imageUrl) {
+    input.image_url = params.imageUrl;
+  }
+  if (model.includes("flux/dev/image-to-image")) {
+    input.acceleration = "high";
+    input.num_inference_steps = 24;
+    input.strength = params.strength ?? 0.75;
+    input.output_format = "jpeg";
+    return input;
+  }
+  if (params.strength !== undefined) {
+    input.strength = params.strength;
+  }
   return input;
 }
 
@@ -246,13 +269,11 @@ export function createFalMediaClient(
       }
 
       const model = params.model ?? defaultImageModel;
-      const input: Record<string, unknown> = { prompt };
-      if (params.imageUrl) {
-        input.image_url = params.imageUrl;
-      }
-      if (params.strength !== undefined) {
-        input.strength = params.strength;
-      }
+      const input = buildImageInput(model, {
+        prompt,
+        imageUrl: params.imageUrl,
+        strength: params.strength,
+      });
 
       let response: { data: unknown; requestId: string };
       try {

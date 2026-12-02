@@ -22,6 +22,7 @@ import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 
 const DEFAULT_MAX_COMPETITORS = 5;
 const DEFAULT_CONCURRENCY = 3;
+const DEFAULT_ANALYZE_CONCURRENCY = 4;
 const MAX_SEARCH_CANDIDATES = 20;
 const IGNORED_SEARCH_DOMAINS = [
   "duckduckgo.com",
@@ -83,12 +84,26 @@ export interface AcquisitionOptions {
   concurrency?: number;
   scrapeOptions?: ScrapePageOptions;
   cleanOptions?: Omit<CleanHtmlOptions, "sourceUrl">;
+  onProductIdentified?: (product: ProductIdentity) => void;
 }
 
 export interface AcquisitionResult {
   product: ProductIdentity;
   competitors: CompetitorListing[];
   failedCompetitors: CompetitorScrapeFailure[];
+  verifiedSourceUrls: string[];
+  hasMinimumSources: boolean;
+}
+
+export interface AnalyzedCompetitorPage {
+  isSameProduct: boolean;
+  variantMatch: boolean;
+  title: string;
+  price: number | null;
+  currency: string;
+  inStock: boolean;
+  reviews: string[];
+  questions: string[];
 }
 
 const extractedIdentitySchema = productIdentitySchema.omit({
@@ -108,6 +123,17 @@ const variantMatchSchema = z.object({
 const rawCompetitorListingSchema = competitorListingSchema.omit({
   sourceUrl: true,
   variantMatch: true,
+});
+
+const analyzedCompetitorPageSchema = z.object({
+  isSameProduct: z.boolean(),
+  variantMatch: z.boolean(),
+  title: z.string().trim().default(""),
+  price: z.number().nonnegative().nullable().default(null),
+  currency: z.string().trim().min(1).default("TRY"),
+  inStock: z.boolean().default(true),
+  reviews: z.array(z.string().trim().min(1)).default([]),
+  questions: z.array(z.string().trim().min(1)).default([]),
 });
 
 function getScrapeClient(deps?: AcquisitionDeps): ScrapeDoClient {
@@ -328,6 +354,12 @@ export async function identifyCompetitorUrls(
     }
   }
 
+  if (candidateUrls.length === 0) {
+    return [];
+  }
+
+  const candidateSet = new Set(candidateUrls);
+
   const productPayload = JSON.stringify({
     name: product.name,
     brand: product.brand,
@@ -337,19 +369,12 @@ export async function identifyCompetitorUrls(
     sourceUrl: product.sourceUrl,
   });
 
-  const prompt =
-    candidateUrls.length > 0
-      ? [
-          `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product (include different colors or editions of the same model; exclude category, search, or country-selector pages).`,
-          'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
-          `Product: ${productPayload}`,
-          `Candidate URLs:\n${candidateUrls.map((url) => `- ${url}`).join("\n")}`,
-        ].join("\n")
-      : [
-          "Identify direct competitor e-commerce product listing URLs selling the same product.",
-          'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
-          `Product: ${productPayload}`,
-        ].join("\n");
+  const prompt = [
+    `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product (include different colors or editions of the same model; exclude category, search, or country-selector pages).`,
+    'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
+    `Product: ${productPayload}`,
+    `Candidate URLs:\n${candidateUrls.map((url) => `- ${url}`).join("\n")}`,
+  ].join("\n");
 
   const response = await wiroClient.generateJson(
     prompt,
@@ -364,13 +389,14 @@ export async function identifyCompetitorUrls(
     if (!isSafeExternalUrl(rawUrl)) continue;
 
     const normalized = new URL(rawUrl).toString();
+    if (!candidateSet.has(normalized)) continue;
     if (seen.has(normalized)) continue;
 
     seen.add(normalized);
     safeUrls.push(normalized);
   }
 
-  if (safeUrls.length === 0 && candidateUrls.length > 0) {
+  if (safeUrls.length === 0) {
     const nonUtility = candidateUrls.filter(
       (u) =>
         !/\/(?:select-country|login|register|cart|checkout|siparislerim|cuzdanim|sepetim|hesabim|favorilerim|gunun-firsati-teklifi)\b/i.test(
@@ -501,6 +527,33 @@ export async function structureCompetitorListing(
   });
 }
 
+// BE-49: Combined single-call competitor matching and structured listing extraction
+export async function analyzeCompetitorPage(
+  product: ProductIdentity,
+  competitorPage: ScrapedCompetitorPage,
+  deps?: AcquisitionDeps,
+): Promise<AnalyzedCompetitorPage> {
+  const wiroClient = getWiroClient(deps);
+
+  const prompt = [
+    "Determine whether the competitor page below lists the same base product model as the target product, whether the exact variant (size, color, capacity, edition) matches, and extract structured listing data.",
+    "Set isSameProduct=true if it is the same product model even when color or edition differs; set variantMatch=false in that case.",
+    'Return JSON with keys: "isSameProduct" (boolean), "variantMatch" (boolean), "title" (string), "price" (number|null), "currency" (string, e.g. "TRY" or "USD"), "inStock" (boolean), "reviews" (string[]), "questions" (string[]).',
+    `Target Product: ${JSON.stringify({
+      name: product.name,
+      brand: product.brand,
+      sku: product.sku,
+      variants: product.variants,
+      specs: product.specs,
+    })}`,
+    "",
+    `Competitor URL: ${competitorPage.url}`,
+    formatCleanedPageForPrompt(competitorPage.cleaned),
+  ].join("\n");
+
+  return wiroClient.generateJson(prompt, analyzedCompetitorPageSchema);
+}
+
 export async function runAcquisition(
   sourceUrl: string,
   deps?: AcquisitionDeps,
@@ -516,6 +569,7 @@ export async function runAcquisition(
     productPage.url,
     deps,
   );
+  options?.onProductIdentified?.(product);
 
   const competitorUrls = await identifyCompetitorUrls(product, deps, {
     maxCompetitors: options?.maxCompetitors,
@@ -529,32 +583,57 @@ export async function runAcquisition(
 
   const competitors: CompetitorListing[] = [];
   const failedCompetitors: CompetitorScrapeFailure[] = [...failures];
+  const analyzeConcurrency = Math.min(
+    DEFAULT_ANALYZE_CONCURRENCY,
+    Math.max(1, options?.concurrency ?? DEFAULT_ANALYZE_CONCURRENCY),
+  );
 
-  for (const page of pages) {
-    try {
-      const match = await matchCompetitorVariant(product, page, deps);
-      if (!match.isSameProduct) {
-        continue;
+  for (let i = 0; i < pages.length; i += analyzeConcurrency) {
+    const batch = pages.slice(i, i + analyzeConcurrency);
+    const settled = await Promise.allSettled(
+      batch.map(async (page): Promise<CompetitorListing | null> => {
+        const analyzed = await analyzeCompetitorPage(product, page, deps);
+        if (!analyzed.isSameProduct) {
+          return null;
+        }
+        return competitorListingSchema.parse({
+          sourceUrl: page.url,
+          title: analyzed.title || page.cleaned.title || product.name,
+          price: analyzed.price,
+          currency: analyzed.currency,
+          inStock: analyzed.inStock,
+          variantMatch: analyzed.variantMatch,
+          reviews: analyzed.reviews,
+          questions: analyzed.questions,
+        });
+      }),
+    );
+
+    settled.forEach((outcome, index) => {
+      if (outcome.status === "fulfilled") {
+        if (outcome.value) {
+          competitors.push(outcome.value);
+        }
+      } else {
+        const reason = outcome.reason;
+        failedCompetitors.push({
+          url: batch[index].url,
+          error: reason instanceof Error ? reason.message : String(reason),
+        });
       }
-
-      const listing = await structureCompetitorListing(
-        product,
-        page,
-        match.variantMatch,
-        deps,
-      );
-      competitors.push(listing);
-    } catch (err) {
-      failedCompetitors.push({
-        url: page.url,
-        error: err instanceof Error ? err.message : String(err),
-      });
-    }
+    });
   }
+
+  const verifiedSourceUrls = Array.from(
+    new Set([product.sourceUrl, ...competitors.map((c) => c.sourceUrl)]),
+  );
+  const hasMinimumSources = verifiedSourceUrls.length >= 2;
 
   return {
     product,
     competitors,
     failedCompetitors,
+    verifiedSourceUrls,
+    hasMinimumSources,
   };
 }

@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSalesKitById } from "@/lib/db/sales-kits";
-import { renderSalesKitPdf } from "@/lib/pdf/render";
+import { renderSalesKitPdf, type ResolvedPdfMedia } from "@/lib/pdf/render";
 import { createClient } from "@/lib/supabase/server";
+import {
+  createSignedMediaUrls,
+  downloadStorageFile,
+  type StorageSupabaseClient,
+} from "@/lib/supabase/storage";
+import type { MediaAssets } from "@/types/sales-kit";
 
 const uuidSchema = z.string().uuid();
 
@@ -31,7 +37,37 @@ export async function GET(
     return NextResponse.json({ error: "Sales kit not found" }, { status: 404 });
   }
 
-  const pdfBuffer = await renderSalesKitPdf(kit);
+  const rawMedia = kit.payload?.media as Partial<MediaAssets> | undefined;
+  const hasLifestylePath =
+    typeof rawMedia?.lifestyleImagePath === "string" &&
+    rawMedia.lifestyleImagePath.trim().length > 0;
+  const hasVideoPath =
+    typeof rawMedia?.videoPath === "string" &&
+    rawMedia.videoPath.trim().length > 0;
+
+  let pdfBuffer: Buffer;
+  if (hasLifestylePath || hasVideoPath) {
+    const storageClient = supabase as unknown as StorageSupabaseClient;
+    const [lifestyleBuffer, signedMedia] = await Promise.all([
+      hasLifestylePath
+        ? downloadStorageFile(rawMedia!.lifestyleImagePath!, storageClient)
+        : Promise.resolve(null),
+      hasVideoPath
+        ? createSignedMediaUrls(rawMedia as MediaAssets, storageClient)
+        : Promise.resolve(null),
+    ]);
+
+    const lifestyleImageSrc = lifestyleBuffer ?? undefined;
+    const resolvedMedia: ResolvedPdfMedia = {
+      lifestyleImageSrc,
+      videoCoverSrc: lifestyleImageSrc,
+      videoLinkUrl: signedMedia?.videoUrl ?? undefined,
+    };
+
+    pdfBuffer = await renderSalesKitPdf(kit, { media: resolvedMedia });
+  } else {
+    pdfBuffer = await renderSalesKitPdf(kit);
+  }
 
   return new Response(new Uint8Array(pdfBuffer), {
     status: 200,

@@ -2,10 +2,15 @@ import { describe, expect, it, vi } from "vitest";
 import {
   createSalesKit,
   getSalesKitById,
+  getSalesKitByShareToken,
   updateSalesKit,
   updateSalesKitStage,
   type SalesKitDbClient,
 } from "@/lib/db/sales-kits";
+import {
+  publicSalesKitSchema,
+  salesKitPayloadSchema,
+} from "@/lib/schemas/sales-kit";
 import {
   subscribeToSalesKitProgress,
   type RealtimeSalesKitClient,
@@ -315,6 +320,92 @@ describe("sales-kits DB helpers (BE-28)", () => {
 
       unsubscribe();
       expect(removeChannel).toHaveBeenCalledWith(fakeChannel);
+    });
+  });
+
+  describe("getSalesKitByShareToken (BE-42)", () => {
+    const SHARE_TOKEN = "33333333-3333-4333-8333-333333333333";
+
+    it("queries by share_token and returns the validated SalesKit", async () => {
+      const row = makeKitRow({ share_token: SHARE_TOKEN });
+      const { client, spies } = createMockSupabase({
+        selectMaybeSingle: vi.fn().mockResolvedValue({ data: row, error: null }),
+      });
+
+      const result = await getSalesKitByShareToken(SHARE_TOKEN, client);
+
+      expect(spies.from).toHaveBeenCalledWith("sales_kits");
+      expect(spies.selectEq).toHaveBeenCalledWith("share_token", SHARE_TOKEN);
+      expect(result).toEqual(row);
+    });
+
+    it("returns null when no matching share_token exists", async () => {
+      const { client } = createMockSupabase({
+        selectMaybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+      });
+
+      const result = await getSalesKitByShareToken(SHARE_TOKEN, client);
+      expect(result).toBeNull();
+    });
+
+    it("rejects non-UUID share tokens without querying DB", async () => {
+      const { client, spies } = createMockSupabase({});
+
+      await expect(
+        getSalesKitByShareToken("not-a-uuid", client),
+      ).rejects.toThrow();
+      expect(spies.from).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("schemas (BE-42 / BE-44)", () => {
+    it("publicSalesKitSchema omits user_id and file_path", () => {
+      const SHARE_TOKEN = "33333333-3333-4333-8333-333333333333";
+      const row = makeKitRow({
+        share_token: SHARE_TOKEN,
+        file_path: "user-1/kit-1/kit.pdf",
+      });
+
+      const parsed = publicSalesKitSchema.parse(row);
+      expect(parsed).not.toHaveProperty("user_id");
+      expect(parsed).not.toHaveProperty("file_path");
+      expect(parsed.share_token).toBe(SHARE_TOKEN);
+    });
+
+    it("salesKitPayloadSchema supports BE-44 progress, dataQuality, insight evidence, and media poster/error", () => {
+      const parsed = salesKitPayloadSchema.parse({
+        stage: "analyzing",
+        progress: 55,
+        stageMessage: "Analyzing competitor reviews",
+        verifiedSourceUrls: ["https://example.com/product/1"],
+        dataQuality: {
+          verifiedSourceCount: 3,
+          hasMinimumSources: true,
+          hasPricing: true,
+          hasReviews: true,
+          hasQuestions: false,
+        },
+        insights: [
+          {
+            text: "Battery lasts 10 hours",
+            category: "benefit",
+            evidence: ["Lasted all day on a single charge"],
+          },
+        ],
+        media: {
+          status: "failed",
+          videoPosterPath: "user-1/kit-1/poster.png",
+          videoPosterUrl: "https://example.com/poster.png",
+          error: "Video quota exceeded",
+        },
+      });
+
+      expect(parsed.progress).toBe(55);
+      expect(parsed.dataQuality?.verifiedSourceCount).toBe(3);
+      expect(parsed.insights[0]?.evidence).toEqual([
+        "Lasted all day on a single charge",
+      ]);
+      expect(parsed.media?.error).toBe("Video quota exceeded");
     });
   });
 });

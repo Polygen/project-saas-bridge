@@ -124,7 +124,10 @@ describe("createFalMediaClient", () => {
         input: {
           prompt: "Minimalist espresso machine on sunlit marble counter",
           image_url: "https://cdn.example.com/product.jpg",
+          acceleration: "high",
+          num_inference_steps: 24,
           strength: 0.75,
+          output_format: "jpeg",
         },
         timeout: 30_000,
       });
@@ -132,6 +135,53 @@ describe("createFalMediaClient", () => {
         imageUrl: "https://fal.media/files/lifestyle-1.png",
         contentType: "image/png",
         requestId: "img-req-1",
+      });
+    });
+
+    it("applies flux/dev/image-to-image MCP defaults when strength is omitted and allows strength override", async () => {
+      const sdk = createMockSdk();
+      vi.mocked(sdk.subscribe)
+        .mockResolvedValueOnce({
+          requestId: "img-req-default",
+          data: { images: [{ url: "https://fal.media/files/default.jpg" }] },
+        })
+        .mockResolvedValueOnce({
+          requestId: "img-req-override",
+          data: { images: [{ url: "https://fal.media/files/override.jpg" }] },
+        });
+
+      const client = createFalMediaClient({ sdk });
+      await client.generateImage({
+        prompt: "Product on oak desk",
+        imageUrl: "https://cdn.example.com/product.jpg",
+      });
+      await client.generateImage({
+        prompt: "Product on oak desk",
+        imageUrl: "https://cdn.example.com/product.jpg",
+        strength: 0.55,
+      });
+
+      expect(sdk.subscribe).toHaveBeenNthCalledWith(1, DEFAULT_IMAGE_MODEL, {
+        input: {
+          prompt: "Product on oak desk",
+          image_url: "https://cdn.example.com/product.jpg",
+          acceleration: "high",
+          num_inference_steps: 24,
+          strength: 0.75,
+          output_format: "jpeg",
+        },
+        timeout: undefined,
+      });
+      expect(sdk.subscribe).toHaveBeenNthCalledWith(2, DEFAULT_IMAGE_MODEL, {
+        input: {
+          prompt: "Product on oak desk",
+          image_url: "https://cdn.example.com/product.jpg",
+          acceleration: "high",
+          num_inference_steps: 24,
+          strength: 0.55,
+          output_format: "jpeg",
+        },
+        timeout: undefined,
       });
     });
 
@@ -225,6 +275,8 @@ describe("createFalMediaClient", () => {
         input: {
           prompt: "Slow cinematic pan around espresso machine",
           image_url: "https://fal.media/files/lifestyle-1.png",
+          num_inference_steps: 24,
+          guidance_scale: 3,
         },
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });

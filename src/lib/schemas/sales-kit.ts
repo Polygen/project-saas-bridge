@@ -52,6 +52,7 @@ export const insightItemSchema = z.object({
   category: z.string().trim().min(1),
   count: z.number().int().nonnegative().default(1),
   sourceUrls: z.array(z.string().url()).default([]),
+  evidence: z.array(z.string().trim().min(1)).optional(),
 });
 
 export const faqAnswerSchema = z.object({
@@ -79,12 +80,27 @@ export const mediaAssetsSchema = z.object({
   videoRequestId: z.string().trim().min(1).nullable().optional(),
   videoUrl: z.string().url().nullable().optional(),
   videoPath: z.string().trim().min(1).nullable().optional(),
+  videoPosterPath: z.string().trim().min(1).nullable().optional(),
+  videoPosterUrl: z.string().url().nullable().optional(),
+  error: z.string().nullable().optional(),
   status: mediaStatusSchema.default("pending"),
+});
+
+export const dataQualitySchema = z.object({
+  verifiedSourceCount: z.number().int().nonnegative(),
+  hasMinimumSources: z.boolean(),
+  hasPricing: z.boolean(),
+  hasReviews: z.boolean(),
+  hasQuestions: z.boolean(),
 });
 
 export const salesKitPayloadSchema = z.object({
   stage: pipelineStageSchema.optional(),
   error: z.string().nullable().optional(),
+  progress: z.number().min(0).max(100).optional(),
+  stageMessage: z.string().optional(),
+  verifiedSourceUrls: z.array(z.string().url()).optional(),
+  dataQuality: dataQualitySchema.optional(),
   product: productIdentitySchema.optional(),
   competitors: z.array(competitorListingSchema).default([]),
   pricing: pricingAnalysisSchema.optional(),
@@ -109,6 +125,7 @@ export const updateSalesKitSchema = createSalesKitSchema
 export const salesKitSchema = z.object({
   id: z.string().uuid(),
   user_id: z.string().uuid(),
+  share_token: z.string().uuid().optional(),
   title: z.string(),
   status: salesKitStatusSchema,
   source_url: z.string().url().nullable(),
@@ -116,4 +133,9 @@ export const salesKitSchema = z.object({
   file_path: z.string().nullable(),
   created_at: z.string(),
   updated_at: z.string(),
+});
+
+export const publicSalesKitSchema = salesKitSchema.omit({
+  user_id: true,
+  file_path: true,
 });

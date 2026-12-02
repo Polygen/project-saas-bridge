@@ -48,6 +48,16 @@ const mockAcquisition: AcquisitionResult = {
   product: mockProduct,
   competitors: mockCompetitors,
   failedCompetitors: [],
+  verifiedSourceUrls: [SOURCE_URL, "https://comp1.example.com/grinder"],
+  hasMinimumSources: true,
+};
+
+const mockDataQuality = {
+  verifiedSourceCount: 2,
+  hasMinimumSources: true,
+  hasPricing: true,
+  hasReviews: true,
+  hasQuestions: true,
 };
 
 const mockPricing: PricingAnalysis = {
@@ -147,6 +157,7 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
       pricing: mockPricing,
       insights: mockInsights,
       copy: mockCopy,
+      dataQuality: mockDataQuality,
     });
     const generateMedia = vi.fn().mockResolvedValue(mockMedia);
 
@@ -179,18 +190,34 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
       "ready",
     ]);
 
+    expect(stages[0].payloadPatch).toEqual({
+      progress: 5,
+      stageMessage: "İstek sıraya alındı",
+    });
+    expect(stages[1].payloadPatch).toEqual({
+      progress: 20,
+      stageMessage: "Ürün sayfası ve rakipler taranıyor",
+    });
     expect(stages[2].payloadPatch).toEqual({
       product: mockProduct,
       competitors: mockCompetitors,
+      verifiedSourceUrls: mockAcquisition.verifiedSourceUrls,
+      progress: 60,
+      stageMessage: "Pazar ve müşteri içgörüleri analiz ediliyor",
     });
     expect(stages[3].payloadPatch).toEqual({
       pricing: mockPricing,
       insights: mockInsights,
       copy: mockCopy,
+      dataQuality: mockDataQuality,
+      progress: 80,
+      stageMessage: "Satış metni hazır, medya tamamlanıyor",
     });
     expect(stages[4].status).toBe("ready");
     expect(stages[4].payloadPatch).toEqual({
       media: mockMedia,
+      progress: 100,
+      stageMessage: "Satış kiti hazır",
     });
 
     expect(result.status).toBe("ready");
@@ -215,6 +242,7 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
           pricing: PricingAnalysis;
           insights: InsightItem[];
           copy: GeneratedCopy;
+          dataQuality: typeof mockDataQuality;
         }>((resolve) => {
           events.push("intel:start");
           resolveIntel = () => {
@@ -223,6 +251,7 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
               pricing: mockPricing,
               insights: mockInsights,
               copy: mockCopy,
+              dataQuality: mockDataQuality,
             });
           };
         }),
@@ -262,8 +291,8 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
     // Both started before either finished
     expect(events.slice(0, 3)).toEqual([
       "acquire:done",
-      "intel:start",
       "media:start",
+      "intel:start",
     ]);
 
     resolveIntel();
@@ -281,6 +310,7 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
       pricing: mockPricing,
       insights: mockInsights,
       copy: mockCopy,
+      dataQuality: mockDataQuality,
     });
     const generateMedia = vi
       .fn()
@@ -325,6 +355,7 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
       pricing: mockPricing,
       insights: mockInsights,
       copy: mockCopy,
+      dataQuality: mockDataQuality,
     });
 
     try {
@@ -418,6 +449,89 @@ describe("pipeline orchestrator (BE-29..BE-31)", () => {
     expect(last.status).toBe("failed");
     expect(last.error).not.toContain("wiro_key_secret");
     expect(result.payload.product).toEqual(mockProduct);
+  });
+
+  it("starts media pipeline immediately when onProductIdentified fires during acquisition (BE-50 & BE-44)", async () => {
+    const { stages, updateStage } = createStageRecorder();
+    const events: string[] = [];
+
+    let resolveAcquire!: (value: AcquisitionResult) => void;
+    let resolveMedia!: (value: MediaAssets) => void;
+
+    const acquire = vi.fn(
+      (_url: string, _deps?: unknown, options?: { onProductIdentified?: (p: ProductIdentity) => void }) =>
+        new Promise<AcquisitionResult>((resolve) => {
+          events.push("acquire:start");
+          options?.onProductIdentified?.(mockProduct);
+          resolveAcquire = (val) => {
+            events.push("acquire:done");
+            resolve(val);
+          };
+        }),
+    );
+
+    const analyze = vi.fn(async () => {
+      events.push("intel:start");
+      return {
+        pricing: mockPricing,
+        insights: mockInsights,
+        copy: mockCopy,
+        dataQuality: mockDataQuality,
+      };
+    });
+
+    const generateMedia = vi.fn(
+      () =>
+        new Promise<MediaAssets>((resolve) => {
+          events.push("media:start");
+          resolveMedia = (val) => {
+            events.push("media:done");
+            resolve(val);
+          };
+        }),
+    );
+
+    const pipelinePromise = runSalesKitPipeline(
+      { kitId: KIT_ID, userId: USER_ID, sourceUrl: SOURCE_URL },
+      {
+        acquire,
+        analyze,
+        generateMedia,
+        updateStage,
+        wiroClient: { generateText: vi.fn(), generateJson: vi.fn() },
+        falClient: {} as OrchestratorDeps["falClient"],
+        scrapeClient: {} as OrchestratorDeps["scrapeClient"],
+        supabase: {} as OrchestratorDeps["supabase"],
+      },
+    );
+
+    await vi.waitFor(() => {
+      expect(events).toContain("media:start");
+    });
+
+    // Media started BEFORE acquire finished and BEFORE intel started
+    expect(events).toEqual(["acquire:start", "media:start"]);
+    expect(generateMedia).toHaveBeenCalledTimes(1);
+
+    resolveAcquire(mockAcquisition);
+    await vi.waitFor(() => {
+      expect(events).toContain("intel:start");
+    });
+
+    resolveMedia(mockMedia);
+    const result = await pipelinePromise;
+
+    expect(result.status).toBe("ready");
+    expect(generateMedia).toHaveBeenCalledTimes(1);
+
+    const identifiedStage = stages.find(
+      (s) => s.stage === "acquiring" && s.payloadPatch?.progress === 35,
+    );
+    expect(identifiedStage?.payloadPatch).toEqual({
+      product: mockProduct,
+      progress: 35,
+      stageMessage: "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı",
+    });
   });
 
   describe("sanitizeErrorMessage", () => {

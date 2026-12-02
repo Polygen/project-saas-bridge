@@ -99,13 +99,13 @@ describe("calculatePricingAnalysis (BE-16)", () => {
     expect(premiumResult.marketPosition).toBe("premium");
   });
 
-  it("handles empty competitors and null prices gracefully", () => {
+  it("handles empty competitors and null prices gracefully with insufficient_data", () => {
     expect(calculatePricingAnalysis([])).toEqual({
       minPrice: 0,
       maxPrice: 0,
       medianPrice: 0,
       currency: "TRY",
-      marketPosition: "unknown",
+      marketPosition: "insufficient_data",
       sourceUrls: [],
     });
 
@@ -121,7 +121,7 @@ describe("calculatePricingAnalysis (BE-16)", () => {
       maxPrice: 0,
       medianPrice: 0,
       currency: "USD",
-      marketPosition: "unknown",
+      marketPosition: "insufficient_data",
       sourceUrls: [],
     });
   });
@@ -221,11 +221,19 @@ describe("Wiro-backed insight extractors (BE-17, BE-18, BE-19)", () => {
   });
 });
 
-describe("groundInsightsWithSources (BE-20)", () => {
-  it("filters out hallucinated URLs and attaches valid competitor sourceUrls", () => {
+describe("groundInsightsWithSources (BE-20 & BE-47)", () => {
+  it("filters out hallucinated or ineligible URLs and drops insights with zero valid eligible sources", () => {
     const competitors: CompetitorListing[] = [
-      makeCompetitor({ sourceUrl: "https://comp-1.com/p" }),
-      makeCompetitor({ sourceUrl: "https://comp-2.com/p" }),
+      makeCompetitor({
+        sourceUrl: "https://comp-1.com/p",
+        reviews: ["Sessiz çalışıyor"],
+        questions: [],
+      }),
+      makeCompetitor({
+        sourceUrl: "https://comp-2.com/p",
+        reviews: [],
+        questions: ["Garanti var mı?"],
+      }),
     ];
 
     const insights: InsightItem[] = [
@@ -235,6 +243,7 @@ describe("groundInsightsWithSources (BE-20)", () => {
         count: 2,
         sourceUrls: [
           "https://comp-1.com/p",
+          "https://comp-2.com/p",
           "https://hallucinated.example.com/fake",
           "https://comp-1.com/p",
         ],
@@ -245,18 +254,22 @@ describe("groundInsightsWithSources (BE-20)", () => {
         count: 1,
         sourceUrls: ["https://completely-fake.com/x"],
       },
+      {
+        text: "Garanti var mı?",
+        category: "faq",
+        count: 1,
+        sourceUrls: ["https://comp-1.com/p"],
+      },
     ];
 
     const grounded = groundInsightsWithSources(insights, competitors);
 
+    expect(grounded).toHaveLength(1);
+    expect(grounded[0]?.text).toBe("Sessiz çalışıyor");
     expect(grounded[0]?.sourceUrls).toEqual(["https://comp-1.com/p"]);
-    expect(grounded[1]?.sourceUrls).toEqual([
-      "https://comp-1.com/p",
-      "https://comp-2.com/p",
-    ]);
   });
 
-  it("returns empty sourceUrls when no competitors exist", () => {
+  it("drops all insights when no competitors exist", () => {
     const insights: InsightItem[] = [
       {
         text: "Sessiz çalışıyor",
@@ -267,12 +280,12 @@ describe("groundInsightsWithSources (BE-20)", () => {
     ];
 
     const grounded = groundInsightsWithSources(insights, []);
-    expect(grounded[0]?.sourceUrls).toEqual([]);
+    expect(grounded).toEqual([]);
   });
 });
 
-describe("generateSalesCopy (BE-21)", () => {
-  it("generates and Zod-validates salesTitle, description, and faqAnswers", async () => {
+describe("generateSalesCopy (BE-21 & BE-48)", () => {
+  it("generates and Zod-validates salesTitle, description, and forces faqAnswers=[] when faqs is empty", async () => {
     const mockCopy = {
       salesTitle: "BrewMaster Pro ile Barista Kalitesinde Kahve",
       description: "1450W gücüyle saniyeler içinde sıcak kahve.",
@@ -305,7 +318,14 @@ describe("generateSalesCopy (BE-21)", () => {
     });
 
     expect(generateJson).toHaveBeenCalledTimes(1);
-    expect(result).toEqual(mockCopy);
+    expect(String(generateJson.mock.calls[0][0])).toContain(
+      "Never invent specs, warranty, price, or reviews",
+    );
+    expect(result).toEqual({
+      salesTitle: mockCopy.salesTitle,
+      description: mockCopy.description,
+      faqAnswers: [],
+    });
   });
 });
 
@@ -386,5 +406,44 @@ describe("runIntelligencePipeline", () => {
     expect(result.copy.faqAnswers[0]?.sourceUrls).toEqual([
       "https://comp-a.com/1",
     ]);
+    expect(result.dataQuality).toEqual({
+      verifiedSourceCount: 3,
+      hasMinimumSources: true,
+      hasPricing: true,
+      hasReviews: true,
+      hasQuestions: true,
+    });
+  });
+
+  it("skips insight Wiro calls when reviews and questions are empty and reports dataQuality (BE-48)", async () => {
+    const generateJson = vi.fn().mockResolvedValueOnce({
+      salesTitle: "BrewMaster Akıllı Kahve Makinesi Pro",
+      description: "1450W güç ve 1.5L kapasite.",
+      faqAnswers: [
+        {
+          question: "Garanti?",
+          answer: "Uydurma cevap",
+          sourceUrls: ["https://fake.com/1"],
+        },
+      ],
+    });
+
+    const result = await runIntelligencePipeline({
+      product: baseProduct,
+      competitors: [],
+      wiro: { generateJson },
+    });
+
+    expect(generateJson).toHaveBeenCalledTimes(1);
+    expect(result.pricing.marketPosition).toBe("insufficient_data");
+    expect(result.insights).toEqual([]);
+    expect(result.copy.faqAnswers).toEqual([]);
+    expect(result.dataQuality).toEqual({
+      verifiedSourceCount: 1,
+      hasMinimumSources: false,
+      hasPricing: false,
+      hasReviews: false,
+      hasQuestions: false,
+    });
   });
 });

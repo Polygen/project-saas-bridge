@@ -1,6 +1,10 @@
+import path from "node:path";
 import {
   Document,
   type DocumentProps,
+  Font,
+  Image,
+  Link,
   Page,
   StyleSheet,
   Text,
@@ -25,10 +29,38 @@ import type {
   SalesKit,
 } from "@/types/sales-kit";
 
+const FONT_FAMILY = "DejaVuSans";
+
+let fontsRegistered = false;
+
+function ensurePdfFontsRegistered() {
+  if (fontsRegistered) return;
+  const registered = Font.getRegisteredFontFamilies?.() ?? [];
+  if (!registered.includes(FONT_FAMILY)) {
+    Font.register({
+      family: FONT_FAMILY,
+      fonts: [
+        {
+          src: path.join(process.cwd(), "src/lib/pdf/fonts/DejaVuSans.ttf"),
+          fontWeight: 400,
+        },
+        {
+          src: path.join(process.cwd(), "src/lib/pdf/fonts/DejaVuSans-Bold.ttf"),
+          fontWeight: 700,
+        },
+      ],
+    });
+  }
+  fontsRegistered = true;
+}
+
+ensurePdfFontsRegistered();
+
 const styles = StyleSheet.create({
   page: {
     padding: 36,
-    fontFamily: "Helvetica",
+    fontFamily: FONT_FAMILY,
+    fontWeight: 400,
     fontSize: 10,
     lineHeight: 1.45,
     color: "#111827",
@@ -41,7 +73,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 18,
-    fontFamily: "Helvetica-Bold",
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
     marginBottom: 6,
   },
   metaText: {
@@ -63,7 +96,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 12,
-    fontFamily: "Helvetica-Bold",
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
     color: "#1F2937",
     marginBottom: 6,
     paddingBottom: 3,
@@ -72,7 +106,8 @@ const styles = StyleSheet.create({
   },
   subTitle: {
     fontSize: 10,
-    fontFamily: "Helvetica-Bold",
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
     color: "#374151",
     marginTop: 4,
     marginBottom: 3,
@@ -82,8 +117,9 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   label: {
-    width: 110,
-    fontFamily: "Helvetica-Bold",
+    width: 125,
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
     color: "#374151",
   },
   value: {
@@ -97,10 +133,39 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     paddingLeft: 8,
   },
+  faqQuestion: {
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
+  },
   sourceText: {
     fontSize: 8,
     color: "#6B7280",
     marginTop: 1,
+  },
+  mediaBlock: {
+    marginTop: 6,
+    marginBottom: 6,
+  },
+  mediaImage: {
+    width: 240,
+    height: 160,
+    objectFit: "contain",
+    marginTop: 4,
+    marginBottom: 6,
+  },
+  videoCoverImage: {
+    width: 240,
+    height: 135,
+    objectFit: "contain",
+    marginTop: 4,
+    marginBottom: 4,
+  },
+  videoLink: {
+    fontSize: 10,
+    fontFamily: FONT_FAMILY,
+    fontWeight: 700,
+    color: "#1D4ED8",
+    textDecoration: "underline",
   },
 });
 
@@ -174,11 +239,11 @@ function InsightGroup({ title, items }: { title: string; items: InsightItem[] })
       {items.map((item, idx) => (
         <View key={`${title}-${idx}`} style={styles.bulletItem}>
           <Text>
-            • {item.text} (mentions: {item.count})
+            • {item.text} (bahsedilme: {item.count})
           </Text>
           {item.sourceUrls.length > 0 && (
             <Text style={styles.sourceText}>
-              Sources: {item.sourceUrls.join(", ")}
+              Kaynaklar: {item.sourceUrls.join(", ")}
             </Text>
           )}
         </View>
@@ -187,20 +252,36 @@ function InsightGroup({ title, items }: { title: string; items: InsightItem[] })
   );
 }
 
-export interface SalesKitDocumentProps extends DocumentProps {
-  kit: SalesKit;
+export interface ResolvedPdfMedia {
+  lifestyleImageSrc?: Buffer | string;
+  videoCoverSrc?: Buffer | string;
+  videoLinkUrl?: string;
 }
 
-export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
+export interface SalesKitDocumentProps extends DocumentProps {
+  kit: SalesKit;
+  resolvedMedia?: ResolvedPdfMedia;
+}
+
+export function SalesKitDocument({ kit, resolvedMedia }: SalesKitDocumentProps) {
+  ensurePdfFontsRegistered();
   const payload = parsePayload(kit.payload ?? {});
   const { praises, complaints, other } = partitionInsights(payload.insights);
+  const hasResolvedMedia = Boolean(
+    resolvedMedia?.lifestyleImageSrc ||
+      resolvedMedia?.videoCoverSrc ||
+      resolvedMedia?.videoLinkUrl,
+  );
   const hasAnySection = Boolean(
     payload.product ||
       payload.pricing ||
       payload.insights.length > 0 ||
       payload.copy ||
-      payload.media,
+      payload.media ||
+      hasResolvedMedia,
   );
+  const videoCover =
+    resolvedMedia?.videoCoverSrc ?? resolvedMedia?.lifestyleImageSrc;
 
   return (
     <Document title={kit.title}>
@@ -208,36 +289,37 @@ export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
         <View style={styles.header}>
           <Text style={styles.title}>{kit.title}</Text>
           <Text style={styles.metaText}>
-            Status: {kit.status}
-            {payload.stage ? ` | Stage: ${payload.stage}` : ""}
+            Durum: {kit.status}
+            {payload.stage ? ` | Aşama: ${payload.stage}` : ""}
           </Text>
           {kit.source_url && (
-            <Text style={styles.metaText}>Source URL: {kit.source_url}</Text>
+            <Text style={styles.metaText}>Kaynak URL: {kit.source_url}</Text>
           )}
           {payload.error && (
-            <Text style={styles.errorBox}>Pipeline Notice: {payload.error}</Text>
+            <Text style={styles.errorBox}>Süreç Bildirimi: {payload.error}</Text>
           )}
         </View>
 
         {!hasAnySection && (
           <View style={styles.section}>
             <Text style={styles.paragraph}>
-              No generated product, pricing, insight, copy, or media sections are available yet.
+              Henüz ürün kimliği, fiyat analizi, müşteri içgörüsü, satış metni
+              veya medya içeriği oluşturulmadı.
             </Text>
           </View>
         )}
 
         {payload.product && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Product Identity</Text>
-            <KeyValueRow label="Name" value={payload.product.name} />
-            <KeyValueRow label="Brand" value={payload.product.brand} />
-            <KeyValueRow label="Category" value={payload.product.category} />
+            <Text style={styles.sectionTitle}>Ürün Kimliği</Text>
+            <KeyValueRow label="Ad" value={payload.product.name} />
+            <KeyValueRow label="Marka" value={payload.product.brand} />
+            <KeyValueRow label="Kategori" value={payload.product.category} />
             <KeyValueRow label="SKU" value={payload.product.sku} />
-            <KeyValueRow label="Source URL" value={payload.product.sourceUrl} />
+            <KeyValueRow label="Kaynak URL" value={payload.product.sourceUrl} />
             {payload.product.variants.length > 0 && (
               <KeyValueRow
-                label="Variants"
+                label="Varyantlar"
                 value={payload.product.variants.join(", ")}
               />
             )}
@@ -246,7 +328,7 @@ export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
             ))}
             {payload.product.imageUrls.length > 0 && (
               <Text style={styles.sourceText}>
-                Image References: {payload.product.imageUrls.join(", ")}
+                Görsel Referansları: {payload.product.imageUrls.join(", ")}
               </Text>
             )}
           </View>
@@ -254,22 +336,22 @@ export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
 
         {payload.pricing && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Pricing Analysis</Text>
+            <Text style={styles.sectionTitle}>Fiyat Analizi</Text>
             <KeyValueRow
-              label="Price Range"
+              label="Fiyat Aralığı"
               value={`${payload.pricing.minPrice} - ${payload.pricing.maxPrice} ${payload.pricing.currency}`}
             />
             <KeyValueRow
-              label="Median Price"
+              label="Medyan Fiyat"
               value={`${payload.pricing.medianPrice} ${payload.pricing.currency}`}
             />
             <KeyValueRow
-              label="Market Position"
+              label="Pazar Konumu"
               value={payload.pricing.marketPosition}
             />
             {payload.pricing.sourceUrls.length > 0 && (
               <Text style={styles.sourceText}>
-                Sources: {payload.pricing.sourceUrls.join(", ")}
+                Kaynaklar: {payload.pricing.sourceUrls.join(", ")}
               </Text>
             )}
           </View>
@@ -277,31 +359,29 @@ export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
 
         {payload.insights.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Customer Insights</Text>
-            <InsightGroup title="Praises" items={praises} />
-            <InsightGroup title="Complaints" items={complaints} />
-            <InsightGroup title="Other Insights" items={other} />
+            <Text style={styles.sectionTitle}>Müşteri İçgörüleri</Text>
+            <InsightGroup title="Övgüler" items={praises} />
+            <InsightGroup title="Şikâyetler" items={complaints} />
+            <InsightGroup title="Diğer İçgörüler" items={other} />
           </View>
         )}
 
         {payload.copy && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Generated Sales Copy</Text>
+            <Text style={styles.sectionTitle}>Satış Metni</Text>
             <Text style={styles.subTitle}>{payload.copy.salesTitle}</Text>
             <Text style={styles.paragraph}>{payload.copy.description}</Text>
 
             {payload.copy.faqAnswers.length > 0 && (
               <View>
-                <Text style={styles.subTitle}>FAQs</Text>
+                <Text style={styles.subTitle}>Sık Sorulan Sorular</Text>
                 {payload.copy.faqAnswers.map((faq, idx) => (
                   <View key={`faq-${idx}`} style={styles.bulletItem}>
-                    <Text style={{ fontFamily: "Helvetica-Bold" }}>
-                      Q: {faq.question}
-                    </Text>
-                    <Text>A: {faq.answer}</Text>
+                    <Text style={styles.faqQuestion}>S: {faq.question}</Text>
+                    <Text>C: {faq.answer}</Text>
                     {faq.sourceUrls.length > 0 && (
                       <Text style={styles.sourceText}>
-                        Sources: {faq.sourceUrls.join(", ")}
+                        Kaynaklar: {faq.sourceUrls.join(", ")}
                       </Text>
                     )}
                   </View>
@@ -311,24 +391,59 @@ export function SalesKitDocument({ kit }: SalesKitDocumentProps) {
           </View>
         )}
 
-        {payload.media && (
+        {(payload.media || hasResolvedMedia) && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Media Assets</Text>
-            <KeyValueRow label="Media Status" value={payload.media.status} />
-            <KeyValueRow
-              label="Lifestyle Image URL"
-              value={payload.media.lifestyleImageUrl}
-            />
-            <KeyValueRow
-              label="Lifestyle Image Path"
-              value={payload.media.lifestyleImagePath}
-            />
-            <KeyValueRow label="Video URL" value={payload.media.videoUrl} />
-            <KeyValueRow label="Video Path" value={payload.media.videoPath} />
-            <KeyValueRow
-              label="Video Request ID"
-              value={payload.media.videoRequestId}
-            />
+            <Text style={styles.sectionTitle}>Görsel ve Video Medya</Text>
+
+            {resolvedMedia?.lifestyleImageSrc && (
+              <View style={styles.mediaBlock}>
+                <Text style={styles.subTitle}>Yaşam Tarzı Görseli</Text>
+                {/* eslint-disable-next-line jsx-a11y/alt-text */}
+                <Image
+                  src={resolvedMedia.lifestyleImageSrc}
+                  style={styles.mediaImage}
+                />
+              </View>
+            )}
+
+            {resolvedMedia?.videoLinkUrl && (
+              <View style={styles.mediaBlock}>
+                <Text style={styles.subTitle}>Tanıtım Videosu</Text>
+                {videoCover && (
+                  // eslint-disable-next-line jsx-a11y/alt-text
+                  <Image src={videoCover} style={styles.videoCoverImage} />
+                )}
+                <Link src={resolvedMedia.videoLinkUrl} style={styles.videoLink}>
+                  Tanıtım Videosunu İzle / İndir
+                </Link>
+              </View>
+            )}
+
+            {payload.media && (
+              <View>
+                <KeyValueRow label="Medya Durumu" value={payload.media.status} />
+                <KeyValueRow
+                  label="Yaşam Tarzı Görsel URL"
+                  value={payload.media.lifestyleImageUrl}
+                />
+                <KeyValueRow
+                  label="Yaşam Tarzı Görsel Yolu"
+                  value={payload.media.lifestyleImagePath}
+                />
+                <KeyValueRow
+                  label="Video URL"
+                  value={payload.media.videoUrl}
+                />
+                <KeyValueRow
+                  label="Video Yolu"
+                  value={payload.media.videoPath}
+                />
+                <KeyValueRow
+                  label="Video İstek Kimliği"
+                  value={payload.media.videoRequestId}
+                />
+              </View>
+            )}
           </View>
         )}
       </Page>

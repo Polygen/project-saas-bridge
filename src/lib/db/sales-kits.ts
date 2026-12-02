@@ -5,6 +5,7 @@ import {
   salesKitSchema,
   salesKitStatusSchema,
 } from "@/lib/schemas/sales-kit";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type {
   PipelineStage,
@@ -89,6 +90,34 @@ export async function getSalesKitById(
 
   if (error) {
     throw new Error(`Failed to fetch sales kit: ${error.message}`);
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  return salesKitSchema.parse(data);
+}
+
+/**
+ * Fetches a sales_kits record by share_token UUID using the admin client by default.
+ * Returns null if not found.
+ */
+export async function getSalesKitByShareToken(
+  shareToken: string,
+  supabase?: SalesKitDbClient,
+): Promise<SalesKit | null> {
+  const token = uuidSchema.parse(shareToken);
+  const client = supabase ?? (createAdminClient() as unknown as SalesKitDbClient);
+
+  const { data, error } = await client
+    .from("sales_kits")
+    .select("*")
+    .eq("share_token", token)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Failed to fetch sales kit by share token: ${error.message}`);
   }
 
   if (!data) {

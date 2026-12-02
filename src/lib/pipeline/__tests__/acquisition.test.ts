@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { ScrapeDoClient } from "@/lib/clients/scrape-do";
 import type { WiroClient } from "@/lib/clients/wiro";
 import {
+  analyzeCompetitorPage,
   extractProductIdentity,
   fetchProductPage,
   identifyCompetitorUrls,
@@ -107,14 +108,28 @@ describe("BE-11: extractProductIdentity", () => {
   });
 });
 
-describe("BE-12: identifyCompetitorUrls", () => {
-  it("filters unsafe URLs, deduplicates, excludes sourceUrl, and enforces maxCompetitors", async () => {
+describe("BE-12 & BE-45: identifyCompetitorUrls", () => {
+  it("filters unsafe URLs and unverified Wiro URLs, deduplicates, excludes sourceUrl, and enforces maxCompetitors", async () => {
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockResolvedValue({
+        url: "https://html.duckduckgo.com/html/?q=test",
+        html: `<html><body>
+          <a href="https://shop.example.com/p/1">Original</a>
+          <a href="https://comp-a.example.com/aerorun">Comp A</a>
+          <a href="https://comp-b.example.com/aerorun">Comp B</a>
+          <a href="https://comp-c.example.com/aerorun">Comp C</a>
+        </body></html>`,
+        status: 200,
+      }),
+    );
+
     const wiroClient = createMockWiroClient(
       vi.fn().mockResolvedValue({
         urls: [
           "https://shop.example.com/p/1",
           "http://127.0.0.1/internal",
           "http://169.254.169.254/latest/meta-data",
+          "https://fabricated-by-wiro.example.com/aerorun",
           "https://comp-a.example.com/aerorun",
           "https://comp-a.example.com/aerorun",
           "https://comp-b.example.com/aerorun",
@@ -125,7 +140,7 @@ describe("BE-12: identifyCompetitorUrls", () => {
 
     const urls = await identifyCompetitorUrls(
       sampleProduct,
-      { wiroClient },
+      { scrapeClient, wiroClient },
       { maxCompetitors: 2 },
     );
 
@@ -194,35 +209,11 @@ describe("BE-12: identifyCompetitorUrls", () => {
     ]);
   });
 
-  it("falls back gracefully to Wiro-only when search scraping fails", async () => {
+  it("returns [] without calling Wiro when search scraping fails (BE-45)", async () => {
     const scrapeClient = createMockScrapeClient(
       vi.fn().mockRejectedValue(new Error("Search blocked 403")),
     );
-    const wiroClient = createMockWiroClient(
-      vi.fn().mockResolvedValue({
-        urls: ["https://comp-fallback.example.com/aerorun"],
-      }),
-    );
-
-    const urls = await identifyCompetitorUrls(sampleProduct, {
-      scrapeClient,
-      wiroClient,
-    });
-
-    expect(urls).toEqual(["https://comp-fallback.example.com/aerorun"]);
-  });
-
-  it("falls back gracefully to Wiro-only when search returns no candidate URLs", async () => {
-    const scrapeClient = createMockScrapeClient(
-      vi.fn().mockResolvedValue({
-        url: "https://html.duckduckgo.com/html/?q=test",
-        html: "<html><body><p>No results found</p></body></html>",
-        status: 200,
-      }),
-    );
-    const generateJson = vi.fn().mockResolvedValue({
-      urls: ["https://comp-wiro.example.com/aerorun"],
-    });
+    const generateJson = vi.fn();
     const wiroClient = createMockWiroClient(generateJson);
 
     const urls = await identifyCompetitorUrls(sampleProduct, {
@@ -230,10 +221,28 @@ describe("BE-12: identifyCompetitorUrls", () => {
       wiroClient,
     });
 
-    expect(urls).toEqual(["https://comp-wiro.example.com/aerorun"]);
-    expect(String(generateJson.mock.calls[0][0])).not.toContain(
-      "Candidate URLs:",
+    expect(urls).toEqual([]);
+    expect(generateJson).not.toHaveBeenCalled();
+  });
+
+  it("returns [] without calling Wiro when search returns no candidate URLs (BE-45)", async () => {
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockResolvedValue({
+        url: "https://html.duckduckgo.com/html/?q=test",
+        html: "<html><body><p>No results found</p></body></html>",
+        status: 200,
+      }),
     );
+    const generateJson = vi.fn();
+    const wiroClient = createMockWiroClient(generateJson);
+
+    const urls = await identifyCompetitorUrls(sampleProduct, {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(urls).toEqual([]);
+    expect(generateJson).not.toHaveBeenCalled();
   });
 
   it("falls back to Brave Search and shortens noisy product names when DuckDuckGo yields no candidates", async () => {
@@ -424,11 +433,53 @@ describe("BE-14 & BE-15: matchCompetitorVariant & structureCompetitorListing", (
       questions: ["Is it waterproof?"],
     });
   });
+  it("analyzes competitor page in a single combined Wiro call (BE-49)", async () => {
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValue({
+        isSameProduct: true,
+        variantMatch: false,
+        title: "AeroRun Pro Blue 42",
+        price: 3050,
+        currency: "TRY",
+        inStock: true,
+        reviews: ["Light and fast"],
+        questions: ["True to size?"],
+      }),
+    );
+
+    const analyzed = await analyzeCompetitorPage(
+      sampleProduct,
+      { url: "https://comp-a.example.com/aerorun", cleaned: sampleCleaned },
+      { wiroClient },
+    );
+
+    expect(analyzed).toEqual({
+      isSameProduct: true,
+      variantMatch: false,
+      title: "AeroRun Pro Blue 42",
+      price: 3050,
+      currency: "TRY",
+      inStock: true,
+      reviews: ["Light and fast"],
+      questions: ["True to size?"],
+    });
+  });
 });
 
 describe("runAcquisition end-to-end", () => {
-  it("runs full M02 acquisition pipeline with graceful degradation and product filtering", async () => {
+  it("runs full M02 acquisition pipeline with parallel combined analysis, onProductIdentified, and verifiedSourceUrls", async () => {
     const scrapeClient = createMockScrapeClient(async (url: string) => {
+      if (url.includes("duckduckgo.com")) {
+        return {
+          url,
+          html: `<html><body>
+            <a href="https://comp-ok.example.com/p">Comp OK</a>
+            <a href="https://comp-wrong.example.com/p">Comp Wrong</a>
+            <a href="https://comp-down.example.com/p">Comp Down</a>
+          </body></html>`,
+          status: 200,
+        };
+      }
       if (url.includes("comp-down")) {
         throw new Error("Timeout");
       }
@@ -459,13 +510,10 @@ describe("runAcquisition end-to-end", () => {
           "https://comp-down.example.com/p",
         ],
       })
-      // 3. BE-14 for comp-ok
+      // 3. BE-49 combined analyzeCompetitorPage for comp-ok
       .mockResolvedValueOnce({
         isSameProduct: true,
         variantMatch: true,
-      })
-      // 4. BE-15 for comp-ok
-      .mockResolvedValueOnce({
         title: "AeroRun Pro 42",
         price: 3100,
         currency: "TRY",
@@ -473,20 +521,23 @@ describe("runAcquisition end-to-end", () => {
         reviews: ["Great grip"],
         questions: ["True to size?"],
       })
-      // 5. BE-14 for comp-wrong (not same product -> filtered out)
+      // 4. BE-49 combined analyzeCompetitorPage for comp-wrong (not same product -> filtered out)
       .mockResolvedValueOnce({
         isSameProduct: false,
         variantMatch: false,
       });
 
     const wiroClient = createMockWiroClient(generateJson);
+    const onProductIdentified = vi.fn();
 
     const result = await runAcquisition(
       "https://shop.example.com/p/1",
       { scrapeClient, wiroClient },
-      { concurrency: 2 },
+      { concurrency: 2, onProductIdentified },
     );
 
+    expect(onProductIdentified).toHaveBeenCalledTimes(1);
+    expect(onProductIdentified).toHaveBeenCalledWith(result.product);
     expect(result.product.name).toBe("AeroRun Pro");
     expect(result.competitors).toHaveLength(1);
     expect(result.competitors[0].sourceUrl).toBe(
@@ -496,5 +547,48 @@ describe("runAcquisition end-to-end", () => {
     expect(result.failedCompetitors).toEqual([
       { url: "https://comp-down.example.com/p", error: "Timeout" },
     ]);
+    expect(result.verifiedSourceUrls).toEqual([
+      "https://shop.example.com/p/1",
+      "https://comp-ok.example.com/p",
+    ]);
+    expect(result.hasMinimumSources).toBe(true);
+  });
+
+  it("sets hasMinimumSources=false when no competitors are verified (BE-46)", async () => {
+    const scrapeClient = createMockScrapeClient(async (url: string) => {
+      if (url.includes("duckduckgo.com") || url.includes("brave.com")) {
+        return {
+          url,
+          html: "<html><body>No results</body></html>",
+          status: 200,
+        };
+      }
+      return {
+        url,
+        html: "<html><head><title>AeroRun</title></head><body><h1>AeroRun</h1></body></html>",
+        status: 200,
+      };
+    });
+
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValueOnce({
+        name: "AeroRun Pro",
+        brand: "Aero",
+        category: "Shoes",
+        sku: "AR-42",
+        variants: ["42"],
+        imageUrls: [],
+        specs: {},
+      }),
+    );
+
+    const result = await runAcquisition("https://shop.example.com/p/1", {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(result.competitors).toEqual([]);
+    expect(result.verifiedSourceUrls).toEqual(["https://shop.example.com/p/1"]);
+    expect(result.hasMinimumSources).toBe(false);
   });
 });

@@ -6,6 +6,11 @@ import {
   type StorageClientLike,
 } from "@/lib/pipeline/media";
 import { createClient } from "@/lib/supabase/server";
+import {
+  createSignedMediaUrls,
+  type StorageSupabaseClient,
+} from "@/lib/supabase/storage";
+import type { MediaAssets, SalesKit } from "@/types/sales-kit";
 
 const uuidSchema = z.string().uuid();
 
@@ -34,6 +39,7 @@ export async function GET(
     return NextResponse.json({ error: "Sales kit not found" }, { status: 404 });
   }
 
+  let resolvedKit: SalesKit = kit;
   const rawMedia = kit.payload?.media as
     | { status?: unknown; videoRequestId?: unknown }
     | undefined;
@@ -47,7 +53,7 @@ export async function GET(
         supabase: supabase as unknown as StorageClientLike,
       });
       if (syncResult.updated) {
-        const updatedKit = await updateSalesKit(
+        resolvedKit = await updateSalesKit(
           kit.id,
           {
             payload: {
@@ -57,12 +63,26 @@ export async function GET(
           },
           supabase,
         );
-        return NextResponse.json(updatedKit, { status: 200 });
       }
     } catch {
       // Graceful degradation: transient fal.ai or storage errors still return the kit
     }
   }
 
-  return NextResponse.json(kit, { status: 200 });
+  const mediaPayload = resolvedKit.payload?.media;
+  if (mediaPayload && typeof mediaPayload === "object") {
+    const signedMedia = await createSignedMediaUrls(
+      mediaPayload as MediaAssets,
+      supabase as unknown as StorageSupabaseClient,
+    );
+    resolvedKit = {
+      ...resolvedKit,
+      payload: {
+        ...resolvedKit.payload,
+        media: signedMedia,
+      },
+    };
+  }
+
+  return NextResponse.json(resolvedKit, { status: 200 });
 }

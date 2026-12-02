@@ -568,10 +568,63 @@ describe("media pipeline (BE-23..BE-27)", () => {
       expect(assets).toEqual({
         lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
         lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoPosterPath: "u1/k1/lifestyle.png",
+        videoPosterUrl: "https://fal.media/files/lifestyle.png",
         videoRequestId: "vid-async-1",
         videoUrl: null,
         videoPath: null,
         status: "processing",
+      });
+    });
+
+    it("preserves lifestyle image and videoPosterPath when video submission fails", async () => {
+      const wiro: WiroPromptRunner = vi.fn().mockResolvedValue({
+        lifestyleImagePrompt: "Sunlit counter shot",
+        videoPrompt: "Slow orbit around machine",
+        durationSeconds: 6,
+      });
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.jpg",
+        contentType: "image/jpeg",
+        requestId: "img-1",
+      });
+      vi.mocked(falClient.submitVideo).mockRejectedValueOnce(
+        new Error("fal.ai queue quota exceeded"),
+      );
+
+      const { supabase } = createMockSupabase({
+        data: { path: "u1/k1/lifestyle.jpg" },
+        error: null,
+      });
+      const fetchFn = vi.fn().mockResolvedValue(
+        new Response(new Uint8Array([1, 2, 3, 4]), {
+          status: 200,
+          headers: { "content-type": "image/jpeg" },
+        }),
+      );
+
+      const assets = await runMediaPipeline({
+        product: sampleProduct,
+        userId: "u1",
+        kitId: "k1",
+        wiro,
+        falClient,
+        supabase,
+        fetchFn,
+      });
+
+      expect(() => mediaAssetsSchema.parse(assets)).not.toThrow();
+      expect(assets).toEqual({
+        lifestyleImageUrl: "https://fal.media/files/lifestyle.jpg",
+        lifestyleImagePath: "u1/k1/lifestyle.jpg",
+        videoPosterPath: "u1/k1/lifestyle.jpg",
+        videoPosterUrl: "https://fal.media/files/lifestyle.jpg",
+        videoRequestId: null,
+        videoUrl: null,
+        videoPath: null,
+        error: "fal.ai queue quota exceeded",
+        status: "failed",
       });
     });
 
@@ -637,6 +690,8 @@ describe("media pipeline (BE-23..BE-27)", () => {
       expect(assets).toEqual({
         lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
         lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoPosterPath: "u1/k1/lifestyle.png",
+        videoPosterUrl: "https://fal.media/files/lifestyle.png",
         videoRequestId: "vid-sync-1",
         videoUrl: "https://fal.media/files/showcase.mp4",
         videoPath: "u1/k1/showcase.mp4",
@@ -746,15 +801,18 @@ describe("media pipeline (BE-23..BE-27)", () => {
         media: {
           lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
           lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoPosterPath: "u1/k1/lifestyle.png",
+          videoPosterUrl: "https://fal.media/files/lifestyle.png",
           videoRequestId: "vid-req-99",
           videoUrl: "https://fal.media/files/showcase.mp4",
           videoPath: "u1/k1/showcase.mp4",
           status: "ready",
+          error: null,
         },
       });
     });
 
-    it("returns failed media when fal reports failed status", async () => {
+    it("returns failed media with sanitized error when fal reports failed status", async () => {
       const falClient = createMockFalClient();
       vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
         requestId: "vid-req-99",
@@ -770,13 +828,91 @@ describe("media pipeline (BE-23..BE-27)", () => {
         media: {
           lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
           lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoPosterPath: "u1/k1/lifestyle.png",
+          videoPosterUrl: "https://fal.media/files/lifestyle.png",
           videoRequestId: "vid-req-99",
           videoUrl: null,
           videoPath: null,
           status: "failed",
+          error: "Video generation failed with status: FAILED",
         },
       });
       expect(falClient.getVideoResult).not.toHaveBeenCalled();
+    });
+
+    it("returns failed media with sanitized error when getVideoResult or storage upload throws", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-req-99",
+        model: "fal-ai/ltx-video/image-to-video",
+        rawStatus: "COMPLETED",
+        status: "ready",
+      });
+      vi.mocked(falClient.getVideoResult).mockRejectedValueOnce(
+        new Error("fal.ai video result returned no video URL"),
+      );
+
+      const resultFromResultError = await syncPendingVideoMedia(baseKit, {
+        falClient,
+      });
+
+      expect(resultFromResultError).toEqual({
+        updated: true,
+        media: {
+          lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+          lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoPosterPath: "u1/k1/lifestyle.png",
+          videoPosterUrl: "https://fal.media/files/lifestyle.png",
+          videoRequestId: "vid-req-99",
+          videoUrl: null,
+          videoPath: null,
+          status: "failed",
+          error: "fal.ai video result returned no video URL",
+        },
+      });
+
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-req-99",
+        model: "fal-ai/ltx-video/image-to-video",
+        rawStatus: "COMPLETED",
+        status: "ready",
+      });
+      vi.mocked(falClient.getVideoResult).mockResolvedValueOnce({
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        contentType: "video/mp4",
+        requestId: "vid-req-99",
+      });
+      const { supabase } = createMockSupabase({
+        data: null,
+        error: { message: "Bucket quota exceeded" },
+      });
+      const fetchFn = vi.fn().mockResolvedValueOnce(
+        new Response(new Uint8Array([1, 2, 3]), {
+          status: 200,
+          headers: { "content-type": "video/mp4" },
+        }),
+      );
+
+      const resultFromUploadError = await syncPendingVideoMedia(baseKit, {
+        falClient,
+        supabase,
+        fetchFn,
+      });
+
+      expect(resultFromUploadError).toEqual({
+        updated: true,
+        media: {
+          lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+          lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoPosterPath: "u1/k1/lifestyle.png",
+          videoPosterUrl: "https://fal.media/files/lifestyle.png",
+          videoRequestId: "vid-req-99",
+          videoUrl: null,
+          videoPath: null,
+          status: "failed",
+          error: "Supabase storage upload failed: Bucket quota exceeded",
+        },
+      });
     });
   });
 });

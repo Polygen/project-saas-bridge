@@ -9,6 +9,12 @@ const BASE_IDS = {
   updated_at: "2026-01-01T00:00:00.000Z",
 };
 
+// Valid 1x1 transparent PNG
+const ONE_BY_ONE_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+  "base64",
+);
+
 describe("renderSalesKitPdf", () => {
   it("renders a valid PDF buffer for a full SalesKit payload", async () => {
     const fullKit: SalesKit = {
@@ -127,5 +133,119 @@ describe("renderSalesKitPdf", () => {
     expect(Buffer.isBuffer(buffer)).toBe(true);
     expect(buffer.length).toBeGreaterThan(100);
     expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  });
+
+  it("renders Turkish characters (ğĞşŞıİöÖüÜçÇ) cleanly using DejaVuSans", async () => {
+    const turkishKit: SalesKit = {
+      ...BASE_IDS,
+      title: "Türkçe Ürün Başlığı: ğĞşŞıİöÖüÜçÇ",
+      status: "ready",
+      source_url: "https://example.com/urun",
+      file_path: null,
+      payload: {
+        stage: "ready",
+        product: {
+          name: "Şarjlı Öğütücü — ğĞşŞıİöÖüÜçÇ",
+          brand: "Çınar Teknoloji",
+          category: "Mutfak Gereçleri",
+          variants: ["Siyah", "Gümüş"],
+          imageUrls: [],
+          specs: { Güç: "150W", Ağırlık: "450g" },
+          sourceUrl: "https://example.com/urun",
+        },
+        insights: [
+          {
+            text: "Çok sessiz çalışıyor ve şık görünüyor.",
+            category: "praise",
+            count: 15,
+            sourceUrls: [],
+          },
+          {
+            text: "Şarj kablosu biraz kısa.",
+            category: "complaint",
+            count: 3,
+            sourceUrls: [],
+          },
+        ],
+        copy: {
+          salesTitle: "Günlük Kullanım İçin İdeal Seçim",
+          description: "Üstün öğütme performansı ve şık tasarım.",
+          faqAnswers: [
+            {
+              question: "Şarjı ne kadar gider?",
+              answer: "Tek şarjla yaklaşık 30 kullanım sağlar.",
+              sourceUrls: [],
+            },
+          ],
+        },
+      },
+    };
+
+    const buffer = await renderSalesKitPdf(turkishKit);
+
+    expect(Buffer.isBuffer(buffer)).toBe(true);
+    expect(buffer.length).toBeGreaterThan(100);
+    expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect(buffer.toString("latin1")).toContain("DejaVuSans");
+  });
+
+  it("embeds lifestyle image, video cover image, and clickable video link", async () => {
+    const mediaKit: SalesKit = {
+      ...BASE_IDS,
+      title: "Medyalı Ürün Kiti",
+      status: "ready",
+      source_url: "https://example.com/item",
+      file_path: null,
+      payload: {
+        media: {
+          lifestyleImageUrl: "https://cdn.example.com/lifestyle.png",
+          videoUrl: "https://cdn.example.com/promo.mp4",
+          status: "ready",
+        },
+      },
+    };
+
+    const buffer = await renderSalesKitPdf(mediaKit, {
+      media: {
+        lifestyleImageSrc: ONE_BY_ONE_PNG,
+        videoCoverSrc: ONE_BY_ONE_PNG,
+        videoLinkUrl: "https://cdn.example.com/promo.mp4",
+      },
+    });
+
+    expect(Buffer.isBuffer(buffer)).toBe(true);
+    expect(buffer.length).toBeGreaterThan(100);
+    expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect(buffer.toString("latin1")).toContain("https://cdn.example.com/promo.mp4");
+  });
+
+  it("degrades gracefully when resolved media is omitted or partial", async () => {
+    const kitWithoutPayloadMedia: SalesKit = {
+      ...BASE_IDS,
+      title: "Kısmi Medya Kiti",
+      status: "ready",
+      source_url: null,
+      file_path: null,
+      payload: {},
+    };
+
+    const linkOnlyBuffer = await renderSalesKitPdf(kitWithoutPayloadMedia, {
+      media: {
+        videoLinkUrl: "https://cdn.example.com/only-link.mp4",
+      },
+    });
+
+    expect(Buffer.isBuffer(linkOnlyBuffer)).toBe(true);
+    expect(linkOnlyBuffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect(linkOnlyBuffer.toString("latin1")).toContain(
+      "https://cdn.example.com/only-link.mp4",
+    );
+
+    const emptyMediaBuffer = await renderSalesKitPdf(kitWithoutPayloadMedia, {
+      media: {},
+    });
+
+    expect(Buffer.isBuffer(emptyMediaBuffer)).toBe(true);
+    expect(emptyMediaBuffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 });

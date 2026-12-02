@@ -305,7 +305,7 @@ describe("Wiro client", () => {
     }
   });
 
-  it("includes systemPrompt inside payload.prompt so Wiro endpoints always receive it", async () => {
+  it("sends systemInstructions, default thinkingLevel=minimal, and temperature=0.2 for google/gemini-3-flash", async () => {
     const fetchFn = vi.fn().mockResolvedValueOnce(
       new Response(JSON.stringify({ result: true, output: '{"ok":true}' }), {
         status: 200,
@@ -324,7 +324,38 @@ describe("Wiro client", () => {
 
     const [, runInit] = fetchFn.mock.calls[0];
     const body = JSON.parse(String(runInit?.body)) as Record<string, unknown>;
-    expect(String(body.prompt)).toContain("Return JSON with key ok.");
+    expect(body.systemInstructions).toBe("Return JSON with key ok.");
+    expect(body.thinkingLevel).toBe("minimal");
+    expect(body.temperature).toBe(0.2);
+    expect(body.prompt).toBe("User request");
+  });
+
+  it("allows overriding thinkingLevel and temperature and prepends systemPrompt for non-gemini models", async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ result: true, output: "ok" }), {
+        status: 200,
+      }),
+    );
+
+    const client = createWiroClient({
+      apiKey: "k",
+      apiSecret: "s",
+      model: "openai/gpt-4o",
+      fetchFn,
+    });
+
+    await client.generateText("User request", {
+      systemPrompt: "Be concise.",
+      thinkingLevel: "high",
+      temperature: 0.7,
+    });
+
+    const [, runInit] = fetchFn.mock.calls[0];
+    const body = JSON.parse(String(runInit?.body)) as Record<string, unknown>;
+    expect(body.systemInstructions).toBe("Be concise.");
+    expect(body.thinkingLevel).toBe("high");
+    expect(body.temperature).toBe(0.7);
+    expect(String(body.prompt)).toContain("Be concise.");
     expect(String(body.prompt)).toContain("User request");
   });
 });

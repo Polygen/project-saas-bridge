@@ -48,9 +48,13 @@ export interface WiroClientOptions {
   fetchFn?: typeof fetch;
 }
 
+export type WiroThinkingLevel = "minimal" | "low" | "medium" | "high";
+
 export interface WiroRunOptions {
   model?: string;
   systemPrompt?: string;
+  thinkingLevel?: WiroThinkingLevel;
+  temperature?: number;
   timeoutMs?: number;
   extraParams?: Record<string, unknown>;
 }
@@ -230,12 +234,19 @@ export function createWiroClient(
     const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
     const deadline = Date.now() + timeoutMs;
 
-    const effectivePrompt = options.systemPrompt
-      ? `${options.systemPrompt}\n\n${prompt}`
-      : prompt;
+    const isGeminiModel = model.startsWith("google/gemini");
+    const effectivePrompt =
+      options.systemPrompt && !isGeminiModel
+        ? `${options.systemPrompt}\n\n${prompt}`
+        : prompt;
 
     const payload: Record<string, unknown> = {
       prompt: effectivePrompt,
+      thinkingLevel: options.thinkingLevel ?? "minimal",
+      temperature: options.temperature ?? 0.2,
+      ...(options.systemPrompt
+        ? { systemInstructions: options.systemPrompt }
+        : {}),
       ...(options.extraParams ?? {}),
     };
 
