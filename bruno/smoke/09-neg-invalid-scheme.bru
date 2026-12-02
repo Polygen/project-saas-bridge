@@ -1,0 +1,31 @@
+meta {
+  name: 09-neg-invalid-scheme
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/kits
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+body:json {
+  {
+    "source_url": "ftp://example.com/item"
+  }
+}
+
+script:post-response {
+  bru.setVar("rateLimitTries", 0);
+}
+
+tests {
+  test("returns 400 Bad Request for non-http(s) scheme", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

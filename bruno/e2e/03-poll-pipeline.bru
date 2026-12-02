@@ -1,0 +1,78 @@
+meta {
+  name: 03-poll-pipeline
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/kits/{{kitId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+script:post-response {
+  const body = res.getBody() || {};
+  const payload = body.payload || {};
+  const media = payload.media || {};
+  const startMs = Number(bru.getVar("e2eStartMs") || Date.now());
+  const pollCount = Number(bru.getVar("pollCount") || 0) + 1;
+  bru.setVar("pollCount", pollCount);
+
+  if (body.status === "ready" && !bru.getVar("pipelineReadyMs")) {
+    const pipelineMs = Date.now() - startMs;
+    bru.setVar("pipelineReadyMs", pipelineMs);
+    console.log(`[E2E] Pipeline ready at poll #${pollCount}: pipelineMs=${pipelineMs}ms`);
+  }
+
+  const isTerminal =
+    (body.status === "ready" && (media.status === "ready" || media.status === "failed")) ||
+    body.status === "failed";
+
+  console.log(
+    `[E2E] poll #${pollCount}: status=${body.status} stage=${payload.stage} progress=${payload.progress} media=${media.status || "pending"}`
+  );
+
+  if (!isTerminal && pollCount < 45) {
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    bru.setNextRequest("03-poll-pipeline");
+  } else {
+    const totalVideoMs = Date.now() - startMs;
+    const pipelineMs = bru.getVar("pipelineReadyMs") || totalVideoMs;
+    bru.setVar("videoReadyMs", totalVideoMs);
+    console.log(`[E2E] Finished: pipelineMs=${pipelineMs}ms totalVideoMs=${totalVideoMs}ms`);
+  }
+}
+
+tests {
+  const body = res.getBody() || {};
+  const payload = body.payload || {};
+  const media = payload.media || {};
+  const pollCount = Number(bru.getVar("pollCount") || 0);
+  const isTerminal =
+    (body.status === "ready" && (media.status === "ready" || media.status === "failed")) ||
+    body.status === "failed";
+
+  test("returns 200 OK", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  if (isTerminal || pollCount >= 45) {
+    test("kit reaches ready status with 100% progress", function () {
+      expect(body.status).to.equal("ready");
+      expect(payload.progress).to.equal(100);
+    });
+
+    test("dataQuality.hasMinimumSources is true", function () {
+      expect(payload.dataQuality).to.be.an("object");
+      expect(payload.dataQuality.hasMinimumSources).to.equal(true);
+    });
+
+    test("payload.media.lifestyleImageUrl is present", function () {
+      expect(media.lifestyleImageUrl).to.be.a("string").and.not.empty;
+    });
+  }
+}

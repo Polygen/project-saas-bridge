@@ -1,0 +1,22 @@
+meta {
+  name: 03-neg-unauth-get-kit
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/kits/00000000-0000-4000-8000-000000000001
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  await bru.cookies.jar().clear();
+  req.setHeader("Cookie", "");
+}
+
+tests {
+  test("returns 401 Unauthorized without cookie", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

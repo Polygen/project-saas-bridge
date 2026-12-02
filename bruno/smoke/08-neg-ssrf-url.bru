@@ -1,0 +1,33 @@
+meta {
+  name: 08-neg-ssrf-url
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/kits
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+body:json {
+  {
+    "source_url": "http://127.0.0.1/admin"
+  }
+}
+
+tests {
+  test("returns 400 Bad Request for SSRF loopback URL", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("returns error envelope with code", function () {
+    const body = res.getBody();
+    expect(body.error).to.be.a("string").and.not.empty;
+    expect(body.code).to.be.a("string").and.not.empty;
+  });
+}

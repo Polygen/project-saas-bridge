@@ -1,0 +1,21 @@
+meta {
+  name: 05-neg-invalid-uuid-kit
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/kits/not-a-uuid
+  body: none
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+tests {
+  test("returns 400 Bad Request for invalid UUID", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

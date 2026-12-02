@@ -1,0 +1,17 @@
+meta {
+  name: 07-neg-not-found-public
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/public/kits/00000000-0000-4000-8000-000000000001
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 404 Not Found for nonexistent public token", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: 06-neg-invalid-uuid-public
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/public/kits/not-a-uuid
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 400 Bad Request for invalid public token", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

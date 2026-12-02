@@ -1,0 +1,23 @@
+meta {
+  name: 01-health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200 OK", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns ok status and timestamp string", function () {
+    const body = res.getBody();
+    expect(body.status).to.equal("ok");
+    expect(body.timestamp).to.be.a("string");
+  });
+}

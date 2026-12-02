@@ -1,0 +1,22 @@
+meta {
+  name: 04-neg-unauth-pdf
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/kits/00000000-0000-4000-8000-000000000001/pdf
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  await bru.cookies.jar().clear();
+  req.setHeader("Cookie", "");
+}
+
+tests {
+  test("returns 401 Unauthorized without cookie", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

@@ -1,0 +1,51 @@
+meta {
+  name: 10-neg-rate-limit
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/kits
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+body:json {
+  {
+    "source_url": "http://127.0.0.1/rate-limit"
+  }
+}
+
+script:post-response {
+  const count = Number(bru.getVar("rateLimitTries") || 0) + 1;
+  bru.setVar("rateLimitTries", count);
+
+  if (res.getStatus() !== 429 && count < 12) {
+    bru.setNextRequest("10-neg-rate-limit");
+  } else {
+    bru.setNextRequest(null);
+  }
+}
+
+tests {
+  const count = Number(bru.getVar("rateLimitTries") || 0);
+  if (res.getStatus() === 429 || count >= 12) {
+    test("returns 429 Too Many Requests", function () {
+      expect(res.getStatus()).to.equal(429);
+    });
+
+    test("includes Retry-After header", function () {
+      const retryAfter = res.getHeader("retry-after");
+      expect(retryAfter).to.be.a("string");
+      expect(Number(retryAfter)).to.be.greaterThan(0);
+    });
+  } else {
+    test("consumes rate limit quota before 429", function () {
+      expect(res.getStatus()).to.equal(400);
+    });
+  }
+}

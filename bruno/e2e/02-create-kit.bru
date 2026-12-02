@@ -1,0 +1,50 @@
+meta {
+  name: 02-create-kit
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/kits
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+body:json {
+  {
+    "source_url": "{{productUrl}}"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body && body.id) {
+    bru.setVar("kitId", body.id);
+    bru.setVar("shareToken", body.share_token);
+  }
+  bru.setVar("e2eStartMs", Date.now());
+  bru.setVar("pollCount", 0);
+  bru.setVar("pipelineReadyMs", "");
+  bru.setVar("videoReadyMs", "");
+}
+
+tests {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  test("returns 202 Accepted", function () {
+    expect(res.getStatus()).to.equal(202);
+  });
+
+  test("returns queued processing kit with UUID id and share_token", function () {
+    const body = res.getBody();
+    expect(body.id).to.match(uuidRegex);
+    expect(body.share_token).to.match(uuidRegex);
+    expect(body.status).to.equal("processing");
+    expect(body.payload.stage).to.equal("queued");
+    expect(body.payload.progress).to.equal(5);
+  });
+}

@@ -1,0 +1,36 @@
+meta {
+  name: 05-download-pdf
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/kits/{{kitId}}/pdf
+  body: none
+  auth: none
+}
+
+headers {
+  Cookie: {{sessionCookie}}
+}
+
+tests {
+  test("returns 200 OK", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns application/pdf and sales-kit- attachment headers", function () {
+    const contentType = String(res.getHeader("content-type") || "");
+    const contentDisposition = String(res.getHeader("content-disposition") || "");
+    expect(contentType).to.include("application/pdf");
+    expect(contentDisposition).to.include("sales-kit-");
+  });
+
+  test("body starts with %PDF- signature", function () {
+    const body = res.getBody();
+    const header = Buffer.isBuffer(body)
+      ? body.subarray(0, 5).toString("utf8")
+      : String(body).slice(0, 5);
+    expect(header).to.equal("%PDF-");
+  });
+}

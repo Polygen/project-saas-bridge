@@ -1,0 +1,34 @@
+meta {
+  name: 04-public-share
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/public/kits/{{shareToken}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  await bru.cookies.jar().clear();
+  req.setHeader("Cookie", "");
+}
+
+tests {
+  test("returns 200 OK without auth cookie", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("matches kitId and strips private fields", function () {
+    const body = res.getBody();
+    expect(body.id).to.equal(bru.getVar("kitId"));
+    expect(body.user_id).to.equal(undefined);
+    expect(body.file_path).to.equal(undefined);
+  });
+
+  test("includes signed lifestyleImageUrl", function () {
+    const body = res.getBody();
+    expect(body.payload.media.lifestyleImageUrl).to.be.a("string").and.not.empty;
+  });
+}

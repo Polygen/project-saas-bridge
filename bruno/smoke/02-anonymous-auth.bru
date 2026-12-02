@@ -1,0 +1,35 @@
+meta {
+  name: 02-anonymous-auth
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/anonymous
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const raw = res.getHeader("set-cookie");
+  const cookies = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  const cookieHeader = cookies.map((c) => c.split(";")[0]).join("; ");
+  bru.setVar("sessionCookie", cookieHeader);
+}
+
+tests {
+  test("returns 200 OK", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns UUID userId and isAnonymous true", function () {
+    const body = res.getBody();
+    expect(body.userId).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+    expect(body.isAnonymous).to.equal(true);
+  });
+
+  test("extracts sessionCookie", function () {
+    const cookie = bru.getVar("sessionCookie");
+    expect(cookie).to.be.a("string").and.not.empty;
+  });
+}
