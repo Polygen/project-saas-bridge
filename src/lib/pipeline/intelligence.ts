@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { WIRO_WORKFLOWS } from "@/lib/clients/wiro";
+import { redactPii } from "@/lib/pipeline/html-cleaner";
 import {
   generatedCopySchema,
   insightItemSchema,
@@ -564,7 +565,13 @@ export async function runIntelligencePipeline({
     });
   }
 
-  const insights = [...praises, ...complaints, ...faqs];
+  const insights = [...praises, ...complaints, ...faqs].map((item) => ({
+    ...item,
+    text: redactPii(item.text).text,
+    ...(item.evidence
+      ? { evidence: item.evidence.map((e) => redactPii(e).text) }
+      : {}),
+  }));
 
   const validFaqSources = getEligibleSourceUrls(
     "faq",
@@ -582,11 +589,22 @@ export async function runIntelligencePipeline({
                 .filter((url) => validFaqSources.has(url)),
             ),
           );
-          return validUrls.length > 0 ? [{ ...faq, sourceUrls: validUrls }] : [];
+          return validUrls.length > 0
+            ? [
+                {
+                  ...faq,
+                  question: redactPii(faq.question).text,
+                  answer: redactPii(faq.answer).text,
+                  sourceUrls: validUrls,
+                },
+              ]
+            : [];
         });
 
   const copy = generatedCopySchema.parse({
     ...rawCopy,
+    salesTitle: redactPii(rawCopy.salesTitle).text,
+    description: redactPii(rawCopy.description).text,
     faqAnswers: groundedFaqAnswers,
   });
 
