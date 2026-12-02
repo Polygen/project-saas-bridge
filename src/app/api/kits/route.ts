@@ -1,4 +1,6 @@
 import { after, NextResponse } from "next/server";
+
+export const maxDuration = 300;
 import { z } from "zod";
 import { createSalesKit, type SalesKitDbClient } from "@/lib/db/sales-kits";
 import { runSalesKitPipeline } from "@/lib/pipeline/orchestrator";
