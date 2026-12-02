@@ -378,7 +378,10 @@ async function executeScrapeAttempt(params: {
   if (options.superProxy) endpoint.searchParams.set("super", "true");
   if (options.geoCode) endpoint.searchParams.set("geoCode", options.geoCode);
 
-  const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+  const isDefaultTier = !options.superProxy && !options.render;
+  const timeoutMs =
+    options.timeoutMs ??
+    (isDefaultTier ? Math.min(defaultTimeoutMs, 12_000) : defaultTimeoutMs);
   const { controller, cleanup } = createLinkedAbortController(
     timeoutMs,
     options.signal,

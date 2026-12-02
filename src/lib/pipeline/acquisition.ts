@@ -29,7 +29,7 @@ import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 const DEFAULT_MAX_COMPETITORS = 5;
 const MIN_VERIFIED_SELLERS = 2;
 const MAX_COMPETITOR_HTML_SCRAPES = 3;
-const ACQUISITION_DEADLINE_MS = 26_000;
+const ACQUISITION_DEADLINE_MS = 50_000;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_ANALYZE_CONCURRENCY = 4;
 const MAX_SEARCH_CANDIDATES = 20;
