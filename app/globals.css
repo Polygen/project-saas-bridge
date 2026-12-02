@@ -1,26 +1,414 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f8f8fa;
+  --panel: #ffffff;
+  --inset: #f3f4f6;
+  --rationale-bg: #f6f3ff;
+  --rationale-border: rgba(109, 40, 217, 0.15);
+  --hairline: rgba(17, 24, 39, 0.08);
+  --ink: #111827;
+  --ink-secondary: #6e6e73;
+  --ink-tertiary: #86868b;
+  --accent-soft: #f5f3ff;
+  --accent-text: #5b21b6;
+  --brand-gradient: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #7c3aed 100%);
+  --status-positive: #10b981;
+  --status-warning: #f59e0b;
+  --status-negative: #ef4444;
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-gradient-bg {
+  background: var(--brand-gradient);
+}
+
+/* 3 Katmanlı Ton Sistemi */
+.panel {
+  background-color: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.03), 0 8px 24px rgba(17, 24, 39, 0.02);
+}
+
+.inset-surface {
+  background-color: var(--inset);
+  border-radius: 12px;
+}
+
+.rationale-surface {
+  background-color: var(--rationale-bg);
+  border: 1px solid var(--rationale-border);
+  border-radius: 10px;
+}
+
+/* Tüm etiketlerde istisnasız Inter font-sans */
+.section-eyebrow {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
+
+.apple-transition {
+  transition-property: transform, opacity, color, background-color, border-color,
+    box-shadow;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Marka Mor Gradyanı Birincil Aksiyon Butonu (PDF İndir & Satış Kitini Oluştur) */
+@layer components {
+  .btn-brand-gradient {
+    position: relative;
+    overflow: hidden;
+    background-color: #5b21b6 !important;
+    background-image: linear-gradient(
+      135deg,
+      #3b0764 0%,
+      #5b21b6 55%,
+      #7c3aed 100%
+    ) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(91, 33, 182, 0.35);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 240ms ease;
+  }
+
+  .btn-brand-gradient:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(91, 33, 182, 0.3);
+    filter: brightness(1.06);
+  }
+
+  .btn-brand-gradient:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+/* İkincil Obsidyen Buton */
+.btn-primary-obsidian {
+  position: relative;
+  overflow: hidden;
+  background-color: #111827;
+  color: #ffffff;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary-obsidian::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3b0764 0%, #5b21b6 55%, #7c3aed 100%);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-primary-obsidian > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary-obsidian:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.btn-primary-obsidian:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(91, 33, 182, 0.24);
+}
+
+.btn-primary-obsidian:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Organik Gözlük Açılıp Kapanma + Kapanınca Hoplama Animasyonu */
+@keyframes glassesBlinkHop {
+  0%,
+  16% {
+    transform: translateY(0) scaleY(1);
+  }
+  26% {
+    transform: translateY(2px) scaleY(0.86);
+  }
+  40% {
+    transform: translateY(-7px) scaleY(1.06);
+  }
+  54% {
+    transform: translateY(1px) scaleY(0.96);
+  }
+  66%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes lensEyelidBlink {
+  0%,
+  18% {
+    transform: scaleY(1);
+  }
+  26% {
+    transform: scaleY(0.14);
+  }
+  36%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.bb-organic-hop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: glassesBlinkHop 1.65s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.bb-lens-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lensEyelidBlink 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.bb-navbar-logo .bb-hover-sheen {
+  opacity: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease;
+}
+
+.bb-navbar-logo:hover .bb-hover-sheen {
+  opacity: 0.85;
+  transform: translateX(160%) skewX(-20deg);
+}
+
+/* Reveal morph: bb gözlüğü açılırken ak ve ence yanına kayarak oluşur (1.15s) */
+@keyframes revealLeftB {
+  0%,
+  32% {
+    transform: translateX(44px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealRightB {
+  0%,
+  32% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealBridge {
+  0%,
+  28% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+@keyframes revealWordClip {
+  0%,
+  38% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes revealSpecular {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  40% {
+    opacity: 0;
+    transform: translateX(105px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(105px);
+  }
+}
+
+.bb-reveal-left-b {
+  animation: revealLeftB 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bb-reveal-right-b {
+  animation: revealRightB 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bb-reveal-bridge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: revealBridge 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bb-reveal-word {
+  animation: revealWordClip 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bb-reveal-specular {
+  animation: revealSpecular 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Optik Netleşme (blur(6px) translateY(8px) -> blur(0) translateY(0)) */
+@keyframes opticalReveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-optical-reveal {
+  animation: opticalReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Taramadan çıktıya geçişte zarif yaylı hoplama */
+@keyframes springPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-spring-pop {
+  animation: springPopIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Cam Yansımalı Glass-Shimmer (Sıradan gri animate-pulse yerine) */
+@keyframes glassShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(246, 243, 255, 0.45));
+}
+
+.glass-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(124, 58, 237, 0.08) 50%,
+    transparent 80%
+  );
+  animation: glassShimmer 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-reveal-left-b,
+  .bb-reveal-right-b,
+  .bb-reveal-bridge,
+  .bb-reveal-word,
+  .bb-reveal-specular,
+  .bb-organic-hop,
+  .bb-lens-blink,
+  .animate-optical-reveal,
+  .animate-spring-pop,
+  .glass-shimmer::after,
+  .animate-fade-up,
+  .animate-drawer-in {
+    animation: none !important;
+  }
 }
