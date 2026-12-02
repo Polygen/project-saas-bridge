@@ -226,7 +226,7 @@ export async function runSalesKitPipeline(
     const userOnProductIdentified = input.acquisitionOptions?.onProductIdentified;
 
     const acquisitionTimeoutMs = Math.min(
-      55_000,
+      75_000,
       Math.floor(deadlineMs * 0.45),
     );
     const acquisitionController = new AbortController();

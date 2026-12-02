@@ -29,7 +29,7 @@ import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 const DEFAULT_MAX_COMPETITORS = 5;
 const MIN_VERIFIED_SELLERS = 2;
 const MAX_COMPETITOR_HTML_SCRAPES = 3;
-const ACQUISITION_DEADLINE_MS = 50_000;
+const ACQUISITION_DEADLINE_MS = 70_000;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_ANALYZE_CONCURRENCY = 4;
 const MAX_SEARCH_CANDIDATES = 20;
@@ -194,7 +194,10 @@ function shortenProductNameForSearch(rawName: string): string {
       ? commaParts[0]
       : trimmed;
   const words = base.split(/\s+/).filter(Boolean);
-  return words.slice(0, 6).join(" ");
+  const cleanedWords =
+    words.length > 3 ? words.filter((w) => !w.includes("/")) : words;
+  const finalWords = cleanedWords.length >= 2 ? cleanedWords : words;
+  return finalWords.slice(0, 6).join(" ");
 }
 
 function buildCompetitorSearchQuery(product: ProductIdentity): string {
