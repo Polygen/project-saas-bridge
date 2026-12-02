@@ -36,8 +36,8 @@ script:post-response {
     `[E2E] poll #${pollCount}: status=${body.status} stage=${payload.stage} progress=${payload.progress} media=${media.status || "pending"}`
   );
 
-  if (!isTerminal && pollCount < 45) {
-    await new Promise((resolve) => setTimeout(resolve, 5000));
+  if (!isTerminal && pollCount < 55) {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     bru.setNextRequest("03-poll-pipeline");
   } else {
     const totalVideoMs = Date.now() - startMs;
@@ -60,7 +60,7 @@ tests {
     expect(res.getStatus()).to.equal(200);
   });
 
-  if (isTerminal || pollCount >= 45) {
+  if (isTerminal || pollCount >= 55) {
     test("kit reaches ready status with 100% progress", function () {
       expect(body.status).to.equal("ready");
       expect(payload.progress).to.equal(100);

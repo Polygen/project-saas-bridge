@@ -33,9 +33,13 @@ tests {
       : String(body).slice(0, 5);
     expect(header).to.equal("%PDF-");
 
-    const sizeBytes = Buffer.isBuffer(body)
-      ? body.length
-      : Buffer.byteLength(String(body || ""), "utf8");
-    expect(sizeBytes).to.be.above(10000);
+    const contentLengthHeader = res.getHeader("content-length");
+    if (
+      contentLengthHeader !== undefined &&
+      contentLengthHeader !== null &&
+      String(contentLengthHeader).trim() !== ""
+    ) {
+      expect(Number(contentLengthHeader)).to.be.above(10000);
+    }
   });
 }

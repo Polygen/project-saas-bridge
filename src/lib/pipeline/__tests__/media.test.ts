@@ -252,6 +252,42 @@ describe("media pipeline (BE-23..BE-27)", () => {
         }),
       );
     });
+
+    it("falls back to the first valid external image URL when all header probes fail or timeout", async () => {
+      const fetchFn = vi
+        .fn()
+        .mockResolvedValueOnce(new Response("Forbidden", { status: 403 }))
+        .mockRejectedValueOnce(new Error("AbortError: timeout"));
+
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "img-fallback",
+      });
+
+      const cdnBlockedProduct: ProductIdentity = {
+        ...sampleProduct,
+        imageUrls: [
+          "http://127.0.0.1/internal.png",
+          "https://cdn.example.com/product-1.jpg",
+          "https://cdn.example.com/product-2.jpg",
+        ],
+      };
+
+      await generateLifestyleImage({
+        product: cdnBlockedProduct,
+        prompt: "Lifestyle shot",
+        falClient,
+        fetchFn: fetchFn as unknown as typeof fetch,
+      });
+
+      expect(falClient.generateImage).toHaveBeenCalledWith(
+        expect.objectContaining({
+          imageUrl: "https://cdn.example.com/product-1.jpg",
+        }),
+      );
+    });
   });
 
   describe("BE-25: startVideoGeneration", () => {

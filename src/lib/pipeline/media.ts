@@ -327,7 +327,7 @@ async function selectSuitableSourceImage(
     }
   }
 
-  return candidates[0];
+  return candidates.find((url) => isSafeExternalUrl(url)) ?? candidates[0];
 }
 
 // BE-24: Generate lifestyle usage image from real product photo via fal.ai

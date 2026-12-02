@@ -278,15 +278,52 @@ describe("createFalMediaClient", () => {
 
     it("wraps SDK errors in FalClientError with REQUEST_FAILED", async () => {
       const sdk = createMockSdk();
-      vi.mocked(sdk.subscribe).mockRejectedValueOnce(new Error("503 upstream"));
+      vi.mocked(sdk.subscribe).mockRejectedValue(new Error("503 upstream"));
 
-      const client = createFalMediaClient({ sdk });
+      const client = createFalMediaClient({ sdk, retryDelayMs: 0 });
       await expect(
         client.generateImage({ prompt: "Valid prompt" }),
       ).rejects.toMatchObject({
         name: "FalClientError",
         code: "REQUEST_FAILED",
       });
+      expect(sdk.subscribe).toHaveBeenCalledTimes(2);
+    });
+
+    it("retries generateImage once on transient 5xx/network error and succeeds", async () => {
+      const sdk = createMockSdk();
+      const sleep = vi.fn().mockResolvedValue(undefined);
+      vi.mocked(sdk.subscribe)
+        .mockRejectedValueOnce(new Error("503 upstream"))
+        .mockResolvedValueOnce({
+          requestId: "img-retry-ok",
+          data: { images: [{ url: "https://fal.media/files/retry-ok.jpg" }] },
+        });
+
+      const client = createFalMediaClient({ sdk, sleep });
+      const result = await client.generateImage({ prompt: "Valid prompt" });
+
+      expect(result.imageUrl).toBe("https://fal.media/files/retry-ok.jpg");
+      expect(sdk.subscribe).toHaveBeenCalledTimes(2);
+      expect(sleep).toHaveBeenCalledWith(1_000);
+    });
+
+    it("does not retry generateImage on 4xx client error", async () => {
+      const sdk = createMockSdk();
+      const sleep = vi.fn().mockResolvedValue(undefined);
+      vi.mocked(sdk.subscribe).mockRejectedValueOnce(
+        Object.assign(new Error("422 Unprocessable Entity"), { status: 422 }),
+      );
+
+      const client = createFalMediaClient({ sdk, sleep });
+      await expect(
+        client.generateImage({ prompt: "Valid prompt" }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "REQUEST_FAILED",
+      });
+      expect(sdk.subscribe).toHaveBeenCalledTimes(1);
+      expect(sleep).not.toHaveBeenCalled();
     });
   });
 
@@ -369,6 +406,62 @@ describe("createFalMediaClient", () => {
           },
         },
       );
+    });
+
+    it("retries submitVideo once with 1s backoff on transient error on the same configured model", async () => {
+      const sdk = createMockSdk();
+      const sleep = vi.fn().mockResolvedValue(undefined);
+      vi.mocked(sdk.queue.submit)
+        .mockRejectedValueOnce(new Error("fetch failed"))
+        .mockResolvedValueOnce({
+          request_id: "vid-retry-ok",
+          status: "IN_QUEUE",
+        });
+
+      const client = createFalMediaClient({ sdk, sleep });
+      const result = await client.submitVideo({
+        prompt: "Smooth pan",
+        imageUrl: "https://fal.media/files/lifestyle-1.png",
+      });
+
+      expect(result).toEqual({
+        requestId: "vid-retry-ok",
+        model: DEFAULT_VIDEO_MODEL,
+        status: "pending",
+      });
+      expect(sdk.queue.submit).toHaveBeenCalledTimes(2);
+      expect(sdk.queue.submit).toHaveBeenNthCalledWith(
+        1,
+        DEFAULT_VIDEO_MODEL,
+        expect.any(Object),
+      );
+      expect(sdk.queue.submit).toHaveBeenNthCalledWith(
+        2,
+        DEFAULT_VIDEO_MODEL,
+        expect.any(Object),
+      );
+      expect(sleep).toHaveBeenCalledWith(1_000);
+    });
+
+    it("does not retry submitVideo on 4xx client error", async () => {
+      const sdk = createMockSdk();
+      const sleep = vi.fn().mockResolvedValue(undefined);
+      vi.mocked(sdk.queue.submit).mockRejectedValueOnce(
+        Object.assign(new Error("400 Bad Request"), { status: 400 }),
+      );
+
+      const client = createFalMediaClient({ sdk, sleep });
+      await expect(
+        client.submitVideo({
+          prompt: "Smooth pan",
+          imageUrl: "https://fal.media/files/lifestyle-1.png",
+        }),
+      ).rejects.toMatchObject({
+        name: "FalClientError",
+        code: "REQUEST_FAILED",
+      });
+      expect(sdk.queue.submit).toHaveBeenCalledTimes(1);
+      expect(sleep).not.toHaveBeenCalled();
     });
 
     it("rejects submitVideo with invalid duration or empty inputs", async () => {

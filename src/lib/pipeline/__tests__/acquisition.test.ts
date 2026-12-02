@@ -1188,4 +1188,263 @@ describe("SD-03..SD-15: Scrape.do acquisition optimizations", () => {
     expect(result.acquisitionMetrics?.usedShoppingProductApi).toBe(true);
     expect(result.acquisitionMetrics?.sellerCount).toBe(5);
   });
+
+  it("404 recovery: recovers glued-slug LEGO URL via numeric model code and broad '<tokens> fiyat' query", async () => {
+    const brokenUrl =
+      "https://www.example-toys.com/legoclassic-yaratici-yapim-kutusu-10698";
+    const unrelatedUrl = "https://www.other-shop.com/lego-duplo-10913";
+    const verifiedUrl =
+      "https://www.toyzzshop.com/lego-classic-yaratici-yapim-kutusu-10698";
+
+    const scrapeMock = vi
+      .fn()
+      .mockRejectedValueOnce(
+        new ScrapeDoError("Not found", "NOT_FOUND_404", {
+          status: 404,
+          url: brokenUrl,
+        }),
+      )
+      .mockResolvedValueOnce({
+        url: unrelatedUrl,
+        html: "<html><head><title>LEGO Duplo 10913</title></head><body><h1>LEGO Duplo 10913</h1></body></html>",
+        status: 200,
+      })
+      .mockResolvedValueOnce({
+        url: verifiedUrl,
+        html: "<html><head><title>LEGO Classic Yaratıcı Yapım Kutusu 10698</title></head><body><h1>LEGO Classic 10698</h1></body></html>",
+        status: 200,
+      });
+
+    const searchGoogle = vi
+      .fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([
+        { title: "LEGO Duplo 10913", url: unrelatedUrl },
+        { title: "LEGO Classic 10698", url: verifiedUrl },
+      ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogle,
+    };
+
+    const result = await fetchProductPage(brokenUrl, { scrapeClient });
+
+    expect(searchGoogle).toHaveBeenCalledTimes(2);
+    expect(searchGoogle.mock.calls[0][0]).toBe(
+      "site:www.example-toys.com legoclassic yaratici yapim kutusu 10698",
+    );
+    expect(searchGoogle.mock.calls[1][0]).toBe(
+      "legoclassic yaratici yapim kutusu 10698 fiyat",
+    );
+    expect(result.url).toBe(verifiedUrl);
+    expect(result.recoveredFrom404).toBe(true);
+  });
+
+  it("SD-03: extracts direct merchant listings from shopping_results[] item.link + extractedPrice and exits early at maxCompetitors", async () => {
+    const searchGoogleShopping = vi.fn().mockResolvedValue([
+      {
+        title: "AeroRun Pro - Self",
+        url: "https://www.google.com/shopping/product/1",
+        link: "https://shop.example.com/p/1",
+        extractedPrice: 3299,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Google Link Ignored",
+        url: "https://www.google.com/shopping/product/2",
+        link: "https://www.google.com/aclk?sa=l",
+        extractedPrice: 3100,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Seller 1",
+        url: "https://www.google.com/shopping/product/3",
+        link: "https://www.merchant1.com/aerorun-pro",
+        extractedPrice: 3199,
+        currency: "TL",
+      },
+      {
+        title: "AeroRun Pro - Seller 1 Duplicate",
+        url: "https://www.google.com/shopping/product/4",
+        link: "https://merchant1.com/aerorun-pro",
+        extractedPrice: 3199,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Seller 2",
+        url: "https://www.google.com/shopping/product/5",
+        link: "https://www.merchant2.com/aerorun-pro",
+        extractedPrice: 3250,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Seller 3",
+        url: "https://www.google.com/shopping/product/6",
+        link: "https://www.merchant3.com/aerorun-pro",
+        extractedPrice: 3300,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Seller 4",
+        url: "https://www.google.com/shopping/product/7",
+        link: "https://www.merchant4.com/aerorun-pro",
+        extractedPrice: 3350,
+        currency: "TRY",
+      },
+      {
+        title: "AeroRun Pro - Seller 5",
+        url: "https://www.google.com/shopping/product/8",
+        link: "https://www.merchant5.com/aerorun-pro",
+        extractedPrice: 3400,
+        currency: "TRY",
+      },
+    ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: vi.fn(),
+      searchGoogleShopping,
+      searchGoogle: vi.fn().mockResolvedValue([]),
+    };
+    const wiroGenerateJson = vi.fn();
+    const wiroClient = createMockWiroClient(wiroGenerateJson);
+
+    const discovery = await discoverCompetitorOffers(
+      sampleProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    expect(discovery.directOffers).toHaveLength(5);
+    expect(discovery.directOffers.map((o) => o.sourceUrl)).toEqual([
+      "https://www.merchant1.com/aerorun-pro",
+      "https://www.merchant2.com/aerorun-pro",
+      "https://www.merchant3.com/aerorun-pro",
+      "https://www.merchant4.com/aerorun-pro",
+      "https://www.merchant5.com/aerorun-pro",
+    ]);
+    expect(discovery.directOffers[0].currency).toBe("TRY");
+    expect(discovery.urls).toEqual([]);
+    expect(wiroGenerateJson).not.toHaveBeenCalled();
+  });
+
+  it("early exit: aborts discoverCompetitorOffers immediately when signal is aborted and caps HTML scrapes at 3", async () => {
+    const controller = new AbortController();
+    controller.abort();
+
+    const searchGoogleShopping = vi.fn();
+    const abortedDiscovery = await discoverCompetitorOffers(
+      sampleProduct,
+      {
+        scrapeClient: {
+          scrape: vi.fn(),
+          searchGoogleShopping,
+        },
+        wiroClient: createMockWiroClient(vi.fn()),
+      },
+      { signal: controller.signal },
+    );
+    expect(abortedDiscovery.directOffers).toEqual([]);
+    expect(abortedDiscovery.urls).toEqual([]);
+    expect(searchGoogleShopping).not.toHaveBeenCalled();
+
+    const scrapeMock = vi.fn().mockImplementation(async (url: string) => ({
+      url,
+      html: "<html><head><title>AeroRun Pro</title></head><body><h1>AeroRun Pro</h1></body></html>",
+      status: 200,
+    }));
+    const candidateUrls = [
+      "https://c1.example.com/p",
+      "https://c2.example.com/p",
+      "https://c3.example.com/p",
+      "https://c4.example.com/p",
+      "https://c5.example.com/p",
+    ];
+
+    const wiroClient = createMockWiroClient(
+      vi
+        .fn()
+        .mockResolvedValueOnce({
+          name: "AeroRun Pro",
+          brand: "Aero",
+          category: "Shoes",
+          sku: "AR-42",
+          variants: ["42"],
+          imageUrls: [],
+          specs: {},
+        })
+        .mockResolvedValueOnce({ urls: candidateUrls })
+        .mockResolvedValue({
+          isSameProduct: true,
+          variantMatch: true,
+          title: "AeroRun Pro",
+          price: 3200,
+          currency: "TRY",
+          inStock: true,
+          reviews: [],
+          questions: [],
+        }),
+    );
+
+    const result = await runAcquisition(
+      "https://shop.example.com/p/1",
+      {
+        scrapeClient: {
+          scrape: scrapeMock,
+          searchGoogleShopping: vi.fn().mockResolvedValue([]),
+          searchGoogle: vi
+            .fn()
+            .mockResolvedValue(candidateUrls.map((url) => ({ title: "AeroRun", url }))),
+        },
+        wiroClient,
+      },
+      { maxCompetitors: 5 },
+    );
+
+    // 1 main product scrape + at most 3 competitor HTML scrapes = 4 total
+    expect(scrapeMock).toHaveBeenCalledTimes(4);
+    expect(result.competitors).toHaveLength(3);
+  });
+
+  it("extractProductIdentity passes structuredData, extractedReviews, and extractedQuestions into prompt and preserves deterministic structuredData", async () => {
+    const generateJson = vi.fn().mockResolvedValue({
+      name: "AeroRun Pro",
+      brand: null,
+      category: "Running Shoes",
+      sku: null,
+      variants: ["Black / 42"],
+      imageUrls: [],
+      specs: { weight: "240g" },
+    });
+
+    const richCleaned: CleanedPage = {
+      ...sampleCleaned,
+      structuredData: {
+        price: 3299,
+        currency: "TL",
+        inStock: true,
+        brand: "Aero",
+        sku: "AR-42-BLK",
+      },
+      extractedReviews: ["Çok rahat ayakkabı"],
+      extractedQuestions: ["Su geçirmez mi?"],
+    };
+
+    const product = await extractProductIdentity(
+      richCleaned,
+      "https://shop.example.com/p/1",
+      { wiroClient: createMockWiroClient(generateJson) },
+    );
+
+    const [prompt] = generateJson.mock.calls[0];
+    expect(prompt).toContain("StructuredData:");
+    expect(prompt).toContain("3299");
+    expect(prompt).toContain("ExtractedReviews:");
+    expect(prompt).toContain("ExtractedQuestions:");
+    expect(product.brand).toBe("Aero");
+    expect(product.sku).toBe("AR-42-BLK");
+    expect(product.specs.price).toBe("3299");
+    expect(product.specs.currency).toBe("TRY");
+    expect(product.specs.inStock).toBe("true");
+  });
 });

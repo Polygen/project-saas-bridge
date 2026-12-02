@@ -6,6 +6,9 @@ const DEFAULT_MODEL = "google/gemini-3-flash";
 const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_POLL_INTERVAL_MS = 1_000;
 const MAX_POLL_ATTEMPTS = 120;
+const DEFAULT_MAX_CONCURRENCY = 3;
+const CONCURRENCY_RETRY_DELAYS_MS = [1200, 2500, 5000] as const;
+const CONCURRENCY_RETRY_JITTER_MS = 250;
 
 const TERMINAL_ERROR_STATUSES = new Set([
   "task_error",
@@ -204,6 +207,158 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
     }, ms);
     signal?.addEventListener("abort", onAbort, { once: true });
   });
+}
+
+interface SemaphoreWaiter {
+  wake: () => void;
+}
+
+let activeWiroRuns = 0;
+const wiroRunQueue: SemaphoreWaiter[] = [];
+
+function getMaxWiroConcurrency(): number {
+  const raw = process.env.WIRO_MAX_CONCURRENCY;
+  if (!raw) return DEFAULT_MAX_CONCURRENCY;
+  const parsed = Number.parseInt(raw.trim(), 10);
+  return Number.isFinite(parsed) && parsed > 0
+    ? parsed
+    : DEFAULT_MAX_CONCURRENCY;
+}
+
+function acquireWiroSlot(signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.reject(
+      new WiroError("Wiro API request aborted", "TIMEOUT", {
+        cause: signal.reason,
+      }),
+    );
+  }
+  if (activeWiroRuns < getMaxWiroConcurrency()) {
+    activeWiroRuns++;
+    return Promise.resolve();
+  }
+  return new Promise<void>((resolve, reject) => {
+    const waiter: SemaphoreWaiter = {
+      wake: () => {
+        signal?.removeEventListener("abort", onAbort);
+        activeWiroRuns++;
+        resolve();
+      },
+    };
+    const onAbort = () => {
+      const idx = wiroRunQueue.indexOf(waiter);
+      if (idx !== -1) {
+        wiroRunQueue.splice(idx, 1);
+      }
+      reject(
+        new WiroError("Wiro API request aborted", "TIMEOUT", {
+          cause: signal?.reason,
+        }),
+      );
+    };
+    wiroRunQueue.push(waiter);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+function releaseWiroSlot(): void {
+  activeWiroRuns = Math.max(0, activeWiroRuns - 1);
+  while (
+    wiroRunQueue.length > 0 &&
+    activeWiroRuns < getMaxWiroConcurrency()
+  ) {
+    const next = wiroRunQueue.shift();
+    next?.wake();
+  }
+}
+
+async function withWiroSlot<T>(
+  signal: AbortSignal | undefined,
+  fn: () => Promise<T>,
+): Promise<T> {
+  await acquireWiroSlot(signal);
+  try {
+    return await fn();
+  } finally {
+    releaseWiroSlot();
+  }
+}
+
+function isWiroConcurrencyLimitError(errors: unknown): boolean {
+  if (!errors) return false;
+  if (typeof errors === "string") {
+    return /concurrent task limit/i.test(errors);
+  }
+  if (!Array.isArray(errors)) {
+    if (typeof errors === "object") {
+      const rec = errors as Record<string, unknown>;
+      if (rec.code === 96 || rec.code === "96") return true;
+      if (
+        typeof rec.message === "string" &&
+        /concurrent task limit/i.test(rec.message)
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return errors.some((entry) => isWiroConcurrencyLimitError(entry));
+}
+
+async function postWiroRunWithRetry<
+  T extends { result?: boolean; errors?: unknown[] },
+>(
+  fetchFn: typeof fetch,
+  url: string,
+  apiKey: string,
+  apiSecret: string,
+  body: string,
+  timeoutMs: number,
+  deadline: number,
+  signal?: AbortSignal,
+): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 0) {
+      throw new WiroError(
+        `Wiro API request timed out after ${timeoutMs}ms`,
+        "TIMEOUT",
+      );
+    }
+
+    const data = await fetchJsonWithTimeout<T>(
+      fetchFn,
+      url,
+      {
+        method: "POST",
+        headers: createWiroAuthHeaders(apiKey, apiSecret),
+        body,
+      },
+      remainingMs,
+      signal,
+    );
+
+    if (
+      data.result === false &&
+      isWiroConcurrencyLimitError(data.errors) &&
+      attempt < CONCURRENCY_RETRY_DELAYS_MS.length
+    ) {
+      const baseDelay = CONCURRENCY_RETRY_DELAYS_MS[attempt];
+      const jitter = Math.floor(Math.random() * CONCURRENCY_RETRY_JITTER_MS);
+      const delayMs = baseDelay + jitter;
+      const msLeft = deadline - Date.now();
+      if (msLeft <= 0) {
+        throw new WiroError(
+          `Wiro API request timed out after ${timeoutMs}ms`,
+          "TIMEOUT",
+        );
+      }
+      await sleep(Math.min(delayMs, msLeft), signal);
+      continue;
+    }
+
+    return data;
+  }
 }
 
 function stripJsonCodeFence(raw: string): string {
@@ -457,7 +612,6 @@ export function createWiroClient(
     const { apiKey, apiSecret } = resolveCredentials();
     const model = options.model ?? defaultModel;
     const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
-    const deadline = Date.now() + timeoutMs;
 
     const isGeminiModel = model.startsWith("google/gemini");
     const effectivePrompt =
@@ -479,94 +633,97 @@ export function createWiroClient(
     };
 
     const runUrl = `${baseUrl}/v1/Run/${model}`;
-    const runData = await fetchJsonWithTimeout<WiroRunResponse>(
-      fetchFn,
-      runUrl,
-      {
-        method: "POST",
-        headers: createWiroAuthHeaders(apiKey, apiSecret),
-        body: JSON.stringify(payload),
-      },
-      timeoutMs,
-      options.signal,
-    );
 
-    if (runData.result === false) {
-      throw new WiroError(
-        `Wiro run rejected: ${JSON.stringify(runData.errors ?? [])}`,
-        "TASK_FAILED",
-      );
-    }
-
-    if (typeof runData.output === "string") {
-      return runData.output.trim();
-    }
-    if (typeof runData.text === "string") {
-      return runData.text.trim();
-    }
-
-    const taskToken = runData.socketaccesstoken;
-    if (!taskToken) {
-      throw new WiroError(
-        "Wiro run response did not include output or socketaccesstoken",
-        "TASK_FAILED",
-      );
-    }
-
-    const detailUrl = `${baseUrl}/v1/Task/Detail`;
-    for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
-      const remainingMs = deadline - Date.now();
-      if (remainingMs <= 0) {
-        throw new WiroError(
-          `Wiro task timed out after ${timeoutMs}ms`,
-          "TIMEOUT",
-        );
-      }
-
-      const detail = await fetchJsonWithTimeout<WiroTaskDetailResponse>(
+    return withWiroSlot(options.signal, async () => {
+      const deadline = Date.now() + timeoutMs;
+      const runData = await postWiroRunWithRetry<WiroRunResponse>(
         fetchFn,
-        detailUrl,
-        {
-          method: "POST",
-          headers: createWiroAuthHeaders(apiKey, apiSecret),
-          body: JSON.stringify({ tasktoken: taskToken }),
-        },
-        remainingMs,
+        runUrl,
+        apiKey,
+        apiSecret,
+        JSON.stringify(payload),
+        timeoutMs,
+        deadline,
         options.signal,
       );
 
-      const task = detail.tasklist?.[0];
-      if (!task) {
-        await sleep(pollIntervalMs, options.signal);
-        continue;
-      }
-
-      const status = task.status ?? "";
-      if (TERMINAL_ERROR_STATUSES.has(status)) {
+      if (runData.result === false) {
         throw new WiroError(
-          task.debugerror || `Wiro task failed with status ${status}`,
+          `Wiro run rejected: ${JSON.stringify(runData.errors ?? [])}`,
           "TASK_FAILED",
         );
       }
 
-      if (status === "task_postprocess_end") {
-        if (task.pexit !== undefined && String(task.pexit) !== "0") {
+      if (typeof runData.output === "string") {
+        return runData.output.trim();
+      }
+      if (typeof runData.text === "string") {
+        return runData.text.trim();
+      }
+
+      const taskToken = runData.socketaccesstoken;
+      if (!taskToken) {
+        throw new WiroError(
+          "Wiro run response did not include output or socketaccesstoken",
+          "TASK_FAILED",
+        );
+      }
+
+      const detailUrl = `${baseUrl}/v1/Task/Detail`;
+      for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 0) {
           throw new WiroError(
-            task.debugerror ||
-              `Wiro task exited with non-zero code ${task.pexit}`,
+            `Wiro task timed out after ${timeoutMs}ms`,
+            "TIMEOUT",
+          );
+        }
+
+        const detail = await fetchJsonWithTimeout<WiroTaskDetailResponse>(
+          fetchFn,
+          detailUrl,
+          {
+            method: "POST",
+            headers: createWiroAuthHeaders(apiKey, apiSecret),
+            body: JSON.stringify({ tasktoken: taskToken }),
+          },
+          remainingMs,
+          options.signal,
+        );
+
+        const task = detail.tasklist?.[0];
+        if (!task) {
+          await sleep(pollIntervalMs, options.signal);
+          continue;
+        }
+
+        const status = task.status ?? "";
+        if (TERMINAL_ERROR_STATUSES.has(status)) {
+          throw new WiroError(
+            task.debugerror || `Wiro task failed with status ${status}`,
             "TASK_FAILED",
           );
         }
-        return extractTextFromTask(task);
+
+        if (status === "task_postprocess_end") {
+          if (task.pexit !== undefined && String(task.pexit) !== "0") {
+            throw new WiroError(
+              task.debugerror ||
+                `Wiro task exited with non-zero code ${task.pexit}`,
+              "TASK_FAILED",
+            );
+          }
+          return extractTextFromTask(task);
+        }
+
+        await sleep(pollIntervalMs, options.signal);
       }
 
-      await sleep(pollIntervalMs, options.signal);
-    }
-
-    throw new WiroError(
-      `Wiro task exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
-      "TIMEOUT",
-    );
+      throw new WiroError(
+        `Wiro task exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
+        "TIMEOUT",
+      );
+    });
   }
 
   async function runWorkflow(
@@ -576,89 +733,90 @@ export function createWiroClient(
   ): Promise<Record<string, unknown>> {
     const { apiKey, apiSecret } = resolveCredentials();
     const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
-    const deadline = Date.now() + timeoutMs;
-
     const runUrl = `${baseUrl}/v1/Workflow/Run`;
-    const runData = await fetchJsonWithTimeout<WiroWorkflowRunResponse>(
-      fetchFn,
-      runUrl,
-      {
-        method: "POST",
-        headers: createWiroAuthHeaders(apiKey, apiSecret),
-        body: JSON.stringify({ slug, input: inputs }),
-      },
-      timeoutMs,
-      options.signal,
-    );
 
-    if (runData.result === false || !runData.workflowtoken) {
-      throw new WiroError(
-        `Wiro workflow run rejected: ${JSON.stringify(runData.errors ?? [])}`,
-        "TASK_FAILED",
-      );
-    }
-
-    const detailUrl = `${baseUrl}/v1/Workflow/RunDetail`;
-    for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
-      const remainingMs = deadline - Date.now();
-      if (remainingMs <= 0) {
-        throw new WiroError(
-          `Wiro workflow timed out after ${timeoutMs}ms`,
-          "TIMEOUT",
-        );
-      }
-
-      const detail = await fetchJsonWithTimeout<WiroWorkflowRunDetailResponse>(
+    return withWiroSlot(options.signal, async () => {
+      const deadline = Date.now() + timeoutMs;
+      const runData = await postWiroRunWithRetry<WiroWorkflowRunResponse>(
         fetchFn,
-        detailUrl,
-        {
-          method: "POST",
-          headers: createWiroAuthHeaders(apiKey, apiSecret),
-          body: JSON.stringify({ workflowtoken: runData.workflowtoken }),
-        },
-        remainingMs,
+        runUrl,
+        apiKey,
+        apiSecret,
+        JSON.stringify({ slug, input: inputs }),
+        timeoutMs,
+        deadline,
         options.signal,
       );
 
-      if (detail.result === false) {
+      if (runData.result === false || !runData.workflowtoken) {
         throw new WiroError(
-          `Wiro workflow detail failed: ${JSON.stringify(detail.errors ?? [])}`,
+          `Wiro workflow run rejected: ${JSON.stringify(runData.errors ?? [])}`,
           "TASK_FAILED",
         );
       }
 
-      const status = (detail.workflowrun?.status ?? "").toLowerCase();
-      const failedCount = detail.workflowrun?.failedNodeCount ?? 0;
-
-      if (WORKFLOW_ERROR_STATUSES.has(status)) {
-        const failedNode = (detail.workflowrunnodes ?? []).find((n) => n.error);
-        throw new WiroError(
-          failedNode?.error || `Wiro workflow failed with status ${status}`,
-          "TASK_FAILED",
-        );
-      }
-
-      if (status === "completed") {
-        if (failedCount > 0) {
-          const failedNode = (detail.workflowrunnodes ?? []).find(
-            (n) => n.error,
-          );
+      const detailUrl = `${baseUrl}/v1/Workflow/RunDetail`;
+      for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt++) {
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 0) {
           throw new WiroError(
-            failedNode?.error ||
-              `Wiro workflow completed with ${failedCount} failed node(s)`,
+            `Wiro workflow timed out after ${timeoutMs}ms`,
+            "TIMEOUT",
+          );
+        }
+
+        const detail = await fetchJsonWithTimeout<WiroWorkflowRunDetailResponse>(
+          fetchFn,
+          detailUrl,
+          {
+            method: "POST",
+            headers: createWiroAuthHeaders(apiKey, apiSecret),
+            body: JSON.stringify({ workflowtoken: runData.workflowtoken }),
+          },
+          remainingMs,
+          options.signal,
+        );
+
+        if (detail.result === false) {
+          throw new WiroError(
+            `Wiro workflow detail failed: ${JSON.stringify(detail.errors ?? [])}`,
             "TASK_FAILED",
           );
         }
-        return extractWorkflowOutputs(detail);
+
+        const status = (detail.workflowrun?.status ?? "").toLowerCase();
+        const failedCount = detail.workflowrun?.failedNodeCount ?? 0;
+
+        if (WORKFLOW_ERROR_STATUSES.has(status)) {
+          const failedNode = (detail.workflowrunnodes ?? []).find((n) => n.error);
+          throw new WiroError(
+            failedNode?.error || `Wiro workflow failed with status ${status}`,
+            "TASK_FAILED",
+          );
+        }
+
+        if (status === "completed") {
+          if (failedCount > 0) {
+            const failedNode = (detail.workflowrunnodes ?? []).find(
+              (n) => n.error,
+            );
+            throw new WiroError(
+              failedNode?.error ||
+                `Wiro workflow completed with ${failedCount} failed node(s)`,
+              "TASK_FAILED",
+            );
+          }
+          return extractWorkflowOutputs(detail);
+        }
+
+        await sleep(pollIntervalMs, options.signal);
       }
 
-      await sleep(pollIntervalMs, options.signal);
-    }
-
-    throw new WiroError(
-      `Wiro workflow exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
-      "TIMEOUT",
-    );
+      throw new WiroError(
+        `Wiro workflow exceeded maximum poll attempts (${MAX_POLL_ATTEMPTS})`,
+        "TIMEOUT",
+      );
+    });
   }
 
   async function generateJson<T>(

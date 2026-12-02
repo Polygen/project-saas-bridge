@@ -58,6 +58,8 @@ export interface FalMediaClientOptions {
   sdk?: FalSdkLike;
   imageModel?: string;
   videoModel?: string;
+  retryDelayMs?: number;
+  sleep?: (ms: number) => Promise<void>;
 }
 
 export interface FalImageGenerationInput {
@@ -247,6 +249,51 @@ function buildImageInput(
   return input;
 }
 
+const DEFAULT_RETRY_DELAY_MS = 1_000;
+
+const defaultSleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+function getHttpStatus(error: unknown): number | undefined {
+  if (isRecord(error)) {
+    const status = error.status ?? error.statusCode;
+    if (typeof status === "number" && Number.isFinite(status)) {
+      return status;
+    }
+  }
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  const match = message.match(/\b([45]\d{2})\b/);
+  return match ? Number(match[1]) : undefined;
+}
+
+function isTransientFalError(error: unknown): boolean {
+  const status = getHttpStatus(error);
+  if (status !== undefined) {
+    return status >= 500 || status === 429 || status === 408;
+  }
+  return true;
+}
+
+async function withTransientRetry<T>(
+  fn: () => Promise<T>,
+  delayMs: number,
+  sleep: (ms: number) => Promise<void>,
+): Promise<T> {
+  try {
+    return await fn();
+  } catch (error) {
+    if (!isTransientFalError(error)) {
+      throw error;
+    }
+    if (delayMs > 0) {
+      await sleep(delayMs);
+    }
+    return fn();
+  }
+}
+
 export function createFalMediaClient(
   options: FalMediaClientOptions = {},
 ): FalMediaClient {
@@ -258,6 +305,8 @@ export function createFalMediaClient(
     options.videoModel?.trim() ||
     process.env.FAL_VIDEO_MODEL?.trim() ||
     DEFAULT_VIDEO_MODEL;
+  const retryDelayMs = options.retryDelayMs ?? DEFAULT_RETRY_DELAY_MS;
+  const sleep = options.sleep ?? defaultSleep;
 
   let sdk: FalSdkLike;
   if (options.sdk) {
@@ -291,10 +340,15 @@ export function createFalMediaClient(
 
       let response: { data: unknown; requestId: string };
       try {
-        response = await sdk.subscribe(model, {
-          input,
-          timeout: params.timeoutMs,
-        });
+        response = await withTransientRetry(
+          () =>
+            sdk.subscribe(model, {
+              input,
+              timeout: params.timeoutMs,
+            }),
+          retryDelayMs,
+          sleep,
+        );
       } catch (error) {
         throw new FalClientError(
           `fal.ai image generation failed: ${error instanceof Error ? error.message : String(error)}`,
@@ -342,10 +396,15 @@ export function createFalMediaClient(
       const input = buildVideoInput(model, prompt, imageUrl, duration);
       let queued: { request_id: string; status: string };
       try {
-        queued = await sdk.queue.submit(model, {
-          input,
-          ...(params.webhookUrl ? { webhookUrl: params.webhookUrl } : {}),
-        });
+        queued = await withTransientRetry(
+          () =>
+            sdk.queue.submit(model, {
+              input,
+              ...(params.webhookUrl ? { webhookUrl: params.webhookUrl } : {}),
+            }),
+          retryDelayMs,
+          sleep,
+        );
       } catch (error) {
         throw new FalClientError(
           `fal.ai video submit failed: ${error instanceof Error ? error.message : String(error)}`,

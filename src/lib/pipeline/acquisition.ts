@@ -28,6 +28,7 @@ import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 
 const DEFAULT_MAX_COMPETITORS = 5;
 const MIN_VERIFIED_SELLERS = 2;
+const MAX_COMPETITOR_HTML_SCRAPES = 3;
 const ACQUISITION_DEADLINE_MS = 26_000;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_ANALYZE_CONCURRENCY = 4;
@@ -296,13 +297,13 @@ function extractSlugTokensFromPathname(pathname: string): string {
     .map((s) => s.trim())
     .filter(Boolean)
     .filter((s) => !/^(?:p|dp|gp|product|urun|u|_|r-p\d+)$/i.test(s))
-    .filter((s) => !/^\d+$/.test(s));
+    .filter((s) => !/^\d+$/.test(s) || /^\d{4,6}$/.test(s));
 
   return segments
     .join(" ")
     .replace(/[-_]+/g, " ")
     .replace(/\b(?:p|pm|r)\s+\d+\b/gi, " ")
-    .replace(/\b\d{6,}\b/g, " ")
+    .replace(/\b\d{7,}\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -495,7 +496,29 @@ function doesPageMatchSlugTokens(
 ): boolean {
   if (meaningfulTokens.length === 0) return true;
   const haystack = normalizeForTokenMatch(`${cleaned.title} ${cleaned.text}`);
-  return meaningfulTokens.some((tok) => haystack.includes(tok));
+  const haystackCompact = haystack.replace(/\s+/g, "");
+
+  const distinctiveTokens = meaningfulTokens.filter((tok) => /\d/.test(tok));
+  if (
+    distinctiveTokens.some(
+      (tok) => haystack.includes(tok) || haystackCompact.includes(tok),
+    )
+  ) {
+    return true;
+  }
+
+  let matchedSlugCount = 0;
+  for (const tok of meaningfulTokens) {
+    if (
+      haystack.includes(tok) ||
+      (tok.length >= 8 && haystackCompact.includes(tok))
+    ) {
+      matchedSlugCount += 1;
+    }
+  }
+
+  const requiredMatches = meaningfulTokens.length >= 2 ? 2 : 1;
+  return matchedSlugCount >= requiredMatches;
 }
 
 async function recoverCanonicalUrlsOn404(
@@ -533,10 +556,9 @@ async function recoverCanonicalUrlsOn404(
     }
 
     if (candidates.length === 0) {
-      const hostBrand = targetHost.split(".")[0] ?? "";
-      const broadQuery = hostBrand
-        ? `${hostBrand} ${slugTokens}`
-        : slugTokens;
+      const broadQuery = /\bfiyat\b/i.test(slugTokens)
+        ? slugTokens
+        : `${slugTokens} fiyat`;
       const broadResults = await scrapeClient.searchGoogle(broadQuery, {
         signal,
       });
@@ -570,13 +592,27 @@ function getWiroClient(deps?: AcquisitionDeps): WiroClient {
 }
 
 function formatCleanedPageForPrompt(cleaned: CleanedPage): string {
-  return [
+  const sections = [
     `Title: ${cleaned.title}`,
     `Meta: ${cleaned.metaDescription}`,
     `Headings: ${cleaned.headings.join(" | ")}`,
     `Images: ${cleaned.imageUrls.slice(0, 10).join(", ")}`,
-    `Content:\n${cleaned.text}`,
-  ].join("\n");
+  ];
+  if (cleaned.structuredData && Object.keys(cleaned.structuredData).length > 0) {
+    sections.push(`StructuredData: ${JSON.stringify(cleaned.structuredData)}`);
+  }
+  if (cleaned.extractedReviews && cleaned.extractedReviews.length > 0) {
+    sections.push(
+      `ExtractedReviews: ${JSON.stringify(cleaned.extractedReviews.slice(0, 10))}`,
+    );
+  }
+  if (cleaned.extractedQuestions && cleaned.extractedQuestions.length > 0) {
+    sections.push(
+      `ExtractedQuestions: ${JSON.stringify(cleaned.extractedQuestions.slice(0, 10))}`,
+    );
+  }
+  sections.push(`Content:\n${cleaned.text}`);
+  return sections.join("\n");
 }
 
 // BE-09: Live product page fetch using Scrape.do client (validated via url-guard)
@@ -737,8 +773,25 @@ export async function extractProductIdentity(
     new Set([...extracted.imageUrls, ...cleaned.imageUrls]),
   ).filter((url) => isSafeExternalUrl(url));
 
+  const sd = cleaned.structuredData;
+  const mergedSpecs: Record<string, string> = { ...extracted.specs };
+  if (sd) {
+    if (typeof sd.price === "number" && Number.isFinite(sd.price)) {
+      mergedSpecs.price = String(sd.price);
+    }
+    if (sd.currency) {
+      mergedSpecs.currency = normalizeCurrencyCode(sd.currency);
+    }
+    if (typeof sd.inStock === "boolean") {
+      mergedSpecs.inStock = String(sd.inStock);
+    }
+  }
+
   return productIdentitySchema.parse({
     ...extracted,
+    brand: extracted.brand || sd?.brand || null,
+    sku: extracted.sku || sd?.sku || null,
+    specs: mergedSpecs,
     imageUrls: mergedImages,
     sourceUrl: safeUrl,
   });
@@ -853,6 +906,14 @@ export async function discoverCompetitorOffers(
   const directOffers: CompetitorListing[] = [];
   let usedShoppingProductApi = false;
 
+  if (options?.signal?.aborted || maxCompetitors <= 0) {
+    return {
+      urls: [],
+      directOffers,
+      usedShoppingProductApi,
+    };
+  }
+
   const scrapeClient = resolveOptionalScrapeClient(deps);
   if (scrapeClient) {
     const query = options?.queryOverride ?? buildCompetitorSearchQuery(product);
@@ -888,7 +949,8 @@ export async function discoverCompetitorOffers(
         );
         if (
           topCatalogItem &&
-          typeof scrapeClient.getGoogleShoppingProduct === "function"
+          typeof scrapeClient.getGoogleShoppingProduct === "function" &&
+          !options?.signal?.aborted
         ) {
           try {
             const shoppingProduct =
@@ -939,6 +1001,46 @@ export async function discoverCompetitorOffers(
             // Fall back to regular search URLs if Shopping Product API fails
           }
         }
+
+        // Also extract direct merchant listings from shopping_results[] when item.link is a safe external non-Google URL with valid extractedPrice
+        for (const item of shoppingItems) {
+          if (directOffers.length >= maxCompetitors) break;
+          if (!item.link) continue;
+          const unwrappedLink = unwrapGoogleRedirectUrl(item.link);
+          if (!isSafeExternalUrl(unwrappedLink)) continue;
+          const parsed = new URL(unwrappedLink);
+          if (isIgnoredSearchDomain(parsed.hostname)) continue;
+
+          const price =
+            typeof item.extractedPrice === "number" &&
+            Number.isFinite(item.extractedPrice) &&
+            item.extractedPrice > 0
+              ? item.extractedPrice
+              : null;
+          if (price === null) continue;
+
+          const normalizedUrl = parsed.toString();
+          const key = canonicalSellerKey(normalizedUrl);
+          if (seenCanonical.has(key)) continue;
+
+          seenCanonical.add(key);
+          directOffers.push(
+            competitorListingSchema.parse({
+              sourceUrl: normalizedUrl,
+              title:
+                item.title?.trim() ||
+                (item.merchant
+                  ? `${product.name} - ${item.merchant}`
+                  : product.name),
+              price,
+              currency: normalizeCurrencyCode(item.currency, "TRY"),
+              inStock: true,
+              variantMatch: true,
+              reviews: [],
+              questions: [],
+            }),
+          );
+        }
       }
 
       if (searchOutcome.status === "fulfilled") {
@@ -952,7 +1054,11 @@ export async function discoverCompetitorOffers(
       );
     }
 
-    if (candidateUrls.length === 0 && directOffers.length === 0) {
+    if (
+      candidateUrls.length === 0 &&
+      directOffers.length === 0 &&
+      !options?.signal?.aborted
+    ) {
       try {
         const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
         const searchResult = await scrapeClient.scrape(searchUrl, {
@@ -967,7 +1073,11 @@ export async function discoverCompetitorOffers(
       }
     }
 
-    if (candidateUrls.length === 0 && directOffers.length === 0) {
+    if (
+      candidateUrls.length === 0 &&
+      directOffers.length === 0 &&
+      !options?.signal?.aborted
+    ) {
       try {
         const braveQuery = buildBraveFallbackQuery(product);
         const braveUrl = `https://search.brave.com/search?q=${encodeURIComponent(braveQuery)}`;
@@ -984,15 +1094,19 @@ export async function discoverCompetitorOffers(
     }
   }
 
-  if (candidateUrls.length === 0) {
+  if (
+    directOffers.length >= maxCompetitors ||
+    options?.signal?.aborted ||
+    candidateUrls.length === 0
+  ) {
     return {
       urls: [],
-      directOffers,
+      directOffers: directOffers.slice(0, maxCompetitors),
       usedShoppingProductApi,
     };
   }
 
-  const remainingNeeded = Math.max(1, maxCompetitors - directOffers.length);
+  const remainingNeeded = maxCompetitors - directOffers.length;
   const candidateSet = new Set(candidateUrls);
 
   const productPayload = JSON.stringify({
@@ -1149,7 +1263,8 @@ export async function matchCompetitorVariant(
 
   const prompt = [
     "Determine whether the competitor page below lists the same base product model as the target product, and whether the exact variant (size, color, capacity, edition) matches.",
-    "Set isSameProduct=true if it is the same product model even when color or edition differs; set variantMatch=false in that case.",
+    "Set isSameProduct=false if the competitor page is a different model, a different numeric model/set code, or an accessory, case, cable, spare part, or unrelated bundle.",
+    "Set isSameProduct=true only if it is the same base product model; set variantMatch=false if the exact variant (size, color, capacity, edition) differs or cannot be confirmed.",
     'Return JSON with keys: "isSameProduct" (boolean), "variantMatch" (boolean), "reason" (optional string).',
     `Target Product: ${JSON.stringify({
       name: product.name,
@@ -1202,7 +1317,8 @@ export async function analyzeCompetitorPage(
 
   const prompt = [
     "Determine whether the competitor page below lists the same base product model as the target product, whether the exact variant (size, color, capacity, edition) matches, and extract structured listing data.",
-    "Set isSameProduct=true if it is the same product model even when color or edition differs; set variantMatch=false in that case.",
+    "Set isSameProduct=false if the competitor page is a different model, a different numeric model/set code, or an accessory, case, cable, spare part, or unrelated bundle.",
+    "Set isSameProduct=true only if it is the same base product model; set variantMatch=false if the exact variant (size, color, capacity, edition) differs or cannot be confirmed.",
     'Return JSON with keys: "isSameProduct" (boolean), "variantMatch" (boolean), "title" (string), "price" (number|null), "currency" (string, e.g. "TRY" or "USD"), "inStock" (boolean), "reviews" (string[]), "questions" (string[]).',
     `Target Product: ${JSON.stringify({
       name: product.name,
@@ -1281,7 +1397,19 @@ async function scrapeAndAnalyzeCompetitors(
   maxCompetitors: number,
   startTime: number,
 ): Promise<void> {
-  if (urls.length === 0 || competitors.length >= maxCompetitors) return;
+  if (
+    urls.length === 0 ||
+    competitors.length >= maxCompetitors ||
+    options?.signal?.aborted
+  ) {
+    return;
+  }
+
+  const maxToScrape = Math.min(
+    MAX_COMPETITOR_HTML_SCRAPES,
+    maxCompetitors - competitors.length,
+  );
+  const cappedUrls = urls.slice(0, maxToScrape);
 
   const concurrency = Math.max(1, options?.concurrency ?? DEFAULT_CONCURRENCY);
   const analyzeConcurrency = Math.min(
@@ -1289,12 +1417,12 @@ async function scrapeAndAnalyzeCompetitors(
     Math.max(1, options?.concurrency ?? DEFAULT_ANALYZE_CONCURRENCY),
   );
 
-  for (let i = 0; i < urls.length; i += concurrency) {
+  for (let i = 0; i < cappedUrls.length; i += concurrency) {
     if (competitors.length >= maxCompetitors) break;
     if (options?.signal?.aborted) break;
     if (Date.now() - startTime >= ACQUISITION_DEADLINE_MS) break;
 
-    const batchUrls = urls.slice(i, i + concurrency);
+    const batchUrls = cappedUrls.slice(i, i + concurrency);
     const { pages, failures } = await scrapeCompetitors(batchUrls, deps, {
       concurrency,
       scrapeOptions: options?.scrapeOptions,

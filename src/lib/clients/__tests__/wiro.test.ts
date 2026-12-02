@@ -531,4 +531,324 @@ describe("Wiro client", () => {
       code: "TASK_FAILED",
     });
   });
+
+  describe("concurrency semaphore and code:96 retry/backoff", () => {
+    const flushMicrotasks = async () => {
+      for (let i = 0; i < 10; i++) {
+        await Promise.resolve();
+      }
+    };
+
+    it("queues concurrent runs process-wide according to WIRO_MAX_CONCURRENCY", async () => {
+      const prevMax = process.env.WIRO_MAX_CONCURRENCY;
+      process.env.WIRO_MAX_CONCURRENCY = "2";
+
+      let inFlight = 0;
+      let maxObservedInFlight = 0;
+      const resolvers: Array<() => void> = [];
+
+      const fetchFn = vi.fn().mockImplementation((url: string) => {
+        if (url.endsWith("/Workflow/RunDetail")) {
+          return Promise.resolve(
+            new Response(
+              JSON.stringify({
+                result: true,
+                workflowrun: {
+                  status: "completed",
+                  failedNodeCount: 0,
+                  contents: { output: {} },
+                },
+                workflowrunnodes: [],
+              }),
+              { status: 200 },
+            ),
+          );
+        }
+        return new Promise<Response>((resolve) => {
+          inFlight++;
+          maxObservedInFlight = Math.max(maxObservedInFlight, inFlight);
+          resolvers.push(() => {
+            inFlight--;
+            const body = url.endsWith("/Workflow/Run")
+              ? { result: true, workflowtoken: "wf-tok" }
+              : { result: true, output: "ok" };
+            resolve(new Response(JSON.stringify(body), { status: 200 }));
+          });
+        });
+      });
+
+      try {
+        // Two separate client instances share the process-wide semaphore
+        const clientA = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn,
+        });
+        const clientB = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn,
+        });
+
+        const p1 = clientA.generateText("1");
+        const p2 = clientB.generateText("2");
+        const p3 = clientA.runWorkflow("wf-1", {});
+        const p4 = clientB.generateText("4");
+
+        // Wait for the first 2 slots to enter fetchFn
+        await flushMicrotasks();
+
+        expect(maxObservedInFlight).toBe(2);
+        expect(fetchFn).toHaveBeenCalledTimes(2);
+
+        // Complete first two; remaining two should enter
+        resolvers.shift()?.();
+        resolvers.shift()?.();
+        await flushMicrotasks();
+
+        expect(maxObservedInFlight).toBe(2);
+        expect(fetchFn).toHaveBeenCalledTimes(4);
+
+        resolvers.shift()?.();
+        resolvers.shift()?.();
+
+        await expect(Promise.all([p1, p2, p3, p4])).resolves.toHaveLength(4);
+      } finally {
+        if (prevMax === undefined) {
+          delete process.env.WIRO_MAX_CONCURRENCY;
+        } else {
+          process.env.WIRO_MAX_CONCURRENCY = prevMax;
+        }
+      }
+    });
+
+    it("releases semaphore slot on failure and aborts queued requests via AbortSignal", async () => {
+      const prevMax = process.env.WIRO_MAX_CONCURRENCY;
+      process.env.WIRO_MAX_CONCURRENCY = "1";
+
+      let rejectFirst!: (err: Error) => void;
+      const fetchFn = vi
+        .fn()
+        .mockImplementationOnce(
+          () =>
+            new Promise<Response>((_resolve, reject) => {
+              rejectFirst = reject;
+            }),
+        )
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ result: true, output: "recovered" }), {
+            status: 200,
+          }),
+        );
+
+      try {
+        const client = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn,
+        });
+
+        const ac = new AbortController();
+        const p1 = client.generateText("first");
+        const p2 = client.generateText("aborted-in-queue", {
+          signal: ac.signal,
+        });
+        const p3 = client.generateText("third");
+
+        await flushMicrotasks();
+        expect(fetchFn).toHaveBeenCalledTimes(1);
+
+        // Abort p2 while it is still waiting in the semaphore queue
+        ac.abort();
+        await expect(p2).rejects.toMatchObject({
+          name: "WiroError",
+          code: "TIMEOUT",
+        });
+
+        // Fail p1; slot must be released so p3 runs and succeeds
+        rejectFirst(new Error("boom"));
+        await expect(p1).rejects.toMatchObject({
+          name: "WiroError",
+          code: "NETWORK_ERROR",
+        });
+        await expect(p3).resolves.toBe("recovered");
+        expect(fetchFn).toHaveBeenCalledTimes(2);
+      } finally {
+        if (prevMax === undefined) {
+          delete process.env.WIRO_MAX_CONCURRENCY;
+        } else {
+          process.env.WIRO_MAX_CONCURRENCY = prevMax;
+        }
+      }
+    });
+
+    it("retries code:96 errors on /v1/Run/* with exponential backoff and succeeds", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchFn = vi
+          .fn()
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                result: false,
+                errors: [{ code: 96, message: "Concurrent task limit" }],
+              }),
+              { status: 200 },
+            ),
+          )
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                result: false,
+                errors: [{ code: 96, message: "Concurrent task limit" }],
+              }),
+              { status: 200 },
+            ),
+          )
+          .mockResolvedValueOnce(
+            new Response(JSON.stringify({ result: true, output: "ok-retry" }), {
+              status: 200,
+            }),
+          );
+
+        const client = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn,
+        });
+
+        const promise = client.generateText("retry me");
+        await vi.advanceTimersByTimeAsync(1500);
+        expect(fetchFn).toHaveBeenCalledTimes(2);
+
+        await vi.advanceTimersByTimeAsync(3000);
+        expect(fetchFn).toHaveBeenCalledTimes(3);
+
+        await expect(promise).resolves.toBe("ok-retry");
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("exhausts 3 retries on persistent code:96 errors and throws TASK_FAILED", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchFn = vi.fn().mockImplementation(() =>
+          Promise.resolve(
+            new Response(
+              JSON.stringify({
+                result: false,
+                errors: [{ code: 96, message: "Concurrent task limit reached" }],
+              }),
+              { status: 200 },
+            ),
+          ),
+        );
+
+        const client = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn,
+        });
+
+        const promise = client.generateText("always-96");
+        const assertion = expect(promise).rejects.toMatchObject({
+          name: "WiroError",
+          code: "TASK_FAILED",
+        });
+
+        // 1 initial + 3 retries = 4 calls total (1200 + 2500 + 5000 + jitter)
+        await vi.advanceTimersByTimeAsync(10_000);
+        await assertion;
+        expect(fetchFn).toHaveBeenCalledTimes(4);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("retries concurrent task limit message on /v1/Workflow/Run and respects AbortSignal during backoff", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchFn = vi
+          .fn()
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                result: false,
+                errors: ["You reached concurrent task limit for this account"],
+              }),
+              { status: 200 },
+            ),
+          )
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                result: true,
+                workflowtoken: "wf-tok-retry",
+              }),
+              { status: 200 },
+            ),
+          )
+          .mockResolvedValueOnce(
+            new Response(
+              JSON.stringify({
+                result: true,
+                workflowrun: {
+                  status: "completed",
+                  failedNodeCount: 0,
+                  contents: { output: {} },
+                },
+                workflowrunnodes: [],
+              }),
+              { status: 200 },
+            ),
+          );
+
+        const client = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          pollIntervalMs: 0,
+          fetchFn,
+        });
+
+        const wfPromise = client.runWorkflow("wf-slug", { a: 1 });
+        await vi.advanceTimersByTimeAsync(1500);
+        await expect(wfPromise).resolves.toEqual({});
+        expect(fetchFn).toHaveBeenCalledTimes(3);
+
+        // Now test AbortSignal during backoff sleep
+        const abortFetch = vi.fn().mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({
+              result: false,
+              errors: [{ code: 96, message: "Concurrent task limit" }],
+            }),
+            { status: 200 },
+          ),
+        );
+        const abortClient = createWiroClient({
+          apiKey: "k",
+          apiSecret: "s",
+          fetchFn: abortFetch,
+        });
+        const ac = new AbortController();
+        const abortedPromise = abortClient.runWorkflow(
+          "wf-slug",
+          {},
+          { signal: ac.signal },
+        );
+        const abortedAssertion = expect(abortedPromise).rejects.toMatchObject({
+          name: "WiroError",
+          code: "TIMEOUT",
+        });
+
+        await flushMicrotasks();
+        ac.abort();
+        await abortedAssertion;
+        expect(abortFetch).toHaveBeenCalledTimes(1);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+  });
 });
