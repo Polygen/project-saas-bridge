@@ -3,6 +3,7 @@ import { ScrapeDoError, type ScrapeDoClient } from "@/lib/clients/scrape-do";
 import type { WiroClient } from "@/lib/clients/wiro";
 import {
   analyzeCompetitorPage,
+  discoverCompetitorOffers,
   extractProductIdentity,
   fetchProductPage,
   identifyCompetitorUrls,
@@ -774,5 +775,417 @@ describe("runAcquisition end-to-end", () => {
       controller.signal,
     );
     expect(searchGoogle.mock.calls[0][1]?.signal).toBe(controller.signal);
+  });
+});
+
+describe("SD-03..SD-15: Scrape.do acquisition optimizations", () => {
+  it("SD-10: uses scrapeAmazonProduct fast path for Amazon URLs with KVKK redaction and skips HTML scrape", async () => {
+    const scrapeMock = vi.fn();
+    const scrapeAmazonProduct = vi.fn().mockResolvedValue({
+      title: "Logitech MX Master 3S",
+      brand: "Logitech",
+      price: "4.299,00 TL",
+      currency: "TL",
+      inStock: true,
+      images: ["https://m.media-amazon.com/images/I/1.jpg"],
+      specs: { Bağlantı: "Bluetooth" },
+      reviews: ["Harika fare, bana test@example.com adresinden ulaşabilirsiniz."],
+      questions: ["Mac uyumlu mu?"],
+      costCredits: 1,
+    });
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      scrapeAmazonProduct,
+    };
+
+    const result = await fetchProductPage(
+      "https://www.amazon.com.tr/Logitech-MX-Master-3S/dp/B07W5JKHFZ",
+      { scrapeClient },
+    );
+
+    expect(scrapeAmazonProduct).toHaveBeenCalledWith("B07W5JKHFZ", {
+      geoCode: "tr",
+      signal: undefined,
+    });
+    expect(scrapeMock).not.toHaveBeenCalled();
+    expect(result.usedAmazonPlugin).toBe(true);
+    expect(result.cleaned.structuredData?.price).toBe(4299);
+    expect(result.cleaned.structuredData?.currency).toBe("TRY");
+    expect(result.cleaned.extractedReviews?.[0]).toContain("[REDACTED_EMAIL]");
+    expect(result.cleaned.redactedCount).toBeGreaterThanOrEqual(1);
+  });
+
+  it("SD-10: falls back to scrapeClient.scrape when scrapeAmazonProduct returns null", async () => {
+    const scrapeMock = vi.fn().mockResolvedValue({
+      url: "https://www.amazon.com.tr/dp/B09DGPF71X",
+      html: "<html><head><title>Oral-B Pro 3 3500</title></head><body><h1>Oral-B Pro 3 3500</h1></body></html>",
+      status: 200,
+    });
+    const scrapeAmazonProduct = vi.fn().mockResolvedValue(null);
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      scrapeAmazonProduct,
+    };
+
+    const result = await fetchProductPage(
+      "https://www.amazon.com.tr/dp/B09DGPF71X",
+      { scrapeClient },
+    );
+
+    expect(scrapeAmazonProduct).toHaveBeenCalledTimes(1);
+    expect(scrapeMock).toHaveBeenCalledTimes(1);
+    expect(result.usedAmazonPlugin).toBe(false);
+    expect(result.cleaned.title).toBe("Oral-B Pro 3 3500");
+  });
+
+  it("SD-11: recovers on NOT_FOUND_404 with broad fallback query and rejects unverified pages", async () => {
+    const brokenUrl = "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu";
+    const unrelatedUrl = "https://www.arzum.com.tr/hakkimizda";
+    const verifiedUrl = "https://www.arzum.com.tr/ok004-okka-minio-turk-kahve-makinesi";
+
+    const scrapeMock = vi
+      .fn()
+      .mockRejectedValueOnce(
+        new ScrapeDoError("Not found", "NOT_FOUND_404", {
+          status: 404,
+          url: brokenUrl,
+        }),
+      )
+      .mockResolvedValueOnce({
+        url: unrelatedUrl,
+        html: "<html><head><title>Hakkımızda</title></head><body><h1>Kurumsal Bilgi</h1></body></html>",
+        status: 200,
+      })
+      .mockResolvedValueOnce({
+        url: verifiedUrl,
+        html: "<html><head><title>Arzum Okka Minio Türk Kahve Makinesi</title></head><body><h1>Arzum Okka Minio</h1></body></html>",
+        status: 200,
+      });
+
+    const searchGoogle = vi
+      .fn()
+      // site: query returns 0 results
+      .mockResolvedValueOnce([])
+      // broad query without site: returns unrelated first, then verified
+      .mockResolvedValueOnce([
+        { title: "Hakkımızda", url: unrelatedUrl },
+        { title: "Arzum Okka Minio", url: verifiedUrl },
+      ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogle,
+    };
+
+    const result = await fetchProductPage(brokenUrl, { scrapeClient });
+
+    expect(searchGoogle).toHaveBeenCalledTimes(2);
+    expect(searchGoogle.mock.calls[0][0]).toContain("site:www.arzum.com.tr");
+    expect(searchGoogle.mock.calls[1][0]).not.toContain("site:");
+    expect(result.url).toBe(verifiedUrl);
+    expect(result.recoveredFrom404).toBe(true);
+  });
+
+  it("SD-03: discovers real sellers via getGoogleShoppingProduct stores[], unwraps google redirects, and deduplicates", async () => {
+    const searchGoogleShopping = vi.fn().mockResolvedValue([
+      {
+        title: "AeroRun Pro",
+        url: "https://www.google.com/shopping/product/123",
+        productId: "123",
+      },
+    ]);
+    const getGoogleShoppingProduct = vi.fn().mockResolvedValue({
+      title: "AeroRun Pro",
+      sellers: [
+        {
+          merchant: "Self",
+          url: "https://shop.example.com/p/1",
+          price: 3299,
+          currency: "TRY",
+          inStock: true,
+        },
+        {
+          merchant: "Seller A",
+          url: "https://www.google.com/url?q=https://www.seller-a.com/aerorun-pro",
+          price: "3.150,00 TL",
+          currency: "TL",
+          inStock: true,
+        },
+        {
+          merchant: "Seller A Duplicate Host",
+          url: "https://seller-a.com/aerorun-pro",
+          price: 3150,
+          currency: "TRY",
+          inStock: true,
+        },
+        {
+          merchant: "Seller B",
+          url: "https://www.seller-b.com/aerorun",
+          price: 3400,
+          currency: "TRY",
+          inStock: false,
+        },
+      ],
+      reviews: ["Çok rahat ayakkabı, iletişim: 05321234567"],
+      specs: {},
+    });
+    const searchGoogle = vi.fn().mockResolvedValue([
+      { title: "Seller A", url: "https://www.seller-a.com/aerorun-pro" },
+      { title: "Seller C", url: "https://www.seller-c.com/aerorun-pro" },
+    ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: vi.fn(),
+      searchGoogleShopping,
+      getGoogleShoppingProduct,
+      searchGoogle,
+    };
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValue({
+        urls: ["https://www.seller-c.com/aerorun-pro"],
+      }),
+    );
+
+    const discovery = await discoverCompetitorOffers(
+      sampleProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    expect(discovery.usedShoppingProductApi).toBe(true);
+    expect(discovery.directOffers).toHaveLength(2);
+    expect(discovery.directOffers.map((o) => o.sourceUrl)).toEqual([
+      "https://www.seller-a.com/aerorun-pro",
+      "https://www.seller-b.com/aerorun",
+    ]);
+    expect(discovery.directOffers[0].price).toBe(3150);
+    expect(discovery.directOffers[0].currency).toBe("TRY");
+    expect(discovery.directOffers[0].reviews[0]).toContain("[REDACTED_PHONE]");
+    expect(discovery.directOffers[1].inStock).toBe(false);
+    // Seller A was already in directOffers, so only Seller C remains for HTML scrape
+    expect(discovery.urls).toEqual(["https://www.seller-c.com/aerorun-pro"]);
+  });
+
+  it("SD-12 & SD-14 & SD-15: merges deterministic structuredData/networkJson, runs adaptive re-discovery when <2 sellers, and populates acquisitionMetrics", async () => {
+    let spentCredits = 0;
+    const scrapeMock = vi
+      .fn()
+      // 1. Main product page
+      .mockImplementationOnce(async () => {
+        spentCredits += 1;
+        return {
+          url: "https://shop.example.com/p/1",
+          html: "<html><head><title>AeroRun Pro</title></head><body><h1>AeroRun Pro</h1></body></html>",
+          status: 200,
+          networkJson: [{ reviewBody: "Ürün çok kaliteli" }],
+        };
+      })
+      // 2. Round 1 competitor (not same product -> 0 sellers after round 1!)
+      .mockImplementationOnce(async () => {
+        spentCredits += 1;
+        return {
+          url: "https://comp1.example.com/other",
+          html: "<html><head><title>Other Shoe</title></head><body><h1>Other Shoe</h1></body></html>",
+          status: 200,
+        };
+      })
+      // 3. Round 2 adaptive re-discovery competitors
+      .mockImplementationOnce(async () => {
+        spentCredits += 1;
+        return {
+          url: "https://comp2.example.com/aerorun",
+          html: `<html><head><title>AeroRun Pro</title><script type="application/ld+json">${JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: "AeroRun Pro",
+            offers: {
+              price: "2999.00",
+              priceCurrency: "TRY",
+              availability: "https://schema.org/InStock",
+            },
+          })}</script></head><body><h1>AeroRun Pro</h1></body></html>`,
+          status: 200,
+          networkJson: [
+            {
+              reviewBody: "Fiyat performans harika",
+              questionText: "Kalıbı dar mı?",
+            },
+          ],
+        };
+      })
+      .mockImplementationOnce(async () => {
+        spentCredits += 1;
+        return {
+          url: "https://comp3.example.com/aerorun",
+          html: "<html><head><title>AeroRun Pro</title></head><body><h1>AeroRun Pro</h1></body></html>",
+          status: 200,
+        };
+      });
+
+    const searchGoogleShopping = vi.fn().mockResolvedValue([]);
+    const searchGoogle = vi
+      .fn()
+      // Round 1 search
+      .mockResolvedValueOnce([
+        { title: "Other Shoe", url: "https://comp1.example.com/other" },
+      ])
+      // Round 2 adaptive fallback search
+      .mockResolvedValueOnce([
+        { title: "AeroRun Pro 2", url: "https://comp2.example.com/aerorun" },
+        { title: "AeroRun Pro 3", url: "https://comp3.example.com/aerorun" },
+      ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogleShopping,
+      searchGoogle,
+      getSpentCredits: () => spentCredits,
+    };
+
+    const wiroClient = createMockWiroClient(
+      vi
+        .fn()
+        // 1. extractProductIdentity
+        .mockResolvedValueOnce({
+          name: "AeroRun Pro",
+          brand: "Aero",
+          category: "Shoes",
+          sku: "AR-42",
+          variants: ["42"],
+          imageUrls: [],
+          specs: {},
+        })
+        // 2. Round 1 URL selection
+        .mockResolvedValueOnce({
+          urls: ["https://comp1.example.com/other"],
+        })
+        // 3. Round 1 analyze (not same product -> triggers adaptive round 2!)
+        .mockResolvedValueOnce({
+          isSameProduct: false,
+          variantMatch: false,
+          title: "Other Shoe",
+          price: 999,
+          currency: "TRY",
+          inStock: true,
+          reviews: [],
+          questions: [],
+        })
+        // 4. Round 2 URL selection
+        .mockResolvedValueOnce({
+          urls: [
+            "https://comp2.example.com/aerorun",
+            "https://comp3.example.com/aerorun",
+          ],
+        })
+        // 5. Round 2 analyze comp2 (Wiro hallucinates price 5000, deterministic structuredData 2999 must win!)
+        .mockResolvedValueOnce({
+          isSameProduct: true,
+          variantMatch: true,
+          title: "AeroRun Pro",
+          price: 5000,
+          currency: "USD",
+          inStock: false,
+          reviews: [],
+          questions: [],
+        })
+        // 6. Round 2 analyze comp3
+        .mockResolvedValueOnce({
+          isSameProduct: true,
+          variantMatch: true,
+          title: "AeroRun Pro",
+          price: 3100,
+          currency: "TRY",
+          inStock: true,
+          reviews: ["Güzel"],
+          questions: [],
+        }),
+    );
+
+    const result = await runAcquisition("https://shop.example.com/p/1", {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(searchGoogle).toHaveBeenCalledTimes(2);
+    expect(result.competitors).toHaveLength(2);
+    // Deterministic structuredData overrides hallucinated Wiro price/currency/inStock
+    expect(result.competitors[0].price).toBe(2999);
+    expect(result.competitors[0].currency).toBe("TRY");
+    expect(result.competitors[0].inStock).toBe(true);
+    expect(result.competitors[0].reviews).toContain("Fiyat performans harika");
+    expect(result.competitors[0].questions).toContain("Kalıbı dar mı?");
+
+    expect(result.hasMinimumSources).toBe(true);
+    expect(result.acquisitionMetrics).toBeDefined();
+    expect(result.acquisitionMetrics?.totalCredits).toBe(4);
+    expect(result.acquisitionMetrics?.sellerCount).toBe(2);
+    expect(result.acquisitionMetrics?.reviewCount).toBe(3);
+    expect(result.acquisitionMetrics?.questionCount).toBe(1);
+    expect(result.acquisitionMetrics?.recoveredFrom404).toBe(false);
+    expect(result.acquisitionMetrics?.usedAmazonPlugin).toBe(false);
+    expect(result.acquisitionMetrics?.usedShoppingProductApi).toBe(false);
+  });
+
+  it("SD-14: exits early and skips HTML competitor scraping when Shopping Product API already returns maxCompetitors sellers", async () => {
+    const scrapeMock = vi.fn().mockResolvedValueOnce({
+      url: "https://shop.example.com/p/1",
+      html: "<html><head><title>AeroRun Pro</title></head><body><h1>AeroRun Pro</h1></body></html>",
+      status: 200,
+    });
+    const searchGoogleShopping = vi.fn().mockResolvedValue([
+      {
+        title: "AeroRun Pro",
+        url: "https://www.google.com/shopping/product/1",
+        productId: "1",
+      },
+    ]);
+    const getGoogleShoppingProduct = vi.fn().mockResolvedValue({
+      title: "AeroRun Pro",
+      sellers: [
+        { merchant: "S1", url: "https://s1.example.com/p", price: 100, currency: "TRY", inStock: true },
+        { merchant: "S2", url: "https://s2.example.com/p", price: 110, currency: "TRY", inStock: true },
+        { merchant: "S3", url: "https://s3.example.com/p", price: 120, currency: "TRY", inStock: true },
+        { merchant: "S4", url: "https://s4.example.com/p", price: 130, currency: "TRY", inStock: true },
+        { merchant: "S5", url: "https://s5.example.com/p", price: 140, currency: "TRY", inStock: true },
+      ],
+      reviews: ["Harika"],
+      specs: {},
+    });
+    const searchGoogle = vi.fn().mockResolvedValue([
+      { title: "Extra", url: "https://extra.example.com/p" },
+    ]);
+
+    const scrapeClient: ScrapeDoClient = {
+      scrape: scrapeMock,
+      searchGoogleShopping,
+      getGoogleShoppingProduct,
+      searchGoogle,
+    };
+    const wiroClient = createMockWiroClient(
+      vi
+        .fn()
+        .mockResolvedValueOnce({
+          name: "AeroRun Pro",
+          brand: "Aero",
+          category: "Shoes",
+          sku: "AR-42",
+          variants: ["42"],
+          imageUrls: [],
+          specs: {},
+        })
+        .mockResolvedValueOnce({ urls: ["https://extra.example.com/p"] }),
+    );
+
+    const result = await runAcquisition(
+      "https://shop.example.com/p/1",
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    // Only main product page was scraped; competitor HTML scraping skipped!
+    expect(scrapeMock).toHaveBeenCalledTimes(1);
+    expect(result.competitors).toHaveLength(5);
+    expect(result.acquisitionMetrics?.usedShoppingProductApi).toBe(true);
+    expect(result.acquisitionMetrics?.sellerCount).toBe(5);
   });
 });

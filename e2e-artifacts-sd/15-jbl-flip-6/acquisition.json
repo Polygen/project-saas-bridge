@@ -1,0 +1,74 @@
+{
+  "product": {
+    "name": "JBL FLIP6 BLUETOOTH HOPARLÖR-SİYAH",
+    "brand": "JBL",
+    "category": "Bluetooth Hoparlör",
+    "sku": "JBLFLIP6BLKEU",
+    "variants": [
+      "Kamuflaj",
+      "Beyaz",
+      "Siyah",
+      "Kırmızı",
+      "Gri",
+      "Mavi",
+      "Pembe",
+      "Turkuaz",
+      "Yeşil"
+    ],
+    "imageUrls": [
+      "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+      "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+      "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+      "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+      "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+    ],
+    "specs": {
+      "Renk": "Siyah",
+      "Menşei": "Çin",
+      "Garanti": "24 Ay",
+      "Ses Sistemi": "Taşınabilir Hoparlör",
+      "Hoparlör Gücü": "20 W",
+      "Mikrofon": "Yok",
+      "Bluetooth": "Var",
+      "USB-A": "Yok",
+      "Genişlik": "178 mm",
+      "Yükseklik": "68 mm",
+      "Aux girişi": "Yok",
+      "Suya/Tere Dayanıklılık": "Var (IP67)",
+      "Pil Ömrü": "12 saat",
+      "Şarj Girişi": "USB-C"
+    },
+    "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 45003,
+    "totalCredits": 22,
+    "sellerCount": 0,
+    "reviewCount": 5,
+    "questionCount": 0,
+    "recoveredFrom404": true,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

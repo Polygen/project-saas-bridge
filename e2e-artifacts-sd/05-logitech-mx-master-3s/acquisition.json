@@ -1,0 +1,106 @@
+{
+  "product": {
+    "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+    "brand": "Logitech",
+    "category": "Kablosuz Fare",
+    "sku": "910-006559",
+    "variants": [
+      "Siyah",
+      "Gri",
+      "Graphite"
+    ],
+    "imageUrls": [
+      "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SL1500_.jpg",
+      "https://m.media-amazon.com/images/I/61kZVztLhXL._AC_SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/41Bchrbc74L._AC_SL1500_.jpg"
+    ],
+    "specs": {
+      "ASIN": "B07W5JKHFZ",
+      "DPI": "8.000",
+      "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+      "Pil Ömrü": "70 gün",
+      "Düğme Miktarı": "3",
+      "El Oryantasyonu": "Sağ",
+      "Hareket Algılama": "Optik",
+      "Uyumlu Cihazlar": "Kişisel Bilgisayar, Dizüstü Bilgisayar, Tablet, Akıllı Telefon",
+      "İşletim Sistemi": "Windows 10, iPadOS 14, macOS, iOS",
+      "Ürün Boyutları": "12.5U x 8.4G santimetre",
+      "Ağırlık": "0.14 Kilogram",
+      "Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler",
+      "Güç Kaynağı": "Batarya Enerjili (USB-C Şarj Edilebilir)"
+    },
+    "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+  },
+  "competitors": [
+    {
+      "sourceUrl": "https://www.koctas.com.tr/torima-seffaf-cift-modlu-fare-bluetooth-52-24g-kablosuz-mouse-tm23-siyah/p/5003446172?shop=4017&srsltid=AYCX9vJcVZP-IvcQah7b8Ujs6F7IXyPfadGVDEaVy_nrVAzoZGA_XtKCpLQ",
+      "title": "Torima Şeffaf Çift Modlu Fare Bluetooth 5.2 + 2.4G Kablosuz Mouse TM23",
+      "price": 420.75,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.amazon.com.tr/Torima-%C5%9Eeffaf-Modlu-Bluetooth-Kablosuz/dp/B0HMJ416N4?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A1QE2TLTLG4W4T",
+      "title": "Torima Şeffaf Çift Modlu Fare Bluetooth 5.2 + 2.4G Kablosuz Mouse TM23",
+      "price": 495,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.ciceksepeti.com/torima-seffaf-cift-modlu-fare-bluetooth-5-2-2-4g-kablosuz-mouse-tm23-siyah-kcm318553",
+      "title": "Torima Şeffaf Çift Modlu Fare Bluetooth 5.2 + 2.4G Kablosuz Mouse TM23",
+      "price": 495,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.teknosa.com/torima-tm23-seffaf-cift-modlu-fare-bluetooth-52-24g-kablosuz-mouse-siyah-p-785798136",
+      "title": "Torima Şeffaf Çift Modlu Fare Bluetooth 5.2 + 2.4G Kablosuz Mouse TM23",
+      "price": 495,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.hepsiburada.com/torima-kablosuz-mouse-tm23-siyah-1600-dpi-bluetooth-5-2-ve-2-4g-ev-ofis-kullanimi-icin-p-HBCV0000FHXZTX?magaza=Torima",
+      "title": "Torima Şeffaf Çift Modlu Fare Bluetooth 5.2 + 2.4G Kablosuz Mouse TM23",
+      "price": 470.25,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    }
+  ],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+    "https://www.koctas.com.tr/torima-seffaf-cift-modlu-fare-bluetooth-52-24g-kablosuz-mouse-tm23-siyah/p/5003446172?shop=4017&srsltid=AYCX9vJcVZP-IvcQah7b8Ujs6F7IXyPfadGVDEaVy_nrVAzoZGA_XtKCpLQ",
+    "https://www.amazon.com.tr/Torima-%C5%9Eeffaf-Modlu-Bluetooth-Kablosuz/dp/B0HMJ416N4?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A1QE2TLTLG4W4T",
+    "https://www.ciceksepeti.com/torima-seffaf-cift-modlu-fare-bluetooth-5-2-2-4g-kablosuz-mouse-tm23-siyah-kcm318553",
+    "https://www.teknosa.com/torima-tm23-seffaf-cift-modlu-fare-bluetooth-52-24g-kablosuz-mouse-siyah-p-785798136",
+    "https://www.hepsiburada.com/torima-kablosuz-mouse-tm23-siyah-1600-dpi-bluetooth-5-2-ve-2-4g-ev-ofis-kullanimi-icin-p-HBCV0000FHXZTX?magaza=Torima"
+  ],
+  "hasMinimumSources": true,
+  "acquisitionMetrics": {
+    "durationMs": 47849,
+    "totalCredits": 31,
+    "sellerCount": 5,
+    "reviewCount": 13,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": true,
+    "usedShoppingProductApi": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "product": {
+    "name": "Philips Premium Airfryer XXL, Rapid Air teknolojisi, 7,2 Lt (1,4 kg), Fat Removal teknolojisi, HD9650/90",
+    "brand": "Philips",
+    "category": "Airfryer & Fritöz",
+    "sku": "HD9650/90",
+    "variants": [
+      "Siyah"
+    ],
+    "imageUrls": [
+      "https://cdn.dsmcdn.com/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+      "https://cdn.dsmcdn.com/mnresize/620/920/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/mnresize/340/520/ty1530/product/media/images/prod/QC/20240909/15/17d5f747-d68a-33be-a9f8-37329ff9ec3c/1_org_zoom.jpg"
+    ],
+    "specs": {
+      "Materyal": "Metal",
+      "Frekans": "50 Hz",
+      "Garanti Tipi": "Resmi Distribütör Garantili",
+      "Renk": "Siyah",
+      "Garanti Süresi": "2 Yıl",
+      "Sıcaklık Kontrolü": "Var",
+      "Pişirme Kapasitesi": "7.3 L / 1.4 kg",
+      "Zamanlayıcı": "Var",
+      "Uygulama Üzerinden Kontrol": "Var",
+      "Voltaj": "220 - 240 V",
+      "Menşei": "CN",
+      "Teknoloji": "Rapid Air, Fat Removal",
+      "Bakım": "Bulaşık makinesinde yıkanabilir parçalar"
+    },
+    "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809"
+  },
+  "competitors": [
+    {
+      "sourceUrl": "https://www.trendyol.com/goldmaster/dijital-dokunmatik-8-on-ayarli-xl-airfryer-yagsiz-kizartma-sicak-hava-fritoz-lbrt-p-358925889?boutiqueId=61&merchantId=890836&storefrontId=1&countryCode=TR&language=tr&gads=true",
+      "title": "GOLDMASTER Dijital Dokunmatik 8 on Ayarli XL Airfryer Yagsiz Kizartma Sicak Hava Fritoz LBRT",
+      "price": 3339.16,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    }
+  ],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+    "https://www.trendyol.com/goldmaster/dijital-dokunmatik-8-on-ayarli-xl-airfryer-yagsiz-kizartma-sicak-hava-fritoz-lbrt-p-358925889?boutiqueId=61&merchantId=890836&storefrontId=1&countryCode=TR&language=tr&gads=true"
+  ],
+  "hasMinimumSources": true,
+  "acquisitionMetrics": {
+    "durationMs": 32186,
+    "totalCredits": 31,
+    "sellerCount": 1,
+    "reviewCount": 0,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": true
+  }
+}

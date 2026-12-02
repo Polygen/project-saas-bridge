@@ -1,0 +1,78 @@
+{
+  "product": {
+    "name": "SONY Dualsense Controller PlayStation 5 Kablolu ve Kablosuz Oyun Kolu Beyaz",
+    "brand": "SONY",
+    "category": "Oyun Kolu",
+    "sku": "153347180",
+    "variants": [
+      "Beyaz"
+    ],
+    "imageUrls": [
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893/fee_786_587_png",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_188643893?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153347195?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_177677904?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638331?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_153638334?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5",
+      "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MP_165222307?x=697&y=523&format=webp&quality=60&sp=yes&strip=yes&trim=yes&ex=697&ey=523&align=center&resizesource&unsharp=0.5x0.5"
+    ],
+    "specs": {
+      "Renk": "Beyaz",
+      "Bağlantı Tipi": "Kablolu ve Kablosuz",
+      "Uyumlu Platformlar": "PlayStation 5, PC, Mac, Android, iOS",
+      "Özellikler": "Dokunsal Geri Bildirim, Uyarlanabilir Tetikler, USB Type-C, Bluetooth",
+      "Garanti": "Bilkom Garantili"
+    },
+    "sourceUrl": "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html"
+  },
+  "competitors": [
+    {
+      "sourceUrl": "https://www.amazon.com.tr/Sony-PlayStation-DualSense-Wireless-Controller/dp/B0HFS4P2DF?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A2ZEJ5AQBYFTV7",
+      "title": "SONY DUALSENSE",
+      "price": 4999,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.hepsiburada.com/ps5-uyumlu-kablosuz-gamepad-oyun-kolu-siyah-hd332-p-HBCV0000GDUME8?magaza=AlanSansl%C4%B1",
+      "title": "SONY DUALSENSE",
+      "price": 5723.75,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.ucuzbudur.com/playstation-ps5-dualsense-kablosuz-kumanda-gece-siyahi-pc-icin-usb-kablosu-zct2g?srsltid=AYCX9vLDrNZ6B-RCN6s_vj7SNFcGcSZhL65agDkQxqti0OaohRI794lPAug",
+      "title": "SONY DUALSENSE",
+      "price": 4599,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    }
+  ],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.mediamarkt.com.tr/tr/product/_sony-playstation5-dualsense-controller-ios-kablolu-ve-kablosuz-oyun-kolu-beyaz-153347180.html",
+    "https://www.amazon.com.tr/Sony-PlayStation-DualSense-Wireless-Controller/dp/B0HFS4P2DF?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A2ZEJ5AQBYFTV7",
+    "https://www.hepsiburada.com/ps5-uyumlu-kablosuz-gamepad-oyun-kolu-siyah-hd332-p-HBCV0000GDUME8?magaza=AlanSansl%C4%B1",
+    "https://www.ucuzbudur.com/playstation-ps5-dualsense-kablosuz-kumanda-gece-siyahi-pc-icin-usb-kablosu-zct2g?srsltid=AYCX9vLDrNZ6B-RCN6s_vj7SNFcGcSZhL65agDkQxqti0OaohRI794lPAug"
+  ],
+  "hasMinimumSources": true,
+  "acquisitionMetrics": {
+    "durationMs": 35231,
+    "totalCredits": 31,
+    "sellerCount": 3,
+    "reviewCount": 0,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "product": {
+    "name": "Stanley Klasik Vakumlu Çelik Termos 1 Lt",
+    "brand": "Stanley",
+    "category": "Kamp Termosları",
+    "sku": "HBCV0000KD37CK",
+    "variants": [
+      "Siyah"
+    ],
+    "imageUrls": [
+      "https://productimages.hepsiburada.net/s/777/375/110002342593617.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110002342593618.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110002342593619.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/424-600/110002342593617.jpg",
+      "https://productimages.hepsiburada.net/s/777/48-64/110002342593617.jpg"
+    ],
+    "specs": {
+      "Malzeme": "Çelik",
+      "Menşei": "TR - ( Türkiye )",
+      "Soğuk Tutma Süresi": "24 Saat",
+      "Sıcak Tutma Süresi": "24 Saat",
+      "Hacim": "1,1 lt",
+      "Ağırlık": "807g",
+      "Boyutlar": "117 x 94 x 358 mm",
+      "Garanti Süresi (Ay)": "24",
+      "Özellikler": "18/8 Paslanmaz Çelik, BPA içermeyen, Çift Katmanlı Vakum İzolasyonu, Sızdırmaz, Bulaşık Makinesinde Yıkanabilir"
+    },
+    "sourceUrl": "https://www.hepsiburada.com/stanley-klasik-vakumlu-celik-termos-1-lt-pm-HBC0000KD37CJ"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.hepsiburada.com/stanley-klasik-vakumlu-celik-termos-1-lt-pm-HBC0000KD37CJ"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 45003,
+    "totalCredits": 32,
+    "sellerCount": 0,
+    "reviewCount": 0,
+    "questionCount": 0,
+    "recoveredFrom404": true,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

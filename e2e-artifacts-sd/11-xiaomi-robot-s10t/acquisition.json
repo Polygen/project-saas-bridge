@@ -1,0 +1,62 @@
+{
+  "product": {
+    "name": "Xiaomi Mi Robot Vacuum S10T 8000PA Akıllı Robot Süpürge",
+    "brand": "Xiaomi",
+    "category": "Robot Süpürge",
+    "sku": "HBCV000034F8D6",
+    "variants": [
+      "Siyah"
+    ],
+    "imageUrls": [
+      "https://productimages.hepsiburada.net/s/303/375/110000294779215.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/309/375/110000301903322.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/324/375/110000318943294.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/324/375/110000318943295.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/324/375/110000318943296.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/303/424-600/110000294779215.jpg",
+      "https://productimages.hepsiburada.net/s/303/48-64/110000294779215.jpg",
+      "https://images.hepsiburada.net/description-assets/description-prod-7/36cf6300-d864-415f-abcd-d76948ab0217.jpg"
+    ],
+    "specs": {
+      "Menşei": "CN - (Çin Halk Cumhuriyeti)",
+      "Toz Kapasitesi": "450 ml",
+      "Renk": "Siyah",
+      "Ses Seviyesi (dB)": "45",
+      "Teknoloji": "Akıllı Navigasyon",
+      "Su Tankı Kapasitesi (L)": "250 ml",
+      "En": "345 mm",
+      "Kullanım Alanı": "Düz Zemin",
+      "Boy": "345 mm",
+      "Emiş Gücü": "8000 Pa",
+      "Siklon Filtre": "Var",
+      "Çalışma Süresi": "150 dk",
+      "Derinlik": "100,3 mm",
+      "Pil Tipi": "Li-ion",
+      "Aşılabilir Engel": "20 mm",
+      "EPA/HEPA Filtre": "Var",
+      "Çalışma Modu Sayısı": "3",
+      "Ağırlık (kg)": "3,7 kg",
+      "Şarj Süresi": "2,5 Saat",
+      "Garanti Süresi (Ay)": "24",
+      "Pil Kapasitesi": "5200mAh",
+      "Navigasyon Sistemi": "LDS Lazer Navigasyon"
+    },
+    "sourceUrl": "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.hepsiburada.com/xiaomi-mi-robot-vacuum-s10t8000pa-akilli-robot-supurge-pm-HBC000034F8D5"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 45002,
+    "totalCredits": 10,
+    "sellerCount": 0,
+    "reviewCount": 5,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

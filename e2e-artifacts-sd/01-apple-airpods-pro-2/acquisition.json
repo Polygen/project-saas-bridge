@@ -1,0 +1,67 @@
+{
+  "product": {
+    "name": "Apple MTJV3TU/A AirPods Pro 2. Nesil Magsafe Şarj Kutusu (USB-C)",
+    "brand": "Apple",
+    "category": "Bluetooth Kulaklıklar",
+    "sku": "MTJV3TU/A",
+    "variants": [
+      "Beyaz"
+    ],
+    "imageUrls": [
+      "https://productimages.hepsiburada.net/s/777/375/110000774021645.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774021644.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774021647.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000995380401.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774021646.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774021649.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774021648.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/375/110000774374100.jpg/format:webp",
+      "https://productimages.hepsiburada.net/s/777/424-600/110000774021645.jpg",
+      "https://productimages.hepsiburada.net/s/777/48-64/110000774021645.jpg"
+    ],
+    "specs": {
+      "Renk": "Beyaz",
+      "Kulaklık Tipi": "Stereo",
+      "Dokunmatik Kontrol": "Var",
+      "Müzik Dinleyebilme": "Var",
+      "Aktif Gürültü Önleme (ANC)": "Var",
+      "Bluetooth Versiyon": "5.3",
+      "Kullanım Tipi": "Kulakiçi",
+      "Çift Telefon Desteği": "Yok",
+      "Suya & Tere Dayanıklı": "Evet",
+      "Garanti Süresi (Ay)": "24",
+      "Stok Kodu": "HBCV00004XM0O8",
+      "Şarj Kutusu": "MagSafe (USB-C)",
+      "Çip": "H2 Apple çip"
+    },
+    "sourceUrl": "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7"
+  },
+  "competitors": [
+    {
+      "sourceUrl": "https://www.n11.com/urun/owwotech-pro-5-bluetooth-kulak-ici-kulaklik-1812455?magaza=bukremstore&renk=siyah",
+      "title": "Owwotech Pro 5 Bluetooth Kulak Içi Kulaklık Siyah",
+      "price": 526.49,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    }
+  ],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.hepsiburada.com/apple-airpods-pro-2-nesilmagsafe-sarj-kutusu-usb-c-mtjv3tu-a-pm-HBC00004XM0O7",
+    "https://www.n11.com/urun/owwotech-pro-5-bluetooth-kulak-ici-kulaklik-1812455?magaza=bukremstore&renk=siyah"
+  ],
+  "hasMinimumSources": true,
+  "acquisitionMetrics": {
+    "durationMs": 41294,
+    "totalCredits": 31,
+    "sellerCount": 1,
+    "reviewCount": 5,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": true
+  }
+}

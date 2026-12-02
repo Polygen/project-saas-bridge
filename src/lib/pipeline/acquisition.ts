@@ -3,12 +3,16 @@ import {
   createScrapeDoClient,
   isHtmlDataSufficient,
   ScrapeDoError,
+  type AmazonStructuredProduct,
+  type GoogleShoppingResult,
   type ScrapeDoClient,
   type ScrapePageOptions,
 } from "@/lib/clients/scrape-do";
 import { createWiroClient, type WiroClient } from "@/lib/clients/wiro";
 import {
   cleanHtml,
+  extractReviewsAndFaqsFromNetworkJson,
+  redactPii,
   type CleanHtmlOptions,
   type CleanedPage,
 } from "@/lib/pipeline/html-cleaner";
@@ -23,6 +27,8 @@ import {
 import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 
 const DEFAULT_MAX_COMPETITORS = 5;
+const MIN_VERIFIED_SELLERS = 2;
+const ACQUISITION_DEADLINE_MS = 26_000;
 const DEFAULT_CONCURRENCY = 3;
 const DEFAULT_ANALYZE_CONCURRENCY = 4;
 const MAX_SEARCH_CANDIDATES = 20;
@@ -58,11 +64,15 @@ export interface ScrapedPage {
   url: string;
   html: string;
   cleaned: CleanedPage;
+  recoveredFrom404?: boolean;
+  usedAmazonPlugin?: boolean;
+  networkJson?: unknown[];
 }
 
 export interface ScrapedCompetitorPage {
   url: string;
   cleaned: CleanedPage;
+  networkJson?: unknown[];
 }
 
 export interface CompetitorScrapeFailure {
@@ -90,12 +100,24 @@ export interface AcquisitionOptions {
   onProductIdentified?: (product: ProductIdentity) => void;
 }
 
+export interface AcquisitionMetrics {
+  durationMs: number;
+  totalCredits: number;
+  sellerCount: number;
+  reviewCount: number;
+  questionCount: number;
+  recoveredFrom404: boolean;
+  usedAmazonPlugin: boolean;
+  usedShoppingProductApi: boolean;
+}
+
 export interface AcquisitionResult {
   product: ProductIdentity;
   competitors: CompetitorListing[];
   failedCompetitors: CompetitorScrapeFailure[];
   verifiedSourceUrls: string[];
   hasMinimumSources: boolean;
+  acquisitionMetrics?: AcquisitionMetrics;
 }
 
 export interface AnalyzedCompetitorPage {
@@ -285,39 +307,262 @@ function extractSlugTokensFromPathname(pathname: string): string {
     .trim();
 }
 
+const AMAZON_ASIN_PATTERN = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i;
+
+const CURRENCY_SYMBOL_MAP: Record<string, string> = {
+  TL: "TRY",
+  "₺": "TRY",
+  TRY: "TRY",
+  $: "USD",
+  USD: "USD",
+  "€": "EUR",
+  EUR: "EUR",
+  "£": "GBP",
+  GBP: "GBP",
+};
+
+function normalizeCurrencyCode(raw: unknown, fallback = "TRY"): string {
+  if (typeof raw !== "string") return fallback;
+  const trimmed = raw.trim();
+  if (!trimmed) return fallback;
+  return (
+    CURRENCY_SYMBOL_MAP[trimmed.toUpperCase()] ??
+    CURRENCY_SYMBOL_MAP[trimmed] ??
+    trimmed.toUpperCase()
+  );
+}
+
+function parseNumericPrice(raw: unknown): number | null {
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) && raw >= 0 ? raw : null;
+  }
+  if (typeof raw !== "string") return null;
+  const cleaned = raw.replace(/[^\d.,]/g, "").trim();
+  if (!cleaned) return null;
+
+  const lastDot = cleaned.lastIndexOf(".");
+  const lastComma = cleaned.lastIndexOf(",");
+  let normalized = cleaned;
+
+  if (lastDot !== -1 && lastComma !== -1) {
+    normalized =
+      lastComma > lastDot
+        ? cleaned.replace(/\./g, "").replace(",", ".")
+        : cleaned.replace(/,/g, "");
+  } else if (lastComma !== -1) {
+    const decimals = cleaned.length - lastComma - 1;
+    normalized =
+      decimals <= 2 ? cleaned.replace(",", ".") : cleaned.replace(/,/g, "");
+  }
+
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
+function extractAmazonAsin(
+  url: string,
+): { asin: string; geoCode: string } | null {
+  const parsed = new URL(url);
+  if (!/(?:^|\.)amazon\.[a-z.]+$/i.test(parsed.hostname)) {
+    return null;
+  }
+  const match = parsed.pathname.match(AMAZON_ASIN_PATTERN);
+  if (!match) return null;
+
+  const host = parsed.hostname.toLowerCase();
+  const geoCode = host.endsWith(".com.tr")
+    ? "tr"
+    : host.endsWith(".de")
+      ? "de"
+      : host.endsWith(".co.uk")
+        ? "uk"
+        : host.endsWith(".fr")
+          ? "fr"
+          : host.endsWith(".it")
+            ? "it"
+            : host.endsWith(".es")
+              ? "es"
+              : host.endsWith(".com")
+                ? "us"
+                : "tr";
+
+  return { asin: match[1].toUpperCase(), geoCode };
+}
+
+function synthesizeAmazonCleanedPage(
+  amazon: AmazonStructuredProduct,
+  geoCode: string,
+  maxTextLength = 12_000,
+): CleanedPage {
+  let redactedCount = 0;
+  const redact = (value: string): string => {
+    const res = redactPii(value);
+    redactedCount += res.count;
+    return res.text.trim();
+  };
+
+  const title = redact(amazon.title);
+  const brand = amazon.brand ? redact(amazon.brand) : undefined;
+  const specsEntries = Object.entries(amazon.specs ?? {})
+    .map(([k, v]) => `${redact(k)}: ${redact(v)}`)
+    .filter(Boolean);
+  const extractedReviews = (amazon.reviews ?? [])
+    .map((r) => redact(r))
+    .filter(Boolean)
+    .slice(0, 25);
+  const extractedQuestions = (amazon.questions ?? [])
+    .map((q) => redact(q))
+    .filter(Boolean)
+    .slice(0, 25);
+  const imageUrls = Array.from(
+    new Set((amazon.images ?? []).filter((u) => isSafeExternalUrl(u))),
+  ).slice(0, 20);
+
+  const price = parseNumericPrice(amazon.price);
+  const currency = normalizeCurrencyCode(
+    amazon.currency,
+    geoCode === "tr" ? "TRY" : "USD",
+  );
+
+  const textParts = [
+    title,
+    brand ? `Brand: ${brand}` : "",
+    price !== null ? `Price: ${price} ${currency}` : "",
+    `InStock: ${amazon.inStock}`,
+    ...specsEntries,
+    ...extractedReviews.map((r) => `Review: ${r}`),
+    ...extractedQuestions.map((q) => `Question: ${q}`),
+  ].filter(Boolean);
+
+  const text = textParts.join("\n").slice(0, maxTextLength);
+  const metaDescription = [brand, ...specsEntries.slice(0, 4)]
+    .filter(Boolean)
+    .join(" | ")
+    .slice(0, 300);
+
+  return {
+    title,
+    metaDescription,
+    headings: title ? [title] : [],
+    text,
+    imageUrls,
+    redactedCount,
+    structuredData: {
+      ...(price !== null ? { price } : {}),
+      currency,
+      inStock: amazon.inStock,
+      ...(brand ? { brand } : {}),
+    },
+    extractedReviews,
+    extractedQuestions,
+    dataCompleteness: {
+      hasTitle: title.length > 0,
+      hasPrice: price !== null,
+      hasImages: imageUrls.length > 0,
+      hasReviews: extractedReviews.length > 0,
+      hasQuestions: extractedQuestions.length > 0,
+    },
+  };
+}
+
 function normalizeHost(hostname: string): string {
   return hostname.toLowerCase().replace(/^www\./, "");
 }
 
-async function recoverCanonicalUrlOn404(
+function normalizeForTokenMatch(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/ı/g, "i")
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ş/g, "s")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function extractMeaningfulSlugTokens(slugTokens: string): string[] {
+  return normalizeForTokenMatch(slugTokens)
+    .split(/\s+/)
+    .map((t) => t.replace(/[^a-z0-9]/g, ""))
+    .filter((t) => t.length >= 3);
+}
+
+function doesPageMatchSlugTokens(
+  cleaned: CleanedPage,
+  meaningfulTokens: string[],
+): boolean {
+  if (meaningfulTokens.length === 0) return true;
+  const haystack = normalizeForTokenMatch(`${cleaned.title} ${cleaned.text}`);
+  return meaningfulTokens.some((tok) => haystack.includes(tok));
+}
+
+async function recoverCanonicalUrlsOn404(
   safeUrl: string,
   scrapeClient: ScrapeDoClient,
   signal?: AbortSignal,
-): Promise<string | null> {
-  if (typeof scrapeClient.searchGoogle !== "function") return null;
+): Promise<{ candidates: string[]; meaningfulTokens: string[] }> {
+  if (typeof scrapeClient.searchGoogle !== "function") {
+    return { candidates: [], meaningfulTokens: [] };
+  }
 
   const parsed = new URL(safeUrl);
   const slugTokens = extractSlugTokensFromPathname(parsed.pathname);
-  if (!slugTokens) return null;
+  if (!slugTokens) {
+    return { candidates: [], meaningfulTokens: [] };
+  }
+
+  const meaningfulTokens = extractMeaningfulSlugTokens(slugTokens);
+  const targetHost = normalizeHost(parsed.hostname);
+  const candidates: string[] = [];
+  const seen = new Set<string>([safeUrl]);
 
   try {
-    const query = `${slugTokens} site:${parsed.hostname}`;
-    const results = await scrapeClient.searchGoogle(query, { signal });
-    const targetHost = normalizeHost(parsed.hostname);
+    const siteQuery = `site:${parsed.hostname} ${slugTokens}`;
+    const siteResults = await scrapeClient.searchGoogle(siteQuery, { signal });
 
-    for (const result of results) {
+    for (const result of siteResults) {
       if (!isSafeExternalUrl(result.url)) continue;
       const candidate = new URL(result.url);
       if (normalizeHost(candidate.hostname) !== targetHost) continue;
       const normalized = candidate.toString();
-      if (normalized === safeUrl) continue;
-      return normalized;
+      if (seen.has(normalized)) continue;
+      seen.add(normalized);
+      candidates.push(normalized);
+    }
+
+    if (candidates.length === 0) {
+      const hostBrand = targetHost.split(".")[0] ?? "";
+      const broadQuery = hostBrand
+        ? `${hostBrand} ${slugTokens}`
+        : slugTokens;
+      const broadResults = await scrapeClient.searchGoogle(broadQuery, {
+        signal,
+      });
+
+      const sameHost: string[] = [];
+      const otherHost: string[] = [];
+      for (const result of broadResults) {
+        if (!isSafeExternalUrl(result.url)) continue;
+        const candidate = new URL(result.url);
+        if (isIgnoredSearchDomain(candidate.hostname)) continue;
+        const normalized = candidate.toString();
+        if (seen.has(normalized)) continue;
+        seen.add(normalized);
+        if (normalizeHost(candidate.hostname) === targetHost) {
+          sameHost.push(normalized);
+        } else {
+          otherHost.push(normalized);
+        }
+      }
+      candidates.push(...sameHost, ...otherHost);
     }
   } catch {
-    return null;
+    return { candidates: [], meaningfulTokens };
   }
 
-  return null;
+  return { candidates: candidates.slice(0, 3), meaningfulTokens };
 }
 
 function getWiroClient(deps?: AcquisitionDeps): WiroClient {
@@ -346,36 +591,110 @@ export async function fetchProductPage(
 ): Promise<ScrapedPage> {
   const safeUrl = assertSafeExternalUrl(sourceUrl).toString();
   const scrapeClient = getScrapeClient(deps);
+  const signal = options?.scrapeOptions?.signal ?? options?.signal;
+
+  // SD-10: Amazon PDP structured plugin fast path (COST: 1)
+  const amazonInfo = extractAmazonAsin(safeUrl);
+  if (amazonInfo && typeof scrapeClient.scrapeAmazonProduct === "function") {
+    try {
+      const amazonProduct = await scrapeClient.scrapeAmazonProduct(
+        amazonInfo.asin,
+        { geoCode: amazonInfo.geoCode, signal },
+      );
+      if (amazonProduct && amazonProduct.title.trim().length > 0) {
+        const cleaned = synthesizeAmazonCleanedPage(
+          amazonProduct,
+          amazonInfo.geoCode,
+          options?.cleanOptions?.maxTextLength,
+        );
+        return {
+          url: safeUrl,
+          html: "",
+          cleaned,
+          usedAmazonPlugin: true,
+          recoveredFrom404: false,
+        };
+      }
+    } catch (err) {
+      if (signal?.aborted) {
+        throw err;
+      }
+      // Fall back to standard HTML scrape
+    }
+  }
+
   const effectiveScrapeOptions: ScrapePageOptions = {
     isSufficient: isHtmlDataSufficient,
     ...options?.scrapeOptions,
-    signal: options?.scrapeOptions?.signal ?? options?.signal,
+    signal,
   };
 
   let targetUrl = safeUrl;
   let scraped;
+  let recoveredFrom404 = false;
+
   try {
     scraped = await scrapeClient.scrape(safeUrl, effectiveScrapeOptions);
   } catch (err) {
     const isNotFound =
       err instanceof ScrapeDoError &&
-      err.code === "HTTP_ERROR" &&
-      err.status === 404;
+      (err.code === "NOT_FOUND_404" ||
+        (err.code === "HTTP_ERROR" && err.status === 404));
     if (!isNotFound) {
       throw err;
     }
 
-    const canonicalUrl = await recoverCanonicalUrlOn404(
+    const { candidates, meaningfulTokens } = await recoverCanonicalUrlsOn404(
       safeUrl,
       scrapeClient,
-      effectiveScrapeOptions.signal,
+      signal,
     );
-    if (!canonicalUrl) {
+
+    let verifiedResult: {
+      url: string;
+      scraped: Awaited<ReturnType<ScrapeDoClient["scrape"]>>;
+      cleaned: CleanedPage;
+    } | null = null;
+
+    for (const candidateUrl of candidates) {
+      try {
+        const candidateScraped = await scrapeClient.scrape(
+          candidateUrl,
+          effectiveScrapeOptions,
+        );
+        const candidateCleaned = cleanHtml(candidateScraped.html, {
+          ...options?.cleanOptions,
+          sourceUrl: candidateUrl,
+        });
+        if (doesPageMatchSlugTokens(candidateCleaned, meaningfulTokens)) {
+          verifiedResult = {
+            url: candidateUrl,
+            scraped: candidateScraped,
+            cleaned: candidateCleaned,
+          };
+          break;
+        }
+      } catch {
+        continue;
+      }
+    }
+
+    if (!verifiedResult) {
       throw err;
     }
 
-    targetUrl = canonicalUrl;
-    scraped = await scrapeClient.scrape(canonicalUrl, effectiveScrapeOptions);
+    targetUrl = verifiedResult.url;
+    scraped = verifiedResult.scraped;
+    recoveredFrom404 = true;
+
+    return {
+      url: targetUrl,
+      html: scraped.html,
+      cleaned: verifiedResult.cleaned,
+      recoveredFrom404,
+      usedAmazonPlugin: false,
+      networkJson: scraped.networkJson,
+    };
   }
 
   const cleaned = cleanHtml(scraped.html, {
@@ -387,6 +706,9 @@ export async function fetchProductPage(
     url: targetUrl,
     html: scraped.html,
     cleaned,
+    recoveredFrom404,
+    usedAmazonPlugin: false,
+    networkJson: scraped.networkJson,
   };
 }
 
@@ -422,20 +744,118 @@ export async function extractProductIdentity(
   });
 }
 
-// BE-12: Identify competitor URLs/sources via search-backed discovery + Wiro
-export async function identifyCompetitorUrls(
+export interface CompetitorDiscoveryResult {
+  urls: string[];
+  directOffers: CompetitorListing[];
+  usedShoppingProductApi: boolean;
+}
+
+function unwrapGoogleRedirectUrl(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    if (/(?:^|\.)google\.[a-z.]+$/i.test(parsed.hostname)) {
+      const target =
+        parsed.searchParams.get("q") ?? parsed.searchParams.get("url");
+      if (target && /^https?:\/\//i.test(target)) {
+        return target;
+      }
+    }
+  } catch {
+    // ignore malformed URL
+  }
+  return rawUrl;
+}
+
+function canonicalSellerKey(urlStr: string): string {
+  const parsed = new URL(urlStr);
+  return `${normalizeHost(parsed.hostname)}${parsed.pathname}${parsed.search}`;
+}
+
+function buildSimplifiedFallbackQuery(product: ProductIdentity): string {
+  const brand = product.brand?.trim() ?? "";
+  const cleanWords = product.name
+    .replace(/[()[\],|]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 2);
+  const shortModel = cleanWords.slice(0, 3).join(" ");
+  if (brand && !shortModel.toLowerCase().includes(brand.toLowerCase())) {
+    return `${brand} ${shortModel}`.trim();
+  }
+  return shortModel;
+}
+
+function selectTopShoppingCatalogItem(
+  items: GoogleShoppingResult[],
+  product: ProductIdentity,
+): GoogleShoppingResult | null {
+  const withCatalog = items.filter(
+    (item) =>
+      item.productId || item.catalogId || item.productToken || item.productApiUrl,
+  );
+  if (withCatalog.length === 0) return null;
+
+  const productTokens = extractMeaningfulSlugTokens(
+    `${product.brand ?? ""} ${shortenProductNameForSearch(product.name)}`,
+  );
+  if (productTokens.length === 0) return withCatalog[0];
+
+  const matched = withCatalog.find((item) => {
+    const titleNorm = normalizeForTokenMatch(item.title);
+    return productTokens.some((tok) => titleNorm.includes(tok));
+  });
+  return matched ?? withCatalog[0];
+}
+
+function redactStrings(values: string[], limit = 25): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const val of values) {
+    const trimmed = val.trim();
+    if (!trimmed) continue;
+    const cleaned = redactPii(trimmed).text.trim();
+    if (!cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    out.push(cleaned);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+// SD-03: Real Seller Discovery & Deduplication (Shopping Product API + Google Search)
+export async function discoverCompetitorOffers(
   product: ProductIdentity,
   deps?: AcquisitionDeps,
-  options?: { maxCompetitors?: number; signal?: AbortSignal },
-): Promise<string[]> {
+  options?: {
+    maxCompetitors?: number;
+    signal?: AbortSignal;
+    queryOverride?: string;
+    excludeUrls?: Iterable<string>;
+  },
+): Promise<CompetitorDiscoveryResult> {
   const maxCompetitors = options?.maxCompetitors ?? DEFAULT_MAX_COMPETITORS;
   const wiroClient = getWiroClient(deps);
   const normalizedSource = assertSafeExternalUrl(product.sourceUrl).toString();
+  const sourceCanonicalKey = canonicalSellerKey(normalizedSource);
+
+  const seenCanonical = new Set<string>([sourceCanonicalKey]);
+  if (options?.excludeUrls) {
+    for (const u of options.excludeUrls) {
+      try {
+        seenCanonical.add(canonicalSellerKey(u));
+      } catch {
+        // ignore invalid exclude URL
+      }
+    }
+  }
 
   let candidateUrls: string[] = [];
+  const directOffers: CompetitorListing[] = [];
+  let usedShoppingProductApi = false;
+
   const scrapeClient = resolveOptionalScrapeClient(deps);
   if (scrapeClient) {
-    const query = buildCompetitorSearchQuery(product);
+    const query = options?.queryOverride ?? buildCompetitorSearchQuery(product);
     const hasShopping = typeof scrapeClient.searchGoogleShopping === "function";
     const hasGoogleSearch = typeof scrapeClient.searchGoogle === "function";
 
@@ -455,20 +875,84 @@ export async function identifyCompetitorUrls(
       ]);
 
       const pluginUrls: string[] = [];
+
       if (shoppingOutcome.status === "fulfilled") {
-        for (const item of shoppingOutcome.value) {
-          pluginUrls.push(item.url);
+        const shoppingItems = shoppingOutcome.value;
+        for (const item of shoppingItems) {
+          pluginUrls.push(unwrapGoogleRedirectUrl(item.url));
+        }
+
+        const topCatalogItem = selectTopShoppingCatalogItem(
+          shoppingItems,
+          product,
+        );
+        if (
+          topCatalogItem &&
+          typeof scrapeClient.getGoogleShoppingProduct === "function"
+        ) {
+          try {
+            const shoppingProduct =
+              await scrapeClient.getGoogleShoppingProduct({
+                productId:
+                  topCatalogItem.productId ?? topCatalogItem.catalogId,
+                productToken: topCatalogItem.productToken,
+                productApiUrl: topCatalogItem.productApiUrl,
+                signal: options?.signal,
+              });
+            usedShoppingProductApi = true;
+
+            const shoppingReviews = redactStrings(
+              shoppingProduct.reviews ?? [],
+            );
+
+            for (const seller of shoppingProduct.sellers ?? []) {
+              if (directOffers.length >= maxCompetitors) break;
+              const unwrapped = unwrapGoogleRedirectUrl(seller.url);
+              if (!isSafeExternalUrl(unwrapped)) continue;
+              const parsed = new URL(unwrapped);
+              if (isIgnoredSearchDomain(parsed.hostname)) continue;
+
+              const normalizedUrl = parsed.toString();
+              const key = canonicalSellerKey(normalizedUrl);
+              if (seenCanonical.has(key)) continue;
+
+              const price = parseNumericPrice(seller.price);
+              if (price === null) continue;
+
+              seenCanonical.add(key);
+              directOffers.push(
+                competitorListingSchema.parse({
+                  sourceUrl: normalizedUrl,
+                  title:
+                    shoppingProduct.title?.trim() ||
+                    `${product.name} - ${seller.merchant}`,
+                  price,
+                  currency: normalizeCurrencyCode(seller.currency, "TRY"),
+                  inStock: seller.inStock,
+                  variantMatch: true,
+                  reviews: directOffers.length === 0 ? shoppingReviews : [],
+                  questions: [],
+                }),
+              );
+            }
+          } catch {
+            // Fall back to regular search URLs if Shopping Product API fails
+          }
         }
       }
+
       if (searchOutcome.status === "fulfilled") {
         for (const item of searchOutcome.value) {
-          pluginUrls.push(item.url);
+          pluginUrls.push(unwrapGoogleRedirectUrl(item.url));
         }
       }
-      candidateUrls = filterCandidateUrls(pluginUrls, normalizedSource);
+
+      candidateUrls = filterCandidateUrls(pluginUrls, normalizedSource).filter(
+        (u) => !seenCanonical.has(canonicalSellerKey(u)),
+      );
     }
 
-    if (candidateUrls.length === 0) {
+    if (candidateUrls.length === 0 && directOffers.length === 0) {
       try {
         const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
         const searchResult = await scrapeClient.scrape(searchUrl, {
@@ -477,13 +961,13 @@ export async function identifyCompetitorUrls(
         candidateUrls = extractSearchCandidateUrls(
           searchResult.html,
           normalizedSource,
-        );
+        ).filter((u) => !seenCanonical.has(canonicalSellerKey(u)));
       } catch {
         candidateUrls = [];
       }
     }
 
-    if (candidateUrls.length === 0) {
+    if (candidateUrls.length === 0 && directOffers.length === 0) {
       try {
         const braveQuery = buildBraveFallbackQuery(product);
         const braveUrl = `https://search.brave.com/search?q=${encodeURIComponent(braveQuery)}`;
@@ -493,7 +977,7 @@ export async function identifyCompetitorUrls(
         candidateUrls = extractSearchCandidateUrls(
           braveResult.html,
           normalizedSource,
-        );
+        ).filter((u) => !seenCanonical.has(canonicalSellerKey(u)));
       } catch {
         candidateUrls = [];
       }
@@ -501,9 +985,14 @@ export async function identifyCompetitorUrls(
   }
 
   if (candidateUrls.length === 0) {
-    return [];
+    return {
+      urls: [],
+      directOffers,
+      usedShoppingProductApi,
+    };
   }
 
+  const remainingNeeded = Math.max(1, maxCompetitors - directOffers.length);
   const candidateSet = new Set(candidateUrls);
 
   const productPayload = JSON.stringify({
@@ -516,7 +1005,7 @@ export async function identifyCompetitorUrls(
   });
 
   const prompt = [
-    `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product (include different colors or editions of the same model; exclude category, search, or country-selector pages).`,
+    `Select up to ${remainingNeeded} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product (include different colors or editions of the same model; exclude category, search, or country-selector pages).`,
     'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
     `Product: ${productPayload}`,
     `Candidate URLs:\n${candidateUrls.map((url) => `- ${url}`).join("\n")}`,
@@ -527,18 +1016,19 @@ export async function identifyCompetitorUrls(
     competitorUrlsResponseSchema,
   );
 
-  const seen = new Set<string>([normalizedSource]);
+  const seen = new Set<string>(seenCanonical);
   const safeUrls: string[] = [];
 
   for (const rawUrl of response.urls) {
-    if (safeUrls.length >= maxCompetitors) break;
+    if (safeUrls.length >= remainingNeeded) break;
     if (!isSafeExternalUrl(rawUrl)) continue;
 
     const normalized = new URL(rawUrl).toString();
     if (!candidateSet.has(normalized)) continue;
-    if (seen.has(normalized)) continue;
+    const key = canonicalSellerKey(normalized);
+    if (seen.has(key)) continue;
 
-    seen.add(normalized);
+    seen.add(key);
     safeUrls.push(normalized);
   }
 
@@ -565,10 +1055,33 @@ export async function identifyCompetitorUrls(
       ...productLike.filter((u) => /(?:-p-\d+|\/dp\/|-pm-|\.html)/i.test(u)),
       ...productLike.filter((u) => !/(?:-p-\d+|\/dp\/|-pm-|\.html)/i.test(u)),
     ];
-    return ordered.slice(0, maxCompetitors);
+    return {
+      urls: ordered.slice(0, remainingNeeded),
+      directOffers,
+      usedShoppingProductApi,
+    };
   }
 
-  return safeUrls;
+  return {
+    urls: safeUrls,
+    directOffers,
+    usedShoppingProductApi,
+  };
+}
+
+// BE-12: Identify competitor URLs/sources via search-backed discovery + Wiro
+export async function identifyCompetitorUrls(
+  product: ProductIdentity,
+  deps?: AcquisitionDeps,
+  options?: { maxCompetitors?: number; signal?: AbortSignal },
+): Promise<string[]> {
+  const discovery = await discoverCompetitorOffers(product, deps, options);
+  const maxCompetitors = options?.maxCompetitors ?? DEFAULT_MAX_COMPETITORS;
+  const combined = [
+    ...discovery.directOffers.map((offer) => offer.sourceUrl),
+    ...discovery.urls,
+  ];
+  return Array.from(new Set(combined)).slice(0, maxCompetitors);
 }
 
 // BE-13: Parallel competitor scraping via Scrape.do (Promise.allSettled + concurrency limit)
@@ -606,7 +1119,7 @@ export async function scrapeCompetitors(
           ...options?.cleanOptions,
           sourceUrl: safeUrl,
         });
-        return { url: safeUrl, cleaned };
+        return { url: safeUrl, cleaned, networkJson: scraped.networkJson };
       }),
     );
 
@@ -706,11 +1219,134 @@ export async function analyzeCompetitorPage(
   return wiroClient.generateJson(prompt, analyzedCompetitorPageSchema);
 }
 
+function mergeCompetitorListingDeterministically(
+  product: ProductIdentity,
+  page: ScrapedCompetitorPage,
+  analyzed: AnalyzedCompetitorPage,
+): CompetitorListing {
+  const networkExtracted = extractReviewsAndFaqsFromNetworkJson(
+    page.networkJson ?? [],
+  );
+  const structuredPrice = page.cleaned.structuredData?.price;
+  const price =
+    typeof structuredPrice === "number" && structuredPrice > 0
+      ? structuredPrice
+      : analyzed.price;
+  const currency =
+    page.cleaned.structuredData?.currency ?? analyzed.currency ?? "TRY";
+  const inStock =
+    page.cleaned.structuredData?.inStock ?? analyzed.inStock;
+
+  const reviews = Array.from(
+    new Set([
+      ...(page.cleaned.extractedReviews ?? []),
+      ...networkExtracted.reviews,
+      ...analyzed.reviews,
+    ]),
+  )
+    .map((r) => r.trim())
+    .filter(Boolean)
+    .slice(0, 25);
+
+  const questions = Array.from(
+    new Set([
+      ...(page.cleaned.extractedQuestions ?? []),
+      ...networkExtracted.questions,
+      ...analyzed.questions,
+    ]),
+  )
+    .map((q) => q.trim())
+    .filter(Boolean)
+    .slice(0, 25);
+
+  return competitorListingSchema.parse({
+    sourceUrl: page.url,
+    title: analyzed.title || page.cleaned.title || product.name,
+    price,
+    currency,
+    inStock,
+    variantMatch: analyzed.variantMatch,
+    reviews,
+    questions,
+  });
+}
+
+async function scrapeAndAnalyzeCompetitors(
+  urls: string[],
+  product: ProductIdentity,
+  deps: AcquisitionDeps | undefined,
+  options: AcquisitionOptions | undefined,
+  competitors: CompetitorListing[],
+  failedCompetitors: CompetitorScrapeFailure[],
+  maxCompetitors: number,
+  startTime: number,
+): Promise<void> {
+  if (urls.length === 0 || competitors.length >= maxCompetitors) return;
+
+  const concurrency = Math.max(1, options?.concurrency ?? DEFAULT_CONCURRENCY);
+  const analyzeConcurrency = Math.min(
+    DEFAULT_ANALYZE_CONCURRENCY,
+    Math.max(1, options?.concurrency ?? DEFAULT_ANALYZE_CONCURRENCY),
+  );
+
+  for (let i = 0; i < urls.length; i += concurrency) {
+    if (competitors.length >= maxCompetitors) break;
+    if (options?.signal?.aborted) break;
+    if (Date.now() - startTime >= ACQUISITION_DEADLINE_MS) break;
+
+    const batchUrls = urls.slice(i, i + concurrency);
+    const { pages, failures } = await scrapeCompetitors(batchUrls, deps, {
+      concurrency,
+      scrapeOptions: options?.scrapeOptions,
+      cleanOptions: options?.cleanOptions,
+      signal: options?.signal,
+    });
+    failedCompetitors.push(...failures);
+
+    for (let j = 0; j < pages.length; j += analyzeConcurrency) {
+      if (competitors.length >= maxCompetitors) break;
+      if (options?.signal?.aborted) break;
+      if (Date.now() - startTime >= ACQUISITION_DEADLINE_MS) break;
+
+      const analyzeBatch = pages.slice(j, j + analyzeConcurrency);
+      const settled = await Promise.allSettled(
+        analyzeBatch.map(async (page): Promise<CompetitorListing | null> => {
+          const analyzed = await analyzeCompetitorPage(product, page, deps);
+          if (!analyzed.isSameProduct) {
+            return null;
+          }
+          return mergeCompetitorListingDeterministically(product, page, analyzed);
+        }),
+      );
+
+      settled.forEach((outcome, index) => {
+        if (competitors.length >= maxCompetitors) return;
+        if (outcome.status === "fulfilled") {
+          if (outcome.value) {
+            competitors.push(outcome.value);
+          }
+        } else {
+          const reason = outcome.reason;
+          failedCompetitors.push({
+            url: analyzeBatch[index].url,
+            error: reason instanceof Error ? reason.message : String(reason),
+          });
+        }
+      });
+    }
+  }
+}
+
 export async function runAcquisition(
   sourceUrl: string,
   deps?: AcquisitionDeps,
   options?: AcquisitionOptions,
 ): Promise<AcquisitionResult> {
+  const startTime = Date.now();
+  const scrapeClient = resolveOptionalScrapeClient(deps);
+  const startCredits = scrapeClient?.getSpentCredits?.() ?? 0;
+  const maxCompetitors = options?.maxCompetitors ?? DEFAULT_MAX_COMPETITORS;
+
   const productPage = await fetchProductPage(sourceUrl, deps, {
     scrapeOptions: options?.scrapeOptions,
     cleanOptions: options?.cleanOptions,
@@ -724,59 +1360,63 @@ export async function runAcquisition(
   );
   options?.onProductIdentified?.(product);
 
-  const competitorUrls = await identifyCompetitorUrls(product, deps, {
-    maxCompetitors: options?.maxCompetitors,
+  const discovery = await discoverCompetitorOffers(product, deps, {
+    maxCompetitors,
     signal: options?.signal,
   });
 
-  const { pages, failures } = await scrapeCompetitors(competitorUrls, deps, {
-    concurrency: options?.concurrency,
-    scrapeOptions: options?.scrapeOptions,
-    cleanOptions: options?.cleanOptions,
-    signal: options?.signal,
-  });
+  const competitors: CompetitorListing[] = [
+    ...discovery.directOffers.slice(0, maxCompetitors),
+  ];
+  const failedCompetitors: CompetitorScrapeFailure[] = [];
 
-  const competitors: CompetitorListing[] = [];
-  const failedCompetitors: CompetitorScrapeFailure[] = [...failures];
-  const analyzeConcurrency = Math.min(
-    DEFAULT_ANALYZE_CONCURRENCY,
-    Math.max(1, options?.concurrency ?? DEFAULT_ANALYZE_CONCURRENCY),
+  await scrapeAndAnalyzeCompetitors(
+    discovery.urls,
+    product,
+    deps,
+    options,
+    competitors,
+    failedCompetitors,
+    maxCompetitors,
+    startTime,
   );
 
-  for (let i = 0; i < pages.length; i += analyzeConcurrency) {
-    const batch = pages.slice(i, i + analyzeConcurrency);
-    const settled = await Promise.allSettled(
-      batch.map(async (page): Promise<CompetitorListing | null> => {
-        const analyzed = await analyzeCompetitorPage(product, page, deps);
-        if (!analyzed.isSameProduct) {
-          return null;
-        }
-        return competitorListingSchema.parse({
-          sourceUrl: page.url,
-          title: analyzed.title || page.cleaned.title || product.name,
-          price: analyzed.price,
-          currency: analyzed.currency,
-          inStock: analyzed.inStock,
-          variantMatch: analyzed.variantMatch,
-          reviews: analyzed.reviews,
-          questions: analyzed.questions,
-        });
-      }),
-    );
+  // SD-14: Adaptive re-discovery if round 1 yields < 2 verified sellers
+  if (
+    competitors.length < MIN_VERIFIED_SELLERS &&
+    !options?.signal?.aborted &&
+    Date.now() - startTime < ACQUISITION_DEADLINE_MS - 4_000
+  ) {
+    const fallbackQuery = buildSimplifiedFallbackQuery(product);
+    if (fallbackQuery) {
+      const triedUrls = [
+        ...competitors.map((c) => c.sourceUrl),
+        ...discovery.urls,
+        ...failedCompetitors.map((f) => f.url),
+      ];
+      const round2 = await discoverCompetitorOffers(product, deps, {
+        maxCompetitors,
+        signal: options?.signal,
+        queryOverride: fallbackQuery,
+        excludeUrls: triedUrls,
+      });
 
-    settled.forEach((outcome, index) => {
-      if (outcome.status === "fulfilled") {
-        if (outcome.value) {
-          competitors.push(outcome.value);
-        }
-      } else {
-        const reason = outcome.reason;
-        failedCompetitors.push({
-          url: batch[index].url,
-          error: reason instanceof Error ? reason.message : String(reason),
-        });
+      for (const offer of round2.directOffers) {
+        if (competitors.length >= maxCompetitors) break;
+        competitors.push(offer);
       }
-    });
+
+      await scrapeAndAnalyzeCompetitors(
+        round2.urls,
+        product,
+        deps,
+        options,
+        competitors,
+        failedCompetitors,
+        maxCompetitors,
+        startTime,
+      );
+    }
   }
 
   const verifiedSourceUrls = Array.from(
@@ -784,11 +1424,36 @@ export async function runAcquisition(
   );
   const hasMinimumSources = verifiedSourceUrls.length >= 2;
 
+  const productNetExtracted = extractReviewsAndFaqsFromNetworkJson(
+    productPage.networkJson ?? [],
+  );
+  const allReviews = new Set<string>([
+    ...(productPage.cleaned.extractedReviews ?? []),
+    ...productNetExtracted.reviews,
+    ...competitors.flatMap((c) => c.reviews),
+  ]);
+  const allQuestions = new Set<string>([
+    ...(productPage.cleaned.extractedQuestions ?? []),
+    ...productNetExtracted.questions,
+    ...competitors.flatMap((c) => c.questions),
+  ]);
+  const endCredits = scrapeClient?.getSpentCredits?.() ?? 0;
+
   return {
     product,
     competitors,
     failedCompetitors,
     verifiedSourceUrls,
     hasMinimumSources,
+    acquisitionMetrics: {
+      durationMs: Date.now() - startTime,
+      totalCredits: Math.max(0, endCredits - startCredits),
+      sellerCount: competitors.length,
+      reviewCount: allReviews.size,
+      questionCount: allQuestions.size,
+      recoveredFrom404: Boolean(productPage.recoveredFrom404),
+      usedAmazonPlugin: Boolean(productPage.usedAmazonPlugin),
+      usedShoppingProductApi: discovery.usedShoppingProductApi,
+    },
   };
 }

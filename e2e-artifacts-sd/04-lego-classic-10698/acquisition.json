@@ -1,0 +1,16 @@
+{
+  "slug": "04-lego-classic-10698",
+  "url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+  "status": "error",
+  "durationMs": 45001,
+  "under30s": false,
+  "totalCredits": 63,
+  "verifiedSources": 0,
+  "sellers": 0,
+  "reviews": 0,
+  "questions": 0,
+  "recoveredFrom404": false,
+  "usedAmazonPlugin": false,
+  "usedShoppingProductApi": false,
+  "error": "Scrape.do request failed with HTTP 404"
+}

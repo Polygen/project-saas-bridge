@@ -1,0 +1,68 @@
+{
+  "product": {
+    "name": "Atomik Alışkanlıklar",
+    "brand": "PEGASUS YAYINLARI",
+    "category": "Kitap > Kişisel Gelişim",
+    "sku": "K540793",
+    "variants": [
+      "Atomik Alışkanlıklar Sticker Seti",
+      "Atomik Alışkanlıklar Ayraç Seti",
+      "Atomik Alışkanlıklar Çalışma Kitabı",
+      "Atomik Alışkanlıklar Kutulu Özel Set",
+      "Atomik Alışkanlıklar - Küçük Alışkanlıklar Takım Set"
+    ],
+    "imageUrls": [
+      "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:800/wh:d428ec94a",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12351767/wh:52ae45f46",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12235349/wh:5a71fbff5",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+      "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+      "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89"
+    ],
+    "specs": {
+      "Yazar": "James Clear",
+      "Çevirmen": "Sevinç Seyla Tezcan",
+      "Yayın Tarihi": "08.05.2020",
+      "Orijinal Adı": "Atomic Habits",
+      "ISBN": "9786052998380",
+      "Dil": "TÜRKÇE",
+      "Sayfa Sayısı": "352",
+      "Cilt Tipi": "Karton Kapak",
+      "Kağıt Cinsi": "Kitap Kağıdı",
+      "Boyut": "13.5 x 21 cm",
+      "Liste Fiyatı": "450,00TL",
+      "Kitapyurdu Fiyatı": "228,20TL"
+    },
+    "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 50110,
+    "totalCredits": 11,
+    "sellerCount": 0,
+    "reviewCount": 14,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

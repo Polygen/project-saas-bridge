@@ -1,0 +1,46 @@
+{
+  "product": {
+    "name": "Anthelios Uvmune 400 Invisible Fluid Tüm Cilt Tipleri İçin Yüksek Koruma SPF50+ Yüz Güneş Kremi 50ML",
+    "brand": "La Roche Posay",
+    "category": "Yüz Güneş Kremi",
+    "sku": null,
+    "variants": [],
+    "imageUrls": [
+      "https://cdn.dsmcdn.com/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+      "https://cdn.dsmcdn.com/mnresize/620/920/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/mnresize/340/520/ty1947/prod/QC_ENRICHMENT/20260825/17/39ee997a-0615-3fba-882a-fd4ac4070f72/1_org_zoom.jpg"
+    ],
+    "specs": {
+      "SPF": "SPF 50 +",
+      "Cilt Tipi": "Tüm Cilt Tipleri",
+      "Görünüm": "Renksiz",
+      "Form": "Krem",
+      "Tip": "Tüp",
+      "Ek Özellik": "Anti Alerjik",
+      "Hacim": "50 ml",
+      "Kullanma Amacı": "Nemlendirici",
+      "Yaşlanma Karşıtı": "Hayır",
+      "Menşei": "FR",
+      "Kutu Durumu": "Kutu yok",
+      "Ürün Güvenliği Bilgisi": "Tehlikeli Değil"
+    },
+    "sourceUrl": "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.trendyol.com/la-roche-posay/anthelios-uvmune-400-invisible-fluid-tum-cilt-tipleri-icin-yuksek-koruma-spf50-yuz-gunes-kremi-50ml-p-5770567"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 50147,
+    "totalCredits": 22,
+    "sellerCount": 0,
+    "reviewCount": 20,
+    "questionCount": 0,
+    "recoveredFrom404": true,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

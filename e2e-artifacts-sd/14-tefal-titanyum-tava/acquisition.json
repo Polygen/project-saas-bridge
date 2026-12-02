@@ -1,0 +1,103 @@
+{
+  "product": {
+    "name": "TEFAL C38506 Titanyum 2X XL Force Tava 28 cm",
+    "brand": "TEFAL",
+    "category": "Tava",
+    "sku": "C38506",
+    "variants": [
+      "28 cm"
+    ],
+    "imageUrls": [
+      "https://cdn.dsmcdn.com/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/ty1000508/1795886128225-kasimsonu_tepe_banner_web_5761x200.gif",
+      "https://cdn.dsmcdn.com/mnresize/620/920/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg",
+      "https://cdn.dsmcdn.com/mnresize/340/520/ty1753/prod/QC_PREP/20250914/13/c1866a19-5b65-30c8-9b76-4264d708e5e1/1_org_zoom.jpg"
+    ],
+    "specs": {
+      "Parça Sayısı": "1 Parça",
+      "Özellik": "Yapışmaz Taban",
+      "Ürün Tipi": "Kızartma Tavası",
+      "Dış Materyal": "Alüminyum",
+      "İç Materyal": "Titanyum",
+      "Boyut/Ebat": "28 cm",
+      "Menşei": "FR",
+      "Materyal": "Titanyum",
+      "Garanti Tipi": "Resmi Distribütör Garantili",
+      "Renk": "Siyah",
+      "Gıda Temas Sembolü": "Hayır"
+    },
+    "sourceUrl": "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755"
+  },
+  "competitors": [
+    {
+      "sourceUrl": "https://www.amazon.com.tr/TEFAL-Ingenio-Force-Titanyum-B%C3%BCy%C3%BCk/dp/B0FLQFJC1V",
+      "title": "Tefal Ingenio XL Force Titanyum 2X Büyük Set 12 Parça",
+      "price": 9899,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.sevgideko.com.tr/urun/tefal-ingenio-xl-force-titanyum-buyuk-set-2x",
+      "title": "Tefal Ingenio XL Force Titanyum 2X Büyük Set 12 Parça",
+      "price": 12000,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.hepsiburada.com/tefal-ingenio-xl-force-titanium-2x-12-parca-tencere-tava-seti-p-HBCV0000L15WZB?magaza=ZEYB%C4%B0L%C4%B0%C5%9E%C4%B0M",
+      "title": "Tefal Ingenio XL Force Titanyum 2X Büyük Set 12 Parça",
+      "price": 15222.65,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.teknosa.com/tefal-ingenio-xl-force-titanyum-2x-buyuk-set-12-parca-p-790694978",
+      "title": "Tefal Ingenio XL Force Titanyum 2X Büyük Set 12 Parça",
+      "price": 9899,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    },
+    {
+      "sourceUrl": "https://www.n11.com/urun/tefal-ingenio-xl-force-titanyum-2x-buyuk-set-12-parca-001-siyah-64950136?magaza=pandorraticaret",
+      "title": "Tefal Ingenio XL Force Titanyum 2X Büyük Set 12 Parça",
+      "price": 9658,
+      "currency": "TRY",
+      "inStock": true,
+      "variantMatch": true,
+      "reviews": [],
+      "questions": []
+    }
+  ],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.trendyol.com/tefal/c38506-titanyum-2x-xlforce-tava-28-cm-p-102321755",
+    "https://www.amazon.com.tr/TEFAL-Ingenio-Force-Titanyum-B%C3%BCy%C3%BCk/dp/B0FLQFJC1V",
+    "https://www.sevgideko.com.tr/urun/tefal-ingenio-xl-force-titanyum-buyuk-set-2x",
+    "https://www.hepsiburada.com/tefal-ingenio-xl-force-titanium-2x-12-parca-tencere-tava-seti-p-HBCV0000L15WZB?magaza=ZEYB%C4%B0L%C4%B0%C5%9E%C4%B0M",
+    "https://www.teknosa.com/tefal-ingenio-xl-force-titanyum-2x-buyuk-set-12-parca-p-790694978",
+    "https://www.n11.com/urun/tefal-ingenio-xl-force-titanyum-2x-buyuk-set-12-parca-001-siyah-64950136?magaza=pandorraticaret"
+  ],
+  "hasMinimumSources": true,
+  "acquisitionMetrics": {
+    "durationMs": 41567,
+    "totalCredits": 21,
+    "sellerCount": 5,
+    "reviewCount": 20,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": true
+  }
+}

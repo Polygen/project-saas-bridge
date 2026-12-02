@@ -1,0 +1,56 @@
+{
+  "product": {
+    "name": "Yoga Matı - 5 Mm - Kahverengi",
+    "brand": "DOMYOS",
+    "category": "Yoga Matı",
+    "sku": "8928286",
+    "variants": [
+      "Kahverengi",
+      "Maun"
+    ],
+    "imageUrls": [
+      "https://contents.mediadecathlon.com/p2940271/k$59e73f3bc780d9d6bae3dddb2f4f0958/picture.jpg",
+      "https://contents.mediadecathlon.com/p2940263/k$a5497573eda45c1fa216dc2723cbb610/picture.jpg",
+      "https://contents.mediadecathlon.com/p2940271/k$59e73f3bc780d9d6bae3dddb2f4f0958/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2940272/k$e2be4cfa4b8fe1f7f83f3031e1b2c8dd/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2832228/k$feaa0540b504e35a0b6cc961debbacd5/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2832247/k$a0c3c614a0cf138cce9a6dd9a9e63d92/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2940273/k$66bb9a4a6a6b6810e3c40dc6c135473b/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2940270/k$609d9bbca570d6e2d886342866df11cb/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2832246/k$92ec008044672bb01fafa7416e97e880/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2790931/k$559cf51935700a2884103fbb80e69079/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2790958/k$24badb35ecb65b3d5cde3e2f161f77e0/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2790960/k$1da83a00614915b0f60a874b1569c225/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/s1188959/k/Impact%20carbone.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2832148/k$7ef11a10bc8aa76bca1cada1c35eaa0f/picture.jpg?format=auto&f=3000x0",
+      "https://contents.mediadecathlon.com/p2918791/k$df9dc9d1f9f46b3428a2aa179a9bed3d/picture.jpg?format=auto&f=3000x0"
+    ],
+    "specs": {
+      "Kalınlık": "5 mm",
+      "Ağırlık": "600 g",
+      "Renk": "Maun",
+      "Kavrama": "Farklı yoga stillerini keşfetmek için doğru miktarda kavrama",
+      "Rahatlık": "İyi bir rahatlık-denge oranı sunan ideal kalınlık",
+      "Taşıma Kolaylığı": "Entegre kayışı sayesinde kolayca taşınır",
+      "Bakım": "Yumuşak bir bez ve sabunlu suyla elde hızlıca temizlenir",
+      "Garanti": "2 yıl"
+    },
+    "sourceUrl": "https://www.decathlon.com.tr/p/yoga-mati-5-mm/_/R-p-360462"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.decathlon.com.tr/p/yoga-mati-5-mm/_/R-p-360462"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 45002,
+    "totalCredits": 40,
+    "sellerCount": 0,
+    "reviewCount": 0,
+    "questionCount": 0,
+    "recoveredFrom404": true,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { cleanHtml, redactPii } from "@/lib/pipeline/html-cleaner";
+import {
+  cleanHtml,
+  extractReviewsAndFaqsFromNetworkJson,
+  redactPii,
+} from "@/lib/pipeline/html-cleaner";
 
 describe("redactPii", () => {
   it("redacts emails, phones, TC-like 11-digit IDs, and credit cards", () => {
@@ -35,6 +39,22 @@ describe("redactPii", () => {
     const { text, count } = redactPii(input);
     expect(text).toBe(input);
     expect(count).toBe(0);
+  });
+
+  it("redacts Turkish IBANs with and without spaces (KVKK)", () => {
+    const input = [
+      "IBAN 1: TR330006100519786457841326",
+      "IBAN 2: TR33 0006 1005 1978 6457 8413 26",
+      "Valid SKU: TR-2026-PRO",
+    ].join("\n");
+
+    const { text, count } = redactPii(input);
+
+    expect(text).not.toContain("TR330006100519786457841326");
+    expect(text).not.toContain("TR33 0006 1005 1978 6457 8413 26");
+    expect(text).toContain("[REDACTED_IBAN]");
+    expect(text).toContain("TR-2026-PRO");
+    expect(count).toBe(2);
   });
 });
 
@@ -118,5 +138,207 @@ describe("cleanHtml", () => {
     const longHtml = `<main><p>${"word ".repeat(200)}</p></main>`;
     const cleaned = cleanHtml(longHtml, { maxTextLength: 50 });
     expect(cleaned.text.length).toBeLessThanOrEqual(50);
+  });
+
+  it("preserves JSON-LD Product, Offer, AggregateRating, Review, and FAQPage before stripping scripts", () => {
+    const jsonLdHtml = `
+      <!doctype html>
+      <html>
+        <head>
+          <title>Pro Espresso Machine</title>
+          <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Product",
+                  "name": "Pro Espresso Machine",
+                  "sku": "ESP-900",
+                  "brand": { "@type": "Brand", "name": "BaristaLab" },
+                  "image": ["https://cdn.example.com/esp-1.jpg", "/esp-2.jpg"],
+                  "offers": {
+                    "@type": "AggregateOffer",
+                    "lowPrice": "14999.50",
+                    "priceCurrency": "TL",
+                    "availability": "https://schema.org/InStock"
+                  },
+                  "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.8",
+                    "reviewCount": "142"
+                  },
+                  "review": [
+                    {
+                      "@type": "Review",
+                      "reviewBody": "Great crema! Contact me at buyer@example.com"
+                    },
+                    {
+                      "@type": "Review",
+                      "description": "Heats up in 30 seconds."
+                    }
+                  ]
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Is the water tank removable?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, 2L removable tank. Call 05321234567 for parts."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          </script>
+        </head>
+        <body>
+          <main><h1>Pro Espresso Machine</h1></main>
+        </body>
+      </html>
+    `;
+
+    const cleaned = cleanHtml(jsonLdHtml, {
+      sourceUrl: "https://store.example.com/p/esp-900",
+    });
+
+    expect(cleaned.structuredData).toEqual({
+      price: 14999.5,
+      currency: "TRY",
+      inStock: true,
+      sku: "ESP-900",
+      brand: "BaristaLab",
+      rating: 4.8,
+      reviewCount: 142,
+    });
+    expect(cleaned.imageUrls).toEqual([
+      "https://cdn.example.com/esp-1.jpg",
+      "https://store.example.com/esp-2.jpg",
+    ]);
+    expect(cleaned.extractedReviews).toEqual([
+      "Great crema! Contact me at [REDACTED_EMAIL]",
+      "Heats up in 30 seconds.",
+    ]);
+    expect(cleaned.extractedQuestions).toEqual([
+      "Is the water tank removable? — Yes, 2L removable tank. Call [REDACTED_PHONE] for parts.",
+    ]);
+    expect(cleaned.dataCompleteness).toEqual({
+      hasTitle: true,
+      hasPrice: true,
+      hasImages: true,
+      hasReviews: true,
+      hasQuestions: true,
+    });
+    expect(cleaned.redactedCount).toBeGreaterThanOrEqual(2);
+    expect(cleaned.text).not.toContain("BaristaLab");
+  });
+
+  it("extracts structured fields from __NEXT_DATA__ and window.__*STATE__ scripts", () => {
+    const hydrationHtml = `
+      <!doctype html>
+      <html>
+        <head><title>Hydrated Product</title></head>
+        <body>
+          <main><h1>Hydrated Product</h1></main>
+          <script id="__NEXT_DATA__" type="application/json">
+            {
+              "props": {
+                "pageProps": {
+                  "product": {
+                    "price": 249.99,
+                    "currency": "$",
+                    "inStock": false,
+                    "images": ["https://cdn.example.com/next-1.jpg"]
+                  }
+                }
+              }
+            }
+          </script>
+          <script>
+            window.__INITIAL_STATE__ = {
+              "reviews": [
+                { "comment": "Solid build, IBAN TR330006100519786457841326" }
+              ],
+              "faqs": [
+                { "soru": "Garanti süresi nedir?" }
+              ]
+            };
+            window.__OTHER__ = true;
+          </script>
+        </body>
+      </html>
+    `;
+
+    const cleaned = cleanHtml(hydrationHtml, {
+      sourceUrl: "https://shop.example.com/p/hydrated",
+    });
+
+    expect(cleaned.structuredData).toMatchObject({
+      price: 249.99,
+      currency: "USD",
+      inStock: false,
+    });
+    expect(cleaned.imageUrls).toContain("https://cdn.example.com/next-1.jpg");
+    expect(cleaned.extractedReviews).toEqual([
+      "Solid build, IBAN [REDACTED_IBAN]",
+    ]);
+    expect(cleaned.extractedQuestions).toEqual(["Garanti süresi nedir?"]);
+    expect(cleaned.redactedCount).toBeGreaterThanOrEqual(1);
+  });
+
+  it("normalizes currency symbols and codes", () => {
+    const makeHtml = (currency: string) => `
+      <html><head>
+        <title>Item</title>
+        <script type="application/ld+json">
+          {"@type":"Product","offers":{"@type":"Offer","price":100,"priceCurrency":"${currency}","availability":"OutOfStock"}}
+        </script>
+      </head><body><main>Item</main></body></html>
+    `;
+
+    expect(cleanHtml(makeHtml("₺")).structuredData?.currency).toBe("TRY");
+    expect(cleanHtml(makeHtml("TL")).structuredData?.currency).toBe("TRY");
+    expect(cleanHtml(makeHtml("$")).structuredData?.currency).toBe("USD");
+    expect(cleanHtml(makeHtml("€")).structuredData?.currency).toBe("EUR");
+    expect(cleanHtml(makeHtml("€")).structuredData?.inStock).toBe(false);
+  });
+});
+
+describe("extractReviewsAndFaqsFromNetworkJson", () => {
+  it("recursively discovers, deduplicates, caps, and redacts reviews and questions", () => {
+    const payloads: unknown[] = [
+      {
+        data: {
+          items: [
+            { reviewBody: "  Harika ürün!  ", id: 1 },
+            { reviewText: "Harika ürün!", id: 2 },
+            { yorum: "Email: test@example.com çok hızlı kargo" },
+            { comment: "TC 12345678901 ile aldım" },
+          ],
+          qna: [
+            { question: "Kargo ücretsiz mi?" },
+            { questionText: "Kargo ücretsiz mi?" },
+            { soru: "Beni 05321234567 arar mısınız?" },
+          ],
+        },
+      },
+      Array.from({ length: 30 }, (_, i) => ({
+        reviewBody: `Review #${i + 1}`,
+      })),
+    ];
+
+    const result = extractReviewsAndFaqsFromNetworkJson(payloads);
+
+    expect(result.reviews).toContain("Harika ürün!");
+    expect(result.reviews).toContain("Email: [REDACTED_EMAIL] çok hızlı kargo");
+    expect(result.reviews).toContain("TC [REDACTED_ID] ile aldım");
+    expect(result.reviews.length).toBeLessThanOrEqual(25);
+    expect(result.questions).toEqual([
+      "Kargo ücretsiz mi?",
+      "Beni [REDACTED_PHONE] arar mısınız?",
+    ]);
   });
 });

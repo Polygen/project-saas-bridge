@@ -1,0 +1,62 @@
+{
+  "product": {
+    "name": "Arzum Okka OK004 Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+    "brand": "Arzum Okka",
+    "category": "Türk Kahvesi Makinesi",
+    "sku": "OK004-5400",
+    "variants": [
+      "Sorgül Buğdayı",
+      "Bakır"
+    ],
+    "imageUrls": [
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+      "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?v=1796071733",
+      "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+      "https://www.arzum.com.tr/lang/tr/tr.webp",
+      "https://www.arzum.com.tr/lang/en/en.webp",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-K.jpg",
+      "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-K.jpg",
+      "https://witcdn.arzum.com.tr/ok004-okka-minio-turk-kahvesi-makinesi-bakir-turk-kahvesi-makinesi-arzum-okka-7246-17-K.jpg",
+      "https://witcdn.arzum.com.tr/ok004-k-okka-minio-turk-kahvesi-makinesi-krom-turk-kahvesi-makinesi-arzum-okka-1075-17-K.jpg",
+      "https://witcdn.arzum.com.tr/ok004-n-okka-minio-turk-kahvesi-makinesi-nar-turk-kahvesi-makinesi-arzum-okka-6885-17-K.jpg",
+      "https://www.arzum.com.tr/Data/EditorFiles/KULLANIM%20KILAVUZLARI/Varl%E2%94%80%E2%96%92k%201.png",
+      "https://witcdn.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/hero-banner1.jpg",
+      "https://www.arzum.com.tr/Data/EditorFiles/detay/ok004-okka-minio-turk-kahvesi-makinesi/ok004-5.png"
+    ],
+    "specs": {
+      "Güç": "480W",
+      "Fincan Kapasitesi": "4",
+      "Taşma Önleyici Sistem": "Var",
+      "Sesli Uyarı Sistemi": "Var",
+      "Işıklı Uyarı Sistemi": "Var",
+      "Emniyet Sistemi": "Var",
+      "Ağır Ateşte İdeal Pişirme": "Var",
+      "Cezve Materyali": "Plastik",
+      "Panel Tipi": "Buton"
+    },
+    "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+  },
+  "competitors": [],
+  "failedCompetitors": [],
+  "verifiedSourceUrls": [
+    "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
+  ],
+  "hasMinimumSources": false,
+  "acquisitionMetrics": {
+    "durationMs": 45707,
+    "totalCredits": 11,
+    "sellerCount": 0,
+    "reviewCount": 0,
+    "questionCount": 0,
+    "recoveredFrom404": false,
+    "usedAmazonPlugin": false,
+    "usedShoppingProductApi": false
+  }
+}
