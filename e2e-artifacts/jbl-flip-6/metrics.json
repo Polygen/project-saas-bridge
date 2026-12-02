@@ -1,0 +1,40 @@
+{
+  "slug": "jbl-flip-6",
+  "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+  "kitId": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+  "shareToken": "99b14894-2021-4803-a7b9-02b5691d8e26",
+  "status": "failed",
+  "stage": "failed",
+  "brunoPassed": false,
+  "pipelineSeconds": 5.83,
+  "totalVideoSeconds": 5.83,
+  "under180sDemoTarget": true,
+  "videoDurationSeconds": null,
+  "videoIn5To8sRange": false,
+  "verifiedSourceCount": 0,
+  "competitorCount": 0,
+  "pdfBytes": 19000,
+  "pdfValidHeader": true,
+  "lifestyleBytes": 0,
+  "videoBytes": 0,
+  "publicShareBytes": 528,
+  "estimatedApiCostUsd": 0.002,
+  "estimatedApiCostBreakdown": {
+    "scrapeDo": {
+      "calls": 2,
+      "usd": 0.002
+    },
+    "wiroGemini3Flash": {
+      "calls": 0,
+      "usd": 0
+    },
+    "falFluxDev": {
+      "generated": false,
+      "usd": 0
+    },
+    "falLtxVideo": {
+      "generated": false,
+      "usd": 0
+    }
+  }
+}

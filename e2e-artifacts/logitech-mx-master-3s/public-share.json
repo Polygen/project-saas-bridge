@@ -1,0 +1,171 @@
+{
+  "id": "337b1a35-c5bb-433e-a9f4-50d7cbf71f68",
+  "share_token": "16c77b9b-1910-4e81-93d1-d617ece37946",
+  "title": "www.amazon.com.tr",
+  "status": "ready",
+  "source_url": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Logitech MX Master 3S Performans Kablosuz Mouse - 8.000 DPI ve Sessiz Tıklama",
+      "description": "Logitech MX Master 3S, 8.000 DPI hassasiyete sahip optik sensörü ve her yüzeyde izleme özelliği ile üstün performans sunan bir kablosuz mousedur. Siyah ve Gri renk seçenekleriyle sunulan bu ergonomik mouse, Magspeed kaydırma tekerleği ve sessiz tıklama özelliği ile donatılmıştır. 7 adet programlanabilir düğmesi ve Çoklu Bilgisayar AKIŞ Kontrolü desteği sayesinde iş akışınızı optimize eder. Bluetooth veya Logi Bolt USB alıcı ile bağlanabilen cihaz, USB-C üzerinden şarj edilebilir ve tam şarjla 70 güne kadar pil ömrü sunar. Windows, macOS, Chrome OS, Linux, iPadOS ve Android işletim sistemleriyle tam uyumludur."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/showcase.mp4?token=[REDACTED]",
+      "videoPath": "3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/lifestyle.jpg?token=[REDACTED]",
+      "videoRequestId": "01a2364f-d550-7a43-9283-983cf4bb361a",
+      "videoPosterPath": "3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/lifestyle.jpg?token=[REDACTED]",
+      "lifestyleImagePath": "3c7d2869-be40-48e2-8bc8-fda35a7e055a/337b1a35-c5bb-433e-a9f4-50d7cbf71f68/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 8079,
+      "minPrice": 4999,
+      "sourceUrls": [
+        "https://www.akakce.com/mouse/en-ucuz-logitech-logitech-mx-master-3s-bluetooth-lazer-fiyati,1961332076.html",
+        "https://www.hepsiburada.com/logitech-mx-master-3s-performans-8000-dpi-optik-sensorlu-sessiz-kablosuz-mouse-beyaz-pm-HBC00002K6WZT",
+        "https://www.akakce.com/mouse/en-ucuz-logitech-mx-master-3s-siyah-bluetooth-lazer-fiyati,1961333736.html",
+        "https://www.vatanbilgisayar.com/logitech-mx-master-3s-kablosuz-performans-mouse-acik-gri.html"
+      ],
+      "medianPrice": 6369.355,
+      "marketPosition": "mid-market"
+    },
+    "product": {
+      "sku": "910-006559",
+      "name": "Logitech MX Master 3S Performans Kablosuz Mouse",
+      "brand": "Logitech",
+      "specs": {
+        "ASIN": "B07W5JKHFZ",
+        "Ağırlık": "0.14 Kilogram",
+        "Hassasiyet": "8.000 DPI",
+        "Pil Ömrü": "70 güne kadar",
+        "Şarj Tipi": "USB-C",
+        "Model Numarası": "910-006559",
+        "Düğme Sayısı": "7",
+        "Ürün Boyutları": "12.5 x 8.4 cm",
+        "Önemli Özellikler": "Magspeed kaydırma, Sessiz tıklama, Herhangi Yüzey İzleme, Programlanabilir Düğmeler, Çoklu Bilgisayar AKIŞ Kontrolü",
+        "Bağlantı Teknolojisi": "Bluetooth, Logi Bolt USB Alıcı",
+        "Uyumlu İşletim Sistemleri": "Windows, macOS, Chrome OS, Linux, iPadOS, Android OS",
+        "Hareket Algılama Teknolojisi": "Optik"
+      },
+      "category": "Mouse'lar",
+      "variants": [
+        "Siyah",
+        "Gri"
+      ],
+      "imageUrls": [
+        "https://m.media-amazon.com/images/G/41/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546775804_.png",
+        "https://m.media-amazon.com/images/G/41/2026/Elifd/SSW/Gupse/New/15/TR26_SSW_400x39_badge._CB780593253_.jpg",
+        "https://m.media-amazon.com/images/I/51dA3NcxD1L.jpg",
+        "https://m.media-amazon.com/images/I/512V4kRs2iL._AC_SX300_SY300_QL70_ML2_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/grey-pixel.gif",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/b2e7e590-2f17-48d8-a339-47d0a8e68991.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/74343e89-e047-4011-b7ff-1a50ab013a48.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/eb31d62d-4e0c-4c8d-a84d-d02f6fb2661e.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f6752957-1077-4418-bfb3-c4a62290a525.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+        "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e51da661-8dfc-4de9-9df8-db82eb6ca8b7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+        "https://m.media-amazon.com/images/I/31frSe9UnqL._SS75_.jpg",
+        "https://images-na.ssl-images-amazon.com/images/G/01/x-locale/common/transparent-pixel._V192234675_.gif",
+        "https://m.media-amazon.com/images/I/31frSe9UnqL._AC_.jpg",
+        "https://m.media-amazon.com/images/G/41/personalization/ybh/loading-4x-gray._CB485916902_.gif"
+      ],
+      "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": 4999,
+        "title": "Logitech Mx Master 3S Şarjlı Sessiz Ergonomik Optik Kablosuz Mouse",
+        "inStock": true,
+        "reviews": [
+          "4.999,00 TL'den başlayan fırsatları yakala!",
+          "Logitech Mx Master 3S Şarjlı Sessiz Ergonomik Optik Kablosuz Mouse Yorumları"
+        ],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.akakce.com/mouse/en-ucuz-logitech-logitech-mx-master-3s-bluetooth-lazer-fiyati,1961332076.html",
+        "variantMatch": true
+      },
+      {
+        "price": 7039.66,
+        "title": "Logitech 910-006560 MX Master 3S Kablosuz Performans Mouse Açık Gri",
+        "inStock": true,
+        "reviews": [
+          "Bu ürünü tam olarak 2 aydır kullanıyorum ve yazılımla ilgilenen birisi olarak çok işime yarıyor, çok memnunum.",
+          "Çok hızlı sevk. Ürün inanılmaz rahat. Tuş fonksiyonları muhteşem. Mouse hızı çok iyi. Ele oturuş ve hissiyat mükemmel.",
+          "Ürünün malzeme kalitesi gerçekten premium, bunu elinize ilk aldığınızda hissedebiliyorsunuz. Ona rağmen ağır bir ürün değil. Tıklama sesleri yok denecek kadar az ama yine de tıkladığınızı güzel hissettiriyor.",
+          "İyi yanları: tam ele oturuyor, click sesi çok tatmin edici ve sessiz toplantılarda mikrofona hiç yansımıyor, scroll sürekli olarak sonsuz değil hızlıca scroll yapılınca sonsuz dönüyor yavaş çevirince normal çalışıyor."
+        ],
+        "currency": "TRY",
+        "questions": [
+          "Soru Cevap 91"
+        ],
+        "sourceUrl": "https://www.hepsiburada.com/logitech-mx-master-3s-performans-8000-dpi-optik-sensorlu-sessiz-kablosuz-mouse-beyaz-pm-HBC00002K6WZT",
+        "variantMatch": false
+      },
+      {
+        "price": 5699.05,
+        "title": "Logitech Mx Master 3S 910-006559 Siyah Şarjlı Sessiz Ergonomik Optik Kablosuz Mouse",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.akakce.com/mouse/en-ucuz-logitech-mx-master-3s-siyah-bluetooth-lazer-fiyati,1961333736.html",
+        "variantMatch": true
+      },
+      {
+        "price": null,
+        "title": "Logitech Mx Master 3s Bluetooth Edition Performans 8000 Dpı Optik Sensörlü Sessiz Kablosuz Mouse, Siyah",
+        "inStock": true,
+        "reviews": [
+          "Mouse elime hızlıca ulaştı. Zaten daha önce denediğim bir mouse idi. Elbette çok beğendim. Hem sessiz hem hızlı hem de birçok işleve sahip.",
+          "Bluetooth versiyon olduğunu görmeden aldım ama yine de iş görür kaliteli cihaz",
+          "Ergonomik ve fonksiyonel",
+          "Eğer bu mouse ise şimdiye kadar kullandıklarım neydi diye sorguladım, gerçektende çok rahat bir kullanıma sahip, cihazlar arası geçiş yapması ise çok hızlı bir şekilde gerçekleşiyor.",
+          "Ele çok güzel oturuyor. Bluetooth üzerinden bağlanarak MACBOOK AİR ile kullanıyorum çok memnunum."
+        ],
+        "currency": "TRY",
+        "questions": [
+          "Soru Cevap 12"
+        ],
+        "sourceUrl": "https://www.hepsiburada.com/logitech-mx-master-3s-bluetooth-edition-performans-8000-dpi-optik-sensorlu-sessiz-kablosuz-mouse-siyah-pm-HBC0000ASTKHU",
+        "variantMatch": true
+      },
+      {
+        "price": 8079,
+        "title": "Logitech MX Master 3S Kablosuz Performans Mouse - Açık Gri",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.vatanbilgisayar.com/logitech-mx-master-3s-kablosuz-performans-mouse-acik-gri.html",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": true,
+      "hasQuestions": true,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 6
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+      "https://www.akakce.com/mouse/en-ucuz-logitech-logitech-mx-master-3s-bluetooth-lazer-fiyati,1961332076.html",
+      "https://www.hepsiburada.com/logitech-mx-master-3s-performans-8000-dpi-optik-sensorlu-sessiz-kablosuz-mouse-beyaz-pm-HBC00002K6WZT",
+      "https://www.akakce.com/mouse/en-ucuz-logitech-mx-master-3s-siyah-bluetooth-lazer-fiyati,1961333736.html",
+      "https://www.hepsiburada.com/logitech-mx-master-3s-bluetooth-edition-performans-8000-dpi-optik-sensorlu-sessiz-kablosuz-mouse-siyah-pm-HBC0000ASTKHU",
+      "https://www.vatanbilgisayar.com/logitech-mx-master-3s-kablosuz-performans-mouse-acik-gri.html"
+    ]
+  },
+  "created_at": "2026-12-02T10:31:50.606157+00:00",
+  "updated_at": "2026-12-02T10:34:02.933355+00:00"
+}

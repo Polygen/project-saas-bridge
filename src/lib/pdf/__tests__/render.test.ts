@@ -1,6 +1,22 @@
+import { isValidElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { renderSalesKitPdf } from "@/lib/pdf/render";
+import { SalesKitDocument } from "@/lib/pdf/sales-kit-document";
 import type { SalesKit } from "@/types/sales-kit";
+
+function collectText(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(collectText).join(" ");
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    const type = node.type;
+    if (typeof type === "function") {
+      return collectText((type as (props: unknown) => ReactNode)(node.props));
+    }
+    return collectText(node.props?.children);
+  }
+  return "";
+}
 
 const BASE_IDS = {
   id: "11111111-1111-4111-8111-111111111111",
@@ -247,5 +263,71 @@ describe("renderSalesKitPdf", () => {
 
     expect(Buffer.isBuffer(emptyMediaBuffer)).toBe(true);
     expect(emptyMediaBuffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  });
+
+  it("renders competitor stock status and insight evidence quotes", async () => {
+    const kitWithCompetitorsAndEvidence: SalesKit = {
+      ...BASE_IDS,
+      title: "Rakip ve Kanıt Kiti",
+      status: "ready",
+      source_url: "https://example.com/item",
+      file_path: null,
+      payload: {
+        competitors: [
+          {
+            sourceUrl: "https://comp-a.example.com/p",
+            title: "Rakip A Kulaklık",
+            price: 2750,
+            currency: "TRY",
+            inStock: true,
+            variantMatch: true,
+            reviews: [],
+            questions: [],
+          },
+          {
+            sourceUrl: "https://comp-b.example.com/p",
+            title: "Rakip B Kulaklık",
+            price: null,
+            currency: "TRY",
+            inStock: false,
+            variantMatch: true,
+            reviews: [],
+            questions: [],
+          },
+        ],
+        insights: [
+          {
+            text: "Pil ömrü beklentileri aşıyor.",
+            category: "praise",
+            count: 18,
+            sourceUrls: ["https://comp-a.example.com/p#reviews"],
+            evidence: [
+              "Şarjı bir hafta rahat gidiyor.",
+              "Uzun yolculukta hiç yarı yolda bırakmadı.",
+            ],
+          },
+        ],
+      },
+    };
+
+    const text = collectText(
+      SalesKitDocument({ kit: kitWithCompetitorsAndEvidence }),
+    );
+    expect(text).toContain("Rakip Fiyat ve Stok Durumu");
+    expect(text).toContain("Rakip A Kulaklık");
+    expect(text).toContain("2750 TRY");
+    expect(text).toContain("Stokta");
+    expect(text).toContain("https://comp-a.example.com/p");
+    expect(text).toContain("Rakip B Kulaklık");
+    expect(text).toContain("Fiyat yok");
+    expect(text).toContain("Stok Yok");
+    expect(text).toContain("https://comp-b.example.com/p");
+    expect(text).toContain('Kanıt:');
+    expect(text).toContain('"Şarjı bir hafta rahat gidiyor."');
+    expect(text).toContain('"Uzun yolculukta hiç yarı yolda bırakmadı."');
+
+    const buffer = await renderSalesKitPdf(kitWithCompetitorsAndEvidence);
+    expect(Buffer.isBuffer(buffer)).toBe(true);
+    expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 });

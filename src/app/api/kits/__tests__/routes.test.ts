@@ -596,6 +596,47 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
         },
       });
     });
+
+    it("uses permanent share video redirect URL in PDF when share_token and videoPath exist", async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: "user-1" } },
+        error: null,
+      });
+      const SHARE_TOKEN = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+      const kit = makeKit({
+        share_token: SHARE_TOKEN,
+        payload: {
+          stage: "ready",
+          media: {
+            lifestyleImagePath: "u1/k1/lifestyle.png",
+            videoPath: "u1/k1/showcase.mp4",
+            status: "ready",
+          },
+        },
+      });
+      mockGetSalesKitById.mockResolvedValue(kit);
+
+      const imgBuffer = Buffer.from("png-bytes");
+      mockDownloadStorageFile.mockResolvedValue(imgBuffer);
+      const pdfBytes = Buffer.from("%PDF-1.4 permanent video pdf");
+      mockRenderSalesKitPdf.mockResolvedValue(pdfBytes);
+
+      const { GET } = await import("@/app/api/kits/[id]/pdf/route");
+      const res = await GET(
+        new Request(`https://app.example.com/api/kits/${KIT_ID}/pdf`),
+        { params: Promise.resolve({ id: KIT_ID }) },
+      );
+
+      expect(res.status).toBe(200);
+      expect(mockCreateSignedMediaUrls).not.toHaveBeenCalled();
+      expect(mockRenderSalesKitPdf).toHaveBeenCalledWith(kit, {
+        media: {
+          lifestyleImageSrc: imgBuffer,
+          videoCoverSrc: imgBuffer,
+          videoLinkUrl: `https://app.example.com/api/public/kits/${SHARE_TOKEN}/video`,
+        },
+      });
+    });
   });
 
   describe("POST /api/auth/anonymous (BE-41)", () => {
@@ -691,6 +732,89 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
       );
       expect(json.payload.media.videoUrl).toBe(
         "https://signed.example.com/showcase.mp4",
+      );
+    });
+  });
+
+  describe("GET /api/public/kits/[token]/video", () => {
+    const SHARE_TOKEN = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+
+    it("returns 400 for invalid share token", async () => {
+      const { GET } = await import(
+        "@/app/api/public/kits/[token]/video/route"
+      );
+      const res = await GET(
+        new Request("http://localhost/api/public/kits/bad-token/video"),
+        { params: Promise.resolve({ token: "bad-token" }) },
+      );
+      expect(res.status).toBe(400);
+    });
+
+    it("returns 404 when share token is not found", async () => {
+      mockGetSalesKitByShareToken.mockResolvedValue(null);
+      const { GET } = await import(
+        "@/app/api/public/kits/[token]/video/route"
+      );
+      const res = await GET(
+        new Request(`http://localhost/api/public/kits/${SHARE_TOKEN}/video`),
+        { params: Promise.resolve({ token: SHARE_TOKEN }) },
+      );
+      expect(res.status).toBe(404);
+    });
+
+    it("returns 404 when kit has no videoPath", async () => {
+      mockGetSalesKitByShareToken.mockResolvedValue(
+        makeKit({
+          share_token: SHARE_TOKEN,
+          payload: {
+            stage: "ready",
+            media: { status: "ready" },
+          },
+        }),
+      );
+      const { GET } = await import(
+        "@/app/api/public/kits/[token]/video/route"
+      );
+      const res = await GET(
+        new Request(`http://localhost/api/public/kits/${SHARE_TOKEN}/video`),
+        { params: Promise.resolve({ token: SHARE_TOKEN }) },
+      );
+      expect(res.status).toBe(404);
+      expect(mockCreateSignedMediaUrls).not.toHaveBeenCalled();
+    });
+
+    it("returns 302 redirect to fresh signed video URL with private, no-store cache control", async () => {
+      const media = {
+        videoPath: "u1/k1/showcase.mp4",
+        status: "ready" as const,
+      };
+      mockGetSalesKitByShareToken.mockResolvedValue(
+        makeKit({
+          share_token: SHARE_TOKEN,
+          payload: { stage: "ready", media },
+        }),
+      );
+      mockCreateSignedMediaUrls.mockResolvedValue({
+        ...media,
+        videoUrl: "https://signed.example.com/fresh-showcase.mp4?token=abc",
+      });
+
+      const { GET } = await import(
+        "@/app/api/public/kits/[token]/video/route"
+      );
+      const res = await GET(
+        new Request(`http://localhost/api/public/kits/${SHARE_TOKEN}/video`),
+        { params: Promise.resolve({ token: SHARE_TOKEN }) },
+      );
+
+      expect(res.status).toBe(302);
+      expect(res.headers.get("Location")).toBe(
+        "https://signed.example.com/fresh-showcase.mp4?token=abc",
+      );
+      expect(res.headers.get("Cache-Control")).toBe("private, no-store");
+      expect(mockCreateSignedMediaUrls).toHaveBeenCalledWith(
+        expect.objectContaining({ videoPath: "u1/k1/showcase.mp4" }),
+        mockAdminClient,
       );
     });
   });

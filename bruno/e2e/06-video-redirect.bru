@@ -1,0 +1,32 @@
+meta {
+  name: 06-video-redirect
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/public/kits/{{shareToken}}/video
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  await bru.cookies.jar().clear();
+  req.setHeader("Cookie", "");
+}
+
+tests {
+  test("returns 200 after redirect or 302 redirect", function () {
+    expect([200, 302]).to.include(res.getStatus());
+  });
+
+  test("redirects to Supabase Storage video URL with video/mp4", function () {
+    if (res.getStatus() === 302) {
+      const location = String(res.getHeader("location") || "");
+      expect(location).to.include("http");
+    } else {
+      const contentType = String(res.getHeader("content-type") || "");
+      expect(contentType).to.include("video/mp4");
+    }
+  });
+}

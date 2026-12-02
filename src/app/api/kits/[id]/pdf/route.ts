@@ -13,7 +13,7 @@ import type { MediaAssets } from "@/types/sales-kit";
 const uuidSchema = z.string().uuid();
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> },
 ): Promise<Response> {
   const supabase = await createClient();
@@ -48,20 +48,32 @@ export async function GET(
   let pdfBuffer: Buffer;
   if (hasLifestylePath || hasVideoPath) {
     const storageClient = supabase as unknown as StorageSupabaseClient;
+    const shareToken =
+      typeof kit.share_token === "string" && kit.share_token.trim().length > 0
+        ? kit.share_token.trim()
+        : null;
     const [lifestyleBuffer, signedMedia] = await Promise.all([
       hasLifestylePath
         ? downloadStorageFile(rawMedia!.lifestyleImagePath!, storageClient)
         : Promise.resolve(null),
-      hasVideoPath
+      hasVideoPath && !shareToken
         ? createSignedMediaUrls(rawMedia as MediaAssets, storageClient)
         : Promise.resolve(null),
     ]);
+
+    const baseUrl =
+      process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, "") ||
+      new URL(request.url).origin;
+    const videoLinkUrl =
+      hasVideoPath && shareToken
+        ? `${baseUrl}/api/public/kits/${shareToken}/video`
+        : (signedMedia?.videoUrl ?? undefined);
 
     const lifestyleImageSrc = lifestyleBuffer ?? undefined;
     const resolvedMedia: ResolvedPdfMedia = {
       lifestyleImageSrc,
       videoCoverSrc: lifestyleImageSrc,
-      videoLinkUrl: signedMedia?.videoUrl ?? undefined,
+      videoLinkUrl,
     };
 
     pdfBuffer = await renderSalesKitPdf(kit, { media: resolvedMedia });

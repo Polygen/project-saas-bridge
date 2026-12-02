@@ -1,0 +1,40 @@
+{
+  "slug": "philips-airfryer-xxl",
+  "sourceUrl": "https://www.trendyol.com/philips/premium-airfryer-xxlrapid-air-teknolojisi-7-2-lt-1-4-kg-fat-removal-teknolojisi-hd9650-90-p-14262809",
+  "kitId": "33a281ba-8a9b-4e68-b164-cb5fdd759a34",
+  "shareToken": "a655f6c6-04ba-4d5f-b7b4-801ff83b0e5b",
+  "status": "ready",
+  "stage": "ready",
+  "brunoPassed": true,
+  "pipelineSeconds": 65.18,
+  "totalVideoSeconds": 65.18,
+  "under180sDemoTarget": true,
+  "videoDurationSeconds": 5.042,
+  "videoIn5To8sRange": true,
+  "verifiedSourceCount": 3,
+  "competitorCount": 2,
+  "pdfBytes": 1490053,
+  "pdfValidHeader": true,
+  "lifestyleBytes": 727394,
+  "videoBytes": 634570,
+  "publicShareBytes": 7332,
+  "estimatedApiCostUsd": 0.067,
+  "estimatedApiCostBreakdown": {
+    "scrapeDo": {
+      "calls": 4,
+      "usd": 0.004
+    },
+    "wiroGemini3Flash": {
+      "calls": 2,
+      "usd": 0.003
+    },
+    "falFluxDev": {
+      "generated": true,
+      "usd": 0.025
+    },
+    "falLtxVideo": {
+      "generated": true,
+      "usd": 0.035
+    }
+  }
+}

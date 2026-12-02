@@ -1,0 +1,495 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "e2e/01-anonymous-auth.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/auth/anonymous",
+          "headers": {
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "set-cookie": "[REDACTED]",
+            "date": "Wed, 02 Dec 2026 10:36:38 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "userId": "4ac21492-97e8-461c-98dd-63f719929db7",
+            "isAnonymous": true
+          },
+          "url": "http://localhost/api/auth/anonymous",
+          "responseTime": 384,
+          "duration": 384,
+          "size": 68
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "Y7t3Mxd3ILv9bS6CCV24q"
+          },
+          {
+            "description": "returns UUID userId and isAnonymous true",
+            "status": "pass",
+            "uid": "x0wk9E7gHSURSFbVfxY_r"
+          },
+          {
+            "description": "saves sessionCookie and anonUserId",
+            "status": "pass",
+            "uid": "IVbkOsKHFfwn1xelJ2Sa-"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.630562805,
+        "name": "01-anonymous-auth",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
+        "path": "e2e/01-anonymous-auth",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/02-create-kit.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "http://localhost:3000/api/kits",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": "application/json"
+          },
+          "data": "{\n  \"source_url\": \"https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html\"\n}"
+        },
+        "response": {
+          "status": 202,
+          "statusText": "Accepted",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 10:36:39 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+            "user_id": "4ac21492-97e8-461c-98dd-63f719929db7",
+            "share_token": "99b14894-2021-4803-a7b9-02b5691d8e26",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T10:36:39.249667+00:00",
+            "updated_at": "2026-12-02T10:36:39.249667+00:00"
+          },
+          "url": "http://localhost/api/kits",
+          "responseTime": 276,
+          "duration": 276,
+          "size": 485
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 202 Accepted",
+            "status": "pass",
+            "uid": "lLu9DMpMCjlYSEHdDeMOv"
+          },
+          {
+            "description": "returns queued processing kit with UUID id and share_token",
+            "status": "pass",
+            "uid": "oNuzG0cxcekBeaWvrPCTp"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.43839369,
+        "name": "02-create-kit",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
+        "path": "e2e/02-create-kit",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 10:36:39 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+            "user_id": "4ac21492-97e8-461c-98dd-63f719929db7",
+            "share_token": "99b14894-2021-4803-a7b9-02b5691d8e26",
+            "title": "www.vatanbilgisayar.com",
+            "status": "processing",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": null,
+              "stage": "queued",
+              "progress": 5,
+              "stageMessage": "İstek sıraya alındı"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T10:36:39.249667+00:00",
+            "updated_at": "2026-12-02T10:36:39.470613+00:00"
+          },
+          "url": "http://localhost/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+          "responseTime": 190,
+          "duration": 190,
+          "size": 498
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "C28fNeijqrkQ2xLsupLrX"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "nextRequestName": "03-poll-pipeline",
+        "shouldStopRunnerExecution": false,
+        "runDuration": 5.367264592,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/03-poll-pipeline.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 10:36:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+            "user_id": "4ac21492-97e8-461c-98dd-63f719929db7",
+            "share_token": "99b14894-2021-4803-a7b9-02b5691d8e26",
+            "title": "www.vatanbilgisayar.com",
+            "status": "failed",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": "Scrape.do request failed with HTTP 404",
+              "stage": "failed",
+              "progress": 20,
+              "stageMessage": "İşlem başarısız oldu"
+            },
+            "file_path": null,
+            "created_at": "2026-12-02T10:36:39.249667+00:00",
+            "updated_at": "2026-12-02T10:36:40.706278+00:00"
+          },
+          "url": "http://localhost/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+          "responseTime": 314,
+          "duration": 314,
+          "size": 533
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "kit reaches ready status with 100% progress",
+            "status": "fail",
+            "error": "expected 'failed' to equal 'ready'",
+            "uid": "kRYsuynNWWiAEmuvIMIrh"
+          },
+          {
+            "description": "dataQuality.hasMinimumSources is true",
+            "status": "fail",
+            "error": "expected undefined to be an object",
+            "uid": "XgP4MUIuyVEnQg7WWUVwg"
+          },
+          {
+            "description": "payload.media.lifestyleImageUrl is present",
+            "status": "fail",
+            "error": "expected undefined to be a string",
+            "uid": "r92aH4v8bQSVKLPpqbU4e"
+          },
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "yMiYnMg3gIgPPUDrka8Dr"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.459111349,
+        "name": "03-poll-pipeline",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
+        "path": "e2e/03-poll-pipeline",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/04-public-share.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/99b14894-2021-4803-a7b9-02b5691d8e26",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "cache-control": "private, no-store",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 10:36:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "id": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+            "share_token": "99b14894-2021-4803-a7b9-02b5691d8e26",
+            "title": "www.vatanbilgisayar.com",
+            "status": "failed",
+            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+            "payload": {
+              "error": "Scrape.do request failed with HTTP 404",
+              "stage": "failed",
+              "progress": 20,
+              "stageMessage": "İşlem başarısız oldu"
+            },
+            "created_at": "2026-12-02T10:36:39.249667+00:00",
+            "updated_at": "2026-12-02T10:36:40.706278+00:00"
+          },
+          "url": "http://localhost/api/public/kits/99b14894-2021-4803-a7b9-02b5691d8e26",
+          "responseTime": 112,
+          "duration": 112,
+          "size": 467
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "includes signed lifestyleImageUrl",
+            "status": "fail",
+            "error": "cannot read property 'lifestyleImageUrl' of undefined",
+            "uid": "9Md5XiKVLzD2X9sjWa8Bl"
+          },
+          {
+            "description": "returns 200 OK without auth cookie",
+            "status": "pass",
+            "uid": "GoCSJiToTrjjCvuT45fUh"
+          },
+          {
+            "description": "matches kitId and strips private fields",
+            "status": "pass",
+            "uid": "tUtWNpBFNFSwsZrTY9IpL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.259636296,
+        "name": "04-public-share",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
+        "path": "e2e/04-public-share",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/05-download-pdf.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4/pdf",
+          "headers": {
+            "Cookie": "[REDACTED]",
+            "content-type": null
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+            "cache-control": "private, no-store",
+            "content-disposition": "attachment; filename=\"sales-kit-0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4.pdf\"",
+            "content-type": "application/pdf",
+            "date": "Wed, 02 Dec 2026 10:36:45 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": "%PDF-1.3\n%����\n9 0 obj\n<<\n/Type /ExtGState\n/CA 1\n>>\nendobj\n10 0 obj\n<<\n/Type /ExtGState\n/ca 1\n>>\nendobj\n8 0 obj\n<<\n/Type /Page\n/Parent 1 0 R\n/MediaBox [0 0 595.280029 841.890015]\n/Contents 6 0 R\n/Resources 7 0 R\n/UserUnit 1\n>>\nendobj\n7 0 obj\n<<\n/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]\n/ExtGState <<\n/Gs1 9 0 R\n/Gs2 10 0 R\n>>\n/Font <<\n/F2 11 0 R\n/F3 12 0 R\n>>\n/ColorSpace <<\n>>\n>>\nendobj\n6 0 obj\n<<\n/Length 1158\n/Filter /FlateDecode\n>>\nstream\nx��X�n\u001b7\u0010��S�\u0005B�\u0002�\u000eI�\u0000=\u0014pm�� \u0007{e�\u0005�\u0000�������\u0012w���\u001a;ul�H\u000e���|$gH\n\n�\r)��H�\f�W��{��{��I�Ɋ�W�ΆR�\\+âߑ]�o*â\u001fr�q#�r��|LXn��\u001f�o�˱�\u0017r9e��\u000fO�~�~x������\u000f����\u000e:�\u0004�\r�����+�\f����dG\u0014C!\u001d\u0006�'����tF���t\u001f?)�uw�]w�\u001d�\u0014�xY\u001b\u000e\u001e�d(\n:\"\u0001�;\u001bY��\u000e\u001aa�\u0017\u00154vB�(BY\u0005MU4�z��a\r\rk��H2��w��8M������(J�v�}|\u000b��R��\u001c\\rNq�\u0001`\u00018\u0000^�\u0000 \u0002�\u001b2�;��s�JY�\u0018(R.\fz��^)rF����=�\u0007\u0000\u001b^z��I����x�]�6>ig\\�W`}XY6����\u0006Z�T����\u0001n��C�Z�\u0014�\u001d�1������f{�����ʦ�t�4�\r:�\u0014�� �Z�1D\u0018\u001e��������\u001d(��_K)�-J:)��.R>B\u001b�\u0002�2�m�^\u0011Λ�b��\u0013@\u0004��:C?\u0000�x>@aq\u000b����\u0013�U�\u001d\u0001J��\u0010�\u0001�w/__��ʤc\u000e)\u0016��\u001a \u0006�L.�\u0001hs\u0000\u0014�\u000e��س\u0000�N03\u0004\u00189[xec�\u00193r���,\u0003&�h������\rlv_�(ʸ(�\\\u0005\u0010�r�\u0015\u0001�A�b���:e��M�u�4\u0005�`��\u0006\u0018\b%z0��\u0007����r�ݷ3R\u001arHI-��\u000e�)�8�0]đʰ��P\u0005�\u0018�9\u0007��,�h��\u001c��\fj�S$��,Јi��ꯇn�¦\u000b\u0010\u001e�\u0004�T��N�ʰ`�J�yV6�t(ǋ���4@ï�uy�~��%\u001bF\"�vN����\\�{\f�8\fv'(\u0013���Hۯ�?��e�\u001d��K��Y��P�q�N�\u0014�c����\rE[�~\u0018�[r�%W~���[b5����N�\u00026j��O��������^\u0017������e�i\u0014\u001d����9n�\u0017\u0007DY�9�g\u000e�\u0012g6\u0017��M4�\u0018\u001ay`��y�X�_μ�f\\Zo�Þ�$tya'��+A\u0005Yv\u001f��d����$�\u0005�~����t�&�P�\u001e��9F��Zb�\u0012_�R�R:)�\u0013�H\u001a�gs��_\u0012u$�)�\u0003'ͽ�\u0005a�>�M�q'��l6-I�د�$ž��z�u\u001aN�\u001ed�F�[6�\u0006�\u0018u\u000e�6�\u0013�q^�o���^����\u0018\u0013_��U���z�8gw\t�$F�l�˒���[�\n���R�x�l�z��H�<\u001a�c�eM~\u0010��u=���?&�F6�6Y���PSb��<�d��d�,·��L�)t3�Q6��\f�lU�b3�׬��Ѿ�q_}+�w��z\u0012�.Y�}΁\tG d �\u000b ��\nendstream\nendobj\n14 0 obj\n(react-pdf)\nendobj\n15 0 obj\n(react-pdf)\nendobj\n16 0 obj\n(D:20261202103645Z)\nendobj\n17 0 obj\n(www.vatanbilgisayar.com)\nendobj\n13 0 obj\n<<\n/Producer 14 0 R\n/Creator 15 0 R\n/CreationDate 16 0 R\n/Title 17 0 R\n>>\nendobj\n18 0 obj\n<<\n/Length 4754\n/Filter /FlateDecode\n>>\nstream\nx��X��ŵ?g��ow��mv7�}$l\"\u0002I�< <W�\u0011\u0012���\u0006!�BX��D�\"7��VD��T�\u0018D\u001e\"��\u0018(�\u0016*��R@�Vԫ\\��vE�\u0017)�a���/�z���\u0007���3sf~��3��9ߙ���`�F pM�zO\u001dt=/\u0001@���S�ο\u0007\u0000�\u001e�9�\u0006\u0019\u0000*f��H}\u0017��\u0000 8�g�����\u0000lL��S��S\u001b��i\u000f̋w��q\u0000���g�~��O\u000b\u0001��x��\u0019���\u0000�\u0005\u0010\u0000�ĝ�,9h��\u001c�\u001d\u0004�F������Q����ם�i�`\u0006f|�\u0000�\u00192\u001b�\u0015����G��F�\u001f�z9\n��\u0000X_\u0000�\u000b�G\u0001\b\u0000\u0010�\u0001�n\u0000�#\u0000�v\u0000S#���\u0000j5�z\u0018�:\u0001����\u0002cd�n�\u001e�\b؀�\u000b�`\u0006\u0010_�\u0010��c\u001c�1\u000e{��\u00008\u0010�B�\u0002��A\u001c�F�\u0005�@\u0002��d��B�\u0004��8���a\u001c\u001e�����\u0018&�C\u0000\u0010��p/��\u0010ǅ�KQ!���6V��uY��\u0017E9+�\u001a>�\u000f�m|!o�8��q�\u0010Zy���S�%��O�\u0006��%�Qz��\u0016��\\ha-8\u0014�q(k��\u0000\u0018��؂��1q\fN�i��-�\u0005�2\u0015��o�\u0010k�\rs�2\\�\u0000\u0016b)+�\u000b�',��p�j�\n-�,�a9�v8\u000f��[��\u0001��8�z���\u000e��\u000f�<\u0000܇\f\u0000���8-N���\u0001�\u0004�E&N+\u001eS���\u0015H��l=���Ȑ�\u001b\u0003\u0014����c�]�\u0014$t� �b\n�\u0010*�\t�\u001b�4�@\u000b�U�8�ǌ�\u0000\u0000\t�\u000e���a?|\n����\u0004��Z�S|\u001dw�\u001b\u0000���y�4�gB���k���\u001b8�ڱ\u0005�\r}<\rO+��2W�\"��\u0018ߠk\f�� \u0002�L��\u001b����8l\u0000�>�\u0000\u001e\u00008� \u000ev%\u00044+�����eH c\u000bn�\r�A;+��𒑞Ý�\u001c�Y\u0000\u001e��[~�\u001a1\u000f$\u0010�A\u0003�n\u0018�~ �\u001b$�0\u0017|@�s�-�xO�\u0013\u0006��\u0000�\u0001B?�\u0001a�ћ\u0005�@�\t~ �0Z�\r�f�T��\f�E\u000f8@����:a�Qw\u001bԉ\u000eX\u0000\u0002�\u0006��\t�h�g@��h��\u0001�hC+�\u0003a�\u0010ڠ\u00118ZQ�<\u0010F\u000f�\u0015���\u0016B��٠&�\u0019T�Bi{�@ܒ���.aPn�EƊ�т\u0006��\u0005tm\u0010II�?�\u0014��~�III�_\u0019!�_@WF�ߒtY�w�.I��=�����tQ�7~� ��*���P)\u0011���*�\u001a�����$}��\u0013_I�S��L��&�8/霤/$�����>�����Lҧ���O��4�x�_|\\Gg>\n�3I�(L<\u0015\u0016L҇\u001fxć>��K|��.�x�*:�����;\u0015\u0016�%�T�O�\n��e6q2�N��#N��\u001f���\u000f\u001ejw��&�8�M�<t��\u001eqTґõ��\u001e:��\u000fG��\u001b\u0016�k�p��\u001b��K�]\u001d\u001dZ�\u0012�$��E��tPҁ���\u0003Iz{k�x�\u001f�ߗ!�Gh�^M�ˠ�{�b�F{v��\u001e'��Ѯ&��%i������M���]�6Im��f:��荭��$��5S����M>�5��4�Ė\u0005�YҦ<�(i���$����J�$���!^���Ak�|�j�X���M>��O��|bU�^^f\u0013/g�JI/��#^����V��C+\u001ay˳a�RK-Q����/\u0014��^(��&�h�G����l�� -��sM>�\\\u0015���'~-�i�K4�h���\rӯ$�R�3����D�S�\u0016?\u0019\u0016�%=\u0019�E����\b=�L?��PRc:=�ң�\u0016H�/�!I���y���l��+�g�i��L1'I�3iV�\u001e^@\u000fI���S��I\u000f&iF�\u001eH����t���Slbz��I�Ghj�*�J�S�.ʧLV�\u0014\u001bMV鞘W��L1�D�K�T�(�V�\u0004��\u0004I���\u0014�%ݍ��;��I�I�O%�EMD����\u0013Ic�t���#]ܙ�;P\u0013w�S��tQ��ѷkbt:ݮ�m~\u001aU�\u0011��TU��*\u000fU�t�J�F:�\"I#�{�\b/\r�а$\r��!�:�V\u0007\r�%,�$�\u0016��-a�\u000ev�����\u001cb��\u00069h�\u0000�\u0018�\u0001v�_G�$�{���>)TV�!��TZ�\u0011�\u0019Tz���vQ⡒F^\u001c��b\u000f\u0015Gy�F��֋ޒ�P\u0013E��F\u0005)ԫg?�+I=�aѳ\u001f����먻�������|?�\u0005)�n������\\�r�.r�\u0014rR(ʃ\u001e\n���SvV��\u000eS�3Ed�S�N�h\u0013ϴSFz��X@騉�*J�����\u001b\u0016�$yQ\u0013�0y�(E#�$\r5�IrՑ��\u0012�\u0014r\u001e�\u000e\u00179\u001a�\u001d5aO�-BV�.�>�6r�Nj�[$�%�$)B\u0015�$���r�$�#��`�\u0010�\u00025\u0002;�N�{�����\u001e��O�~ȓ�<.�\u0001�\t\u0002{�c\u001e\u0000(��\u0003��)ơ�PG�7�:\u0012\u001d��\u0014-��CZ(Ρs\u0016ev���&Ǖo\u001fV�\u001b�i�\u00000e�\u0018����J%�d6�l.�f�ZbU���\u0012!���\u0011SK,*\u0011c��l`�l\u0000[X\u0015�\u0014�Ϭf�U��\u0015����\u0004vWGU�:���:f|U�m���]\u0000\u0010�;�xjyo(\u001c��DRˋ��1���&��z����\u001f���/�jP-e��H\u001d�Fը:I}@}Lme��U��V�\u0000; N�'�����\u001b5��<��n�R\\&��m�>k\u001evc=Dw�fs\u000fK7k�V�(�R,a�E?������m�c\u0004\u001bI�y�\u0018a�����|�y�e�u�m�#�b|��)1S�\\�ƬsX=�%�zS�y�Zo}\u0012\u0017+�0?eYd}���c�y�m�c=�H��F�y�e�u�m\u0007�Rv�w�~���(?��f\u001fч��8o���K�_l�k�6%���\u000fCV\fU�������}8A~$���+��Xg'�u���X�\u0004�S\u0000�\u001c\u001f\u0007\u0002�-���A\nwu&zCa�(%��N�t�\u001c\u001f�\u000b\u0000!\u0000 �y\f\u0014x?�O�\\p��L�\u00051\u0005\u0014ݦJ�\u0011|&\u0014A\f\u0005\u0007��c�*\b\u0000�=dX.\u0011�ͦ�i�~Yp1\u0017\u000b�\"\u0016ecY�5��l�n&#\u001d`\u0007�Iv�}n���\"K\u0017��N*�B\nfQ\u0006σn؃��2(�r*�E��0\u001cG�H\u001e3?�<���I�Xi�f|�^�ϋ\u0016e\u0003��]��P�E�\\\u0000㘊>�&Gȹ<֙$��]W��k_���\u0006P!\f+�7[\u0014H\u000fX��\u0013�*�I-x<p,kU�Qm�\rrS)�n�[\u0007\u0006�����L\u001c���D��r]\t�.u^J���p�B��\\s�\u0017EG\u0015�\u000f\f\u000e\f\rο-x[�6X\u001bz0�`��࣡��g�τV\u0006W��\u0006���\u0005���\u0011Q�V4p��:0�\u001f\u000b<�o\f<�_\u001aX�_\u001dh�\u0006\\�X�9���+��\rİ\u0016*u`nN^iI�PqiI^n�b�\u0006aq����\u000f��c�\u0012�W�P�}��\u001f�\u0013s�_��Y��ɬ�fc!��ʨʡ�5����Յ�����ng�OF\u0017\u0014��������\u0000�N�\f)0#��\u0010f'��p�y\r�f��Y8�]n�\u0018�����9��ե���\u0013���\u000eݩ\u0007\u001c�\u001cp���͡ĥ\u0001\t]QE\u0018M\u001b\f�S�\u001b$9]N��US�7�bd��Z�BZH����\u0016��+�r�b�\u0015�C��A\u0013v���7������@�o�s\r�������\u0000�-\u0000��\u001b \u0015J�iv\u000e�~�>�=���@f�\u0011���t��:\u0013�K�\u001f\f8w�\\B�\\��Xzc:C}�R�$/�\u0000ss\u0014�.�w\u0010\u0016G|�-��]ފ��Fق�;v<��#l�ձ3qEӃ\u0019��[_��\u0011���\\{�k?m�����x�\nY�7�����t�\u001a�r���W�N��\u0010w4�f�g��ua��9�8g읢���1?��p��˨^��t1@sAnN^�7��\bf͛7kVCCC��9'P��O��^�\u000b��\r�Woظj�Fvzr�|K^�W�[���*�mиx\u0003s+\u001e\u0003#�G\u001dʧ����\u0004�9�̮�\u0001���͗\u0012EQK�%f��4Z8��\u0011CO[0�O\"[x�ՊG~rC�����\u0005�0����&j�\u00161Q/\u001a��a�!\u0014���.y&�����A\u0016�\u0004UѼ,'����#}�;{����}[�\u001a�\u00198Iy6�;���\u0010��\u001b~��MWܹ�K~wAs�\u001c}s�f]}�o@i\t\u0014G|��!�\u0005���|͏ő�R��F�%y���mN�����9m�8]n�{�=4e����\u00123�?2�~����'��\u001f�\tS�wj�[�E0��e�-�HY�ܲj����\u0000�k_�ɼ\u0001��h�nc\u000ek�?�\u0017��l\u0011\\-\u000b\u0004�a��\u000fp/\u001c�\u000e�9��H[��U�����5�i��2�txL�9�ݤ��#qN_��@.}{��.����\u0001�������Ÿ�6�\u0015�6:�b��\u0016��f�[�\"7Öa�p�9{�\u000b,\u0005j���V`�\u001e,7���W�[���٫,�j���Va�k�k�m�m٭�����\u001d���0;,\u000e�n�c\u001f�}R�.\u0017�r\u0010�/�����\u001fi�$�\u0010\u000b����8�㩳>�\u0014�Ru�`L�/���̯\u0017�v�����1��\u0003�:���\u0003�Ţ���\u001e\u0005VK���۶�梫��_yQ���_�j�\u0016�����p��1pbY�Vg68\u0005�����\u0016��3\\9��Õ3�P�K���|�`���Z�:vY8�n\u001cB�z����\u0010b@��\\�RB�\u0003��<�����\u0006���\u0007�EY5��f�E��-3�m����:��q��\u0010B\u0011&a��Wx\u0015����t3�玾T����\u001d��a0\f+��\u000f\u0013Ôil���-\u0012����Ŏ\u0017X�hV^�����6�&�ѱ��\u001b�K;y��U}ۺ˾�q�\u001d�\u001fs\u001cq~�γ�C�\u0003{`iq�l0�c\u001c{!`\\v\u001f�oŉ��w��<v�̮�P������\n��kJ�\u0006РOԧ9,�\t�u��e�IU�`v����2�f\u0017��\u001d�;�\u0011=�]:�yH3\u0000\u0010�9��R���p��z\u0014\u0019�m��曨��}�ի�<����$�yu<.�\r�\u000e}�\u0019��8��;�5\u001a_�zT[�a\u001ab\u0007O�\fW�H�g\\�=�h����2�H~c�\u0016G��h\u000e�\r��3\u0014��ґύn~���1/D�l��<%7�X,���\u0007�O\"Eo�\\�F���8\u0010�>�E/�\t��� �y\u0003X!\u0015zES�5nXc;�^�f\u0019�\u001cEC��u`�!΅�\u001d}R\u0006��H�\u001fa�\u001el��0(;8w���s�ϟ�!\u001c&�����]8�\u001a6�Y�Y�\b�LȄ<�}у\u001e��u6�\u0004`��\u001b \f�F�gz�\u0016n��bJs~\u001c<�KG�۲RL�q��v��cwW\u00042�ٮ�.���\u0005��^�\u001c���\u001bI��\u0001�.\r8�óV���\u0010�\f�\u0017�W���7�/�#�T���tK\u000e�\u001b����\u0005P�0/�=tO���r9����3�\\\u001e�sZ�\\�Ӈl�6���O�qያcY�=+c��\u001bV]=�*v߿q����b����\u001d�:� \u0015N�>\u0010\u0010q���!S��\u0016�\u001b���]Y�\t�\u001d�O�t�\u0016���P#\u001e�\u001a�X������\u0001=��V\u0016\u001eY�\u001a��&xx\\�W�b�.S�\u0015�[��;�]���b\\��j�����s���γ�zVU�\u0004w�MÆ^\u001fvXlh��Uwմ���\r\u001d\u0017\n��9l�ѧ��*­\"<2�\u001a�2=�ĵ$��\u0012��~��\u0017��ce\nendstream\nendobj\n19 0 obj\n<<\n/Type /FontDescriptor\n/FontName /CZZZZZ+DejaVuSans-Bold\n/Flags 4\n/FontBBox [-1069.335937 -415.039062 1975.097656 1175.292969]\n/ItalicAngle 0\n/Ascent 928.222656\n/Descent -235.839844\n/CapHeight 928.222656\n/XHeight 0\n/StemV 0\n/FontFile2 18 0 R\n>>\nendobj\n20 0 obj\n<<\n/Type /Font\n/Subtype /CIDFontType2\n/BaseFont /CZZZZZ+DejaVuSans-Bold\n/CIDSystemInfo <<\n/Registry (Adobe)\n/Ordering (Identity)\n/Supplement 0\n>>\n/FontDescriptor 19 0 R\n/W [0 [1229 923.828125 379.882813 651.855469 674.804688 478.027344 711.914063 715.820313 342.773438 342.773438 715.820313 595.214844 651.855469 493.164063 592.773438 687.011719 1041.992188]]\n/CIDToGIDMap /Identity\n>>\nendobj\n21 0 obj\n<<\n/Length 268\n/Filter /FlateDecode\n>>\nstream\nx�]�Ok� \u0010��~�9n\u000f�&-\t� ��%����J\u000f��Ah�\u0018sȷ/:��҃�x3��9�;u�F�oaQ=F0���\u0005�0�d\u001d+J�Vŋʷ�\u0007�x۝�}�8w�,�4\f���d�\u0018v8<�eĻT{\r\u001a�u\u0013\u001c�m�+���7��\"\b&%h4��σ\u0019f\u0004���N��6��s��&>v�Pf]P$�h\\��0\fnB�\b!�l�1F2t�_�b\u001a��ih�(��ϛ��\u0012IU\u0019UA�\u0014����HP\u0004���\u0004�՗I*V���W���(EN뽮Cm!���\u000f�\n����7��'W>?\u0016c�m\nendstream\nendobj\n11 0 obj\n<<\n/Type /Font\n/Subtype /Type0\n/BaseFont /CZZZZZ+DejaVuSans-Bold\n/Encoding /Identity-H\n/DescendantFonts [20 0 R]\n/ToUnicode 21 0 R\n>>\nendobj\n22 0 obj\n<<\n/Length 8512\n/Filter /FlateDecode\n>>\nstream\nx��z{|T����{�}�9s9g2��m2�\u0010\u0002$&\u0004\b�\u001c\" �bT@�F\u0003���\u0016�\"`���A\b`�@�\"�\u0014#\"P\f\u0011q�A�F\u0011\"�-��J_[�E�)�-�\u0012���w�$�����o�̙3���k=�Y��G�,_\u0000\nT\u0001��p��2\b�v\u0001���\u000b\u0017����5\u0000�>�x����\u0000\u0010��ܕK»�\u0013\u0000H��菒���\u0002\u0010��\u0005��\u0019\u0000��\u000f>��<��,\u0004H\u0019��\u0007?Z\u0019��j\u0000��ʗ<������\u0000p\b�y���k�B�\u0007�c�\tI�u����G\u000el���g��X�\b\u00002P�\n\u0002`��H\u0000p��>��Ul�z�kt�v\u0002\u0000�\u0001��\u0000$\b@W\u0003���\u001bg\u0002�*\u0000�K\u0000�\u0000�\u0000�V\u0002H\u0007\u0000l�\u0000�V\u0000�\u0013��\u0004�\u000e\u0002pD\u00038v\u00018�\u0000�W\u0001\\\u000f\u0003�>\u0003po\u0004�>\u0003Ї\u0003D�\u0001��\u0002�6\u0002��\u0002D2��]\u0000Q\u0006@T+@�g\u0000�\u000b\u0001b\f��Q\u0000�\u000b\u0001b�\u0000�r\u0000�~\t\u0010?\u0004 ~\u0017@B<@�o\u0001\u0012�\u0003H\u001a\u0004�d\u0000$�\u0004H�\u0007H�\f��\u001d �*����ek��q&d�Bp\u0000\u0005\r�\u0001\u0019��h$��H>\u0004�\u001d��\u0014\u001c�]d?\u0004�����\u000e\r�\u0019��r\b�[���С�\u000e��\u000b��A��v<ȀL�<h\u0007�\u000f9��d&\u001c�]��xI�Mb�f�c�N\u0016d��9\u0018ɖ�s��-#y������l^�oS\u000f��$\b��a\u0019���1\u000f[�\u0004悏�\u001c\u001e�O� 3ç\u001dj�\u0011* \b^�\u0018*i\u0005�\u0013j�4?\u0007;a',�v8G����\u0005'�:耧��ɰ�t�)h�/a\u001dΤ�\u0000�G��<��F8\u0007��\u0013�1�\u001d�\u000e�fA�i=\u0000̳>\u0013p(����\u0012*`&4JA�k\u000b������HH�\u0006\rp\u001e�å�\u0011Y�\u0002�\u0000�\f�a\u000f`)��\u000e�ӼF*'�X��Waޝ�`�� |�Jm�\u0002�6G\u0004\u0000���\u001c�C+��\nI�sd\fY�5P\u000b��\u00048g�ʲa�y\u0007�\u001aX\f\u0000�1\u001f\u0016�b��#�\fC�\u001ejiEx��H�%��.�GZ\u000e��\t�%��\t�\t��\n,\u0003�\u0002�\u0007i��wM`�\u0017�Iïs�z�҅�\u0014xU�?���.�[=v��\u0017���/\u0004^�ǿ�c�\u001b�ҍ\u0016��h��\u0010/\u000b�S.~�y\u0017��\u001e;7��w�O���n�$\u001b�(�\u000f\u0002?����������<��5��k�[�\u001fl\u001a�?X�\u001d\u0017n�\u001dk��mx��q���_��\u0004�R��\u0002!�\\=�מ��\u0013؞�gs��w����x|;\u0012�\u0004�%��\u0002O\t|S�\u001b\u0002_\u0017xR`���\u0004�бeC\u001ao\u0011\u0018|�5\u001e\u0014���\u0012��k�j\u0015;�J\u001a?^b��q�����\u0004�\\��\u0002�\nl\u0012���#e�3\u0017\u001e>��\u000f�ᡃ\u001e~(\r\u000fz��M����x@�\u000b\u0002�\u000b|ރ�\u0002�������>\u0017��\f\u001b6��\r��W���\u000e�G�n\u0007�z6��*�gwj��\u0018ܩ�3v|Z��z'�!�މu���zܾ�ŷ\u000f�m.�ڍO=�\u001aJ���%�����*V��4^[��\u0006�I\u001a>!p��a|����pӆ4�i<�lTy�\u00177�X�!�W���:ߐ��u�?\u0002��X��\u0004�Xǵ\u0002�\u0004V\n4�\u001e_��?.p�\u001a\\]�\u00153}�\"\r\u001f\u0013�J�J\u0017�p�v\\.�Gݸ�\u001b\u001f�ƥݸD�b�?\u0014��\u001f�/p�^�\u0017݅\u000f\t\\�\u0006\u001f�\u000by��\u0005\u0002�\u0004�\u00178O���Xڍ�;�D�\u0002�\u0011X<�΋�q�\u001d�w��l��f���B��û����;�x��\b~��\"\u0015o\u00178�{\u001a�!�{\u001aN\u00178mj\u0004�&p�\u0014�O��)\tN>E��N�M�z�X�\u0013\u0004�J��[���5\u001c?\r\r��\u0004�r����śǺ��\u001e\u001c;���\u001a}n\u001c���\u0002\u000b\u0004�\u001a�壺q�\b����|���0_�ቘ��ܛT�+�&\u0015s�U���l\u0015�\rU�0\r�*8$\u0017�\u0006��2\u001c����0Ӄ�2���񘑆�i*Owc���\u0002\u0003\u0002S��'\u001a�{0�\f��11��\u0013�0���z!�\u0017\u0018׍��\u0018�\u0017�\u0018��e\u0018\u0015\u0019ã\u0004F\u0012�GƠO�W`�@�^�=\u0002u:�녨�Aw\u0019�\u0004:\u001d��)�A4�DU�]CE�L�rY�͋R\u00192�q&��!\u001d�Q %\u001a�C�h\b\u0002I����d�������_\t@�\\Գr�\b\b6�5\u001c�\u001aH׈�+)��\u000b��@�\u0010�\u0010ʉ��z�_��3�Y�q=��z���?\"e\u0002�3\u0000��w�\f:\f3|P��%u�L5;�\u0018g.�+̣����􂂂�� ;t5��\\\u001aAH\t��A���淶��l�J�I���h\u0017�d/i&�b�(\u0012sy��\u0015$�\f#CH�~�CT��E����H�%6�U@\u0004xa�\u0011�\n��H�.}���z�\u000e�\"{�\u0019T�I>ӌ�P�M��ٙ{�-�{�\nr�-��飤$B�ӽ�y�#��<=��\"��tr$�zu�ς�[�.?�.y����{����z#���p�|~\u0017\u001e0��\t\u0000��*@�\u001c�+�6�U�v\u0005�V�]�A���z��Ͻ\u001aj���)�9V\u0014�7��\u00122�\u0004R$�\u001e��|�����(��4eȮ\u0017ZZF�X\u001f1,\u001e�y���{�Y����[l�\u0004�-�U@\n�c�K\u001e%�\rR���NH�`\\k�f\u0003�-�R�.�����I\u0001�'����\u0013�=�\u001c�\u001d�yul[(��\u0011��Z��$��ԆԆ�7R?N�KUH\t��1-\u001b��o��/���̉o����[\u001eY^���\u0015O�oi\u0019״�CX���~�{\u001f���]�7�V�=��}��jVz��y�-:\u000e]\u0000�-\u0016�b/�pI��~XG9A\u0006Ѳ�3��\u0019+#�|�\u0003\u0003]�ϟ?/\u0004\u000b\b�\u0007�\u0000�k�\u000b\u0011Pl�s�8�\u0017%R\r;\\R��F���p��V�{��iM��sZ@\u0005cT�&�����Q�c�zƶ�y�����\tiWr=\u0005\u00059��+�5����\u0002)R\u0002���z@\u000f���\u000f\u001f�G�n��=�-~���t��}�h��ڞl�U��\u000e\u0001���Kl(�\u0000;�A��\u0011��F).x1Jjq��\u001b�Nķ\u0004���(\u0007Da�S��$��\u0013ӵ��{\u0017B���eL[�՞�!�+�\u0015�@/�\u0014�\u0018?�I�I�I�I��礌�0\u0012�D#�H6�FJQBQbQRQr��(�(cI��������j���'3\u001a2�2\u0012\u0007.\u001d�h����Ҥ��R���%IK����\u0012�������%���H>+!n&#\u0007\u0012�t�?�\n\u0003[�\u0015\u0002���\u000f�]�LK08�u����k�������\u0005���.�W^1oه�2���=X>�Ծ�oz*7\u000f\u001bv0#�ǌ�S\u0000d��b �pI����J9�\u0019L�\u001e\u0003�=�\u001cC�\u0014C)RJ�%\n'%\u0011yV\f\u0006N\u0005�� +�� y?7c�����\n;(�a\u0012�zBf �\u0018N�\u001b����%��Kᛜ\n\u0006%�7!Ӗ�}�X%�\u0000/��\u0012#\u0015|D� o�\u0017\toq�ע[<Aǖ�8\u001f�}2L�\u001e��x\u000b�ڬ��:��:�+�\u0015��\u00153���q\tK\u0012\u001a\u0012~�Е���82����Cl�r�2ľ\u0018\u0016��t�oq�R���\u0010�?���\u0018�s����y�`����*{�\u001d�^]tz��_~_\\\u0015�If�'�\u0016��o���������Ï\f\u001eBF\u0011;� ��߷�8vd����A<�2bb[��m��\u0016W���(\u00062�M��\u0013\u0013���Z\t�y�-��]�9^�X�ؐ�\u0016J�O?��$a���\u0000�\u0005����n��G{O��u�\u0003[������߄\u000e��%\u0013�Ld2a��_���~�2\u0010�D\u00029\"%\u0000��U\u0002G\u0019p�4�����C�N�\u001c�\u0012�6{B\u000b+4�W�\u001d@�\u000e?7ƃN�qFu�\u0019��h\u0007�\u0002�ݦs&�?*:�e�@!����Z�+�MbH\t(ܮj\u0017ڢ,\u0018�\u0010�\u0014�L�k�M���^����[�kqJs���\u0012��M��ms�n�\u0003��\u0012�\u0002���TB�E�\u0018:�̡E�\u0007�B��<JW�#l�m�\\M6�*���\u0019�gQ%P�\u0010?�#\u0001�c���+4MT|J\u000b~�����\u001d��\u001b�G��H�X\u000b��\u0007��r<�*<�\u0010\u000b�I02ʒ7����w�\u001d�0\u0006�:��M�$���g\neN\u0011�%E�I2�\u0007��U�B�n�=�\u001b�?tv�`�9X\u0019��n�R¨\"G�A|�<�������$~�<�>H\u001f�+�:�������e�P�\u0014�16nG�-\u001a\u0007�,i�m\u0004\u001b�GH��\u001c�x4�DnH��p��R��?h[��86�f�\u0013��V�؉��ݶ����m|��\u001b���\u0019~�>���¯�7Ґ��P�4\"O'~Ӈz��Y����8�\u0015_���\u001d�5tE��K��ޛ�~�Y�f��\u0014�d�q�M��\u000en���\u0001�.�\rn��p��q9��ݡ���Щ*\u001a��\u001aO��V��t�\u0015\tAv3��i\u0017�r2�I�y�5�{�����fhi��&㱰{ ���\u001a\b,ٌ����\u0014btI�eIAg�=ʩ9\u0003�|�\u0014���\u0019�{�{����*�6��\u000evER�Cu��(�\u001a�x�ݫz\u001d��Xw\u0006��T�̒y�<HI�����\f�`�`w�>\u0012�I>�a9|�}�:�1�Y�*p���� \u00065�`FxV�Be��6�\u0014�\u0014��τ;�\u001dt\u0016\u0016�\">[�e�-߭�m���r\u0014���Ez9)�\u000b�\u000f�\u001er��\u0015�J�Jw\rlR֫�\u001d5�\u001aW��\u0019�N�s�t�t7���C�C�&�}�c�O_P\u0002%�E�H~^�q��)$�n��}�������1o����o-|����7�d3z����<\u0001��,�7���\u0005\u001d�vBe�a��I^3ȯ��?��:�+��o�<�HL�I�\u000e��\u0014����;�Ѥ-{�����\u001eYP�E�swI^�C����s�\u0015v\f$�\f���l��5�4\u000bY\u001e`�.G�\f�ɳ�ٴ�>(/�+��i\r������\u001d�s�cf\u0018U�n\u001b�\u0019�̯,��X���\u001a\\�j�\u0013R�m'�\u001d�\u0017�q�۶\u000fl_a\u0017~źX��9f��)$@���\u0016����#��]��[$o�C�R����4��{ ��w�g�\u000e��0\"e����\\[\u0014X����H<����J3�\u001ę\u000f�E�?�\u000b,\n�\u0014Q\u001b�7\u0002�g^g�\u001a�<����[??�.>\u0016\u0012���yG����ps�}���\f&�&��6�w@\u0004��Q#_�mh�td�uưPb�C�S�uε*�\u0012�\n�G��=&����x\u00073�ZnO[H�*0�2��j�D|�wҒ�U�*(Ni6\u0012-�,�p��S\tm�\u0007>⥑\u0018�� ���t̐�m�r���8�����$��/g������F���Ӷ�\u0012(!�$*\"��H�\u0019r��H�W\"z��'�W�r��7�n^y�,y�@Ϻ�\u001a���n+m�|�q��T����\u001d\u001f���\u0013���+��֭��|fb>�4�A�`-#�8\u001a����̀�\f�\u0018J���V�U�Y\u0014���9K��\u0000���88�C\u0016o\u001e��\u001c��s(4�Cͥ>�\u0019��_2H���1S\b\b�\u0004��{ �d\"..��E�I�\\mWe�2�5��|�E�s�;E�G)(�i~)�l��{#ǘ�<=�d�:YA*��i�N���W]������6��ع�״���\u0012�\u000f'�l��*,\u001et�\u00117����-�$�&�\u001e�6�\rM�\"�\u001a���9@�\f%̅���HI�u�\u0000]�f�\u0018��\u0015�dYK��\u0015�A_�{\u0015G�\u0017�n}�|\u001f�=\"�\u000f��\u0015��k�h�K�2@�,\\[�wɬ�\u0001���N\u0007u�w%%�\n���JJJ,���I�\u0007\u001bH\r�n��D��%-�o\u0019�hW��lpg���ޔ���>�B�S��{m��j�W�^1gЊx�\u0019�6�8�\u00192̘�A�=^�w\fS�؇�C\u001cc�1�1�\u0018��\f�$�\u000e�\u000fR\u0007Gd{�}�#\u0007%\u000eJ�L���fl�oP7868=�\b(�쒊\u000et�\u000bݨa\f�b\u001cƳ\u0004%#;s\\�\u0003���U�Of6dveF�@�R�\u000b����$�H|^)����oq�����d\u00181[��H�<��=55�k{������������\u0005��CO��\u0017��ظ#�\u0006͜iL�\u0006?S��x �z~~�\u001dӊ�ܩu?�s81�_�+�ͼ\u0003\u0010�\u001a^�%��X\u0004,�{a-�@0��r��Ѝ�P�b�4*\u001f��� ���Z\b\"0\u001b@�g�� 1��Y\u0012W�\n�eWp�]��Y���]�m���˲��H\u001d� :����)J\bo��C�+��MJ���9�*���Nk�\u001f\u0011�j�\f0I\u0006���9��i���6���0�\r�^gs��i|�jM���i$��)�|�\u0014:�O�\u001b�{�|����C�C^n_E+�*^ɫ�3�i���J[�/�i|�'p���Tn�U����1\u0018�by�\u001c�xU��D�\u0000�@?K�)R�-M�PR�~5�(�\u0011l�\\��qM��q\u00123Xa?똠L�OP\r��\r��lZ���wJwڊ仔��Y�|(#\u000b�\"\\�\u0016�E�\"�\u000f��ꃎŮ尜��kp%[�\u001f�*��l����*�R��?��qT��Ե\u0003v��t\u001b�b�r\u0013�����z�^�~�O\u001ai#\u001eb���ҋ�Cr��%�+�(�d��򆫍��ﱳ|U�Y:���\u0004T\u0012�\u001d�ӧ\u001f��Ӡ��ÿ��CV�S�����\u0006��Y\u0004\u0004>\u0002 G@\u0000��*��$\u0006�������)d��\u0014��\u0012\\32��\u0004��� �@2�F*�\bop�#%��-\u001c)\u0003QaR�iM�o�!�؄r�c0�����t\u0011���t\u0003��O�F*�\u000fRP�j],ƲtH'��ɒ�|�'�q4ˑ'�$2\u0005��I|�d��<\u0015c1+�ˡ�<�\u000f�\u0007�B�T^\u000e?\"\u0015X���Ǥ����`\r��\u001b�z�';�N|�=�wH\u0007�\u000bR������'�b�V1\u001d{s�����Yi�L<|�\\��p��\u0012k����{Xlq���h�\u0016w0nG\fx<�E;$9�\u0006���a��N\u000f{#H�\u0000�\u0019����\u000e�t�O�E��--4�\u001f��7`w�\u0001�k��b6��U�\n�`�\u0011�q$(�\r\u0011�-nlI\u000f\u00043Z�\u0016��؄�\u0018�\u001d�I\u001eO��L\u0013����ΰ���T\u000b\nr��\u000e�\u001a�0�_,�Ҩ�:,�L�[p�)\u0012�����?�����Bt�=|�\u001d{�|�XA��_���busA����ŋx�/�\u0013�yB��C\u0006�|�����h������\u001f4�li�%��* \u0006�\u0019q��ld�\r΍v��D\u0005�-�6�\u0013&{'�j=�����r�,)9����➌k�㦈1��\u0003JF����F��\u0019��^~睗�v����%��\u00032�H�����YY�Ν���u05��B\\�CF\u0007`@�Xn�7\n�\u001a\u0011R�\u0007Z\u001cAϖh��\u0003=��іj�oѕ\u001c#0.�\u0002*�J[�\\�T�+�\nG���U��*�\nOCLW�~���?<=�\f\u0003\b[I�m?|�n���ۺ�G\\���������3g.����w�wEH�U�&\u0005$�x�(�ƾ��lKoR�\r\u0013�x������V�OB��&k\\��Id\u0007L�,5���ҊB����\u001b��\u001bz�^�/��W\n7F�a��W&���tK�������>#\r�ܪCe�cZIי\u0018s\u001cvQF�i\u0017߳$��\b��_F�z?��\u001a��R6U�\u000fF\u001a�IDfv�,k��\u001ei2.�ri\"t\u0013\u0018N���ªa���:i��?�+ڕ�\u001cb*��\u0015C�T\n-��o�PSL�\u0015�QD͹�����y\u0017��\ns��\b\t�\u001b\u001c�\u0010)5�G>�58jR��ߒ�HQ�c\u0012#�џ\u0014�f2ګ�Nkz;{��ZXY�C;9G��9���%[cbs\"�Q��\u001f�\u001e\u000eE�V���\u0010������q�޽\u001b7��K���N��{L���H���D�+���M\u0016ǜ����^��\u0013tU05]�]|qw���/\u0012&O�Ud\u001ey��WT�]b�x\u0017d�����&�\u00137�-q#���w{t���`{�S�򶔸\u0018�P[�7e�v�-��\u001d��\u0019Ү|yE{G�.o\u000bo�S�ݙ��\u001cO��μ=�\u0014��K�����T���'/{��_^���O~#~/./���\"���Z�wV|r�D����ƷG��zt�����\u000f�����_N����\u001f�N�\u001e��w:�MM�Zs�4O:P\u0000]�Q\u0015\u0000��h\\�ݖe8��ۣs��EC�;Z*���\u000f���&�x��\u000f��`$�\u0002\u0000Z�L��(\u0019n5\u00021PgW�<kI��gI�*ӈ�$\u000e��H\u001e\u0013?L�x\u000f�[=]��ԅ����L\u00059��p�\u0010I��͗�rK�O��\t�����h%Y۟zj�P)��]���y�u��3z���՛�����ŏ,]��ͣ5����O����`��G\fԢ�{K�ɘ�\u0004�\u0012�\u0006\u001e�\r��@\u001f�ο�\u00117���\u0006q5*?O\u000f��\u0001\u001d�.�V]\u001d\u001d\f^�H�Gn�V�\u000e~��uMp\f�\u0000\u0015�\u0018^�����Z�d�x>J1�?G�yf\u0005\u001ak.x�4\u00179I�M4E^�o)j�s�lo�����e�Y�to\u0001\u0000��\u0006`��\u000e��T�%��O\u0003���v����&Ⱦ\u001a��!\u0016;9\t2\u0018@@\u0006���Q��Q�F\u0004(I�\u0011�&�L-��WQJ0�&~�}�{���\n�8��������\u0015\u001b\u00110ڈ&u������2e���8�\\Z�\u001a�\u001e3\u0018��_0�\nܾ$�8�\u0003��|fQ\u001ah������ef?N��'v�|B�\"�^#D�]\u0013gyv��[�7l����{\u0000(�\u0001�FKsv�Z#�8�\t��B@���MM�8�\u0010/����.�T�\"�sZ�a�\u000b���l�/�\r�\u000e�\r�M�gL\u001e6X��0\u0019��!X\u0001��\u0016I� �d�\b2����9�����1\\O�a�\u0018�̊`z+\u001f%A��\u0017\u001d\u001dgz��i=��\\O�\u0001�@J߲��ĥZ\u000bo� `DH\r\u001ehp<e��xw\"�����v�~^��5����y��ݻv�޽�\u001aQ�W׮����9�8'Α<�G���\u0006�Ll\u0010�b�\u0005���'�X�\u0003�\u001f�RP`�\u0011+�\u0014)�]Q��\"��\\F\u0002�H�\u0001�9,�I������n�۶ܶ�X��z3���c��mt����[��89KNVG`������DKۼU�\u001b��\u0007�RRJ˱���yr�Z���ƙ���3kZ>�/�E��鱞5�X�\u0002Vz��m\u00070��;+�ɞtH��\u00006[����C�\u0002\u0001\u001cb\f\u0007�u\u00122��z�\u0005�\u0016�X|\u001f\u0003\u0011]�\u001b��)\u000e�7�\u0001�z\u001c\u0003w\u001az�$��#�^&�\u0018i��ǚ597\\�ǚU�#㋠U��_�<�ڡ@+'fi�b�f�:\u001bj_\\CܓqUq�E�©�_�-�DJ $�\u0017`S[�����g/����ߴ���g��p�~�%s1�4n���_\u0016Ƨ�1���Y�0)V�e\u0019��t{lNҸXVr��:\u001e�\u0000\u0004\u0006C\f�\u0005�\r�L\r�k=!k�:s\f���l\u0002�$C*�J�%�\u001c^��8\u0015\f�g��*\u0000\b\t���\u0014\u0000D@��R$��\u001f\u0012D����W�x�rk���6OA��߅�\f:s䈕�\u000e�;+ej���YCoy(��^�c���\u0019�x��@�7|\u0012fJ����D�_08'�2�eL�.����Ɔrs ܒ�I��xvc;�2?�§��\u0019>\r����3�5���{\u0018�\u0019���TZB��%|�$������\u000b����Ū�vI;{��\u0019k�y&\u0016H��\tw\u001b.����e�m�Lf�K�\u0018���:�BȴZ1\u0001�eY�\u0002W�%\u0010�D3m�-s\\�9.�L댈��\u001ad���{�Qu�ݳK����<��\u001ei�iS��>�$\u0000;\u0007�R&��\u001e8�Sᄭ\u001dN�f袛\u0001� �]�\nZ\u0000��7\u000b�R��0�\n4�\u0005��88�Z�f�\u0013l\u001f��\u001fA3��3l�u�\u0013\u0018���\u000b'�si3��\u0019f���u�\u0017N��c尔}\nKiA�G�\u0012�q;d�(��^�6�2��5p�<Wbp�]��f��\f��2\u001e\u0005�,\u000f�Xvm�=��{�)\u0006$�\u0000~�\u0000N�j\u000b�30$Yk�iSʚ�;�$�[�\u001f:�_v�5[r\u0013\u001459W%\u0007����8^���0Mnbi�?���\u001c:dZќ�މ\u0013��:�t��!���D�̽\t�~��!\u0013'X�̇6�&�6��)y���Mڦ��Mڂ�C�\u0017�6CY\nendstream\nendobj\n23 0 obj\n<<\n/Type /FontDescriptor\n/FontName /DZZZZZ+DejaVuSans\n/Flags 4\n/FontBBox [-1020.507812 -462.890625 1793.457031 1232.421875]\n/ItalicAngle 0\n/Ascent 928.222656\n/Descent -235.839844\n/CapHeight 928.222656\n/XHeight 0\n/StemV 0\n/FontFile2 22 0 R\n>>\nendobj\n24 0 obj\n<<\n/Type /Font\n/Subtype /CIDFontType2\n/BaseFont /DZZZZZ+DejaVuSans\n/CIDSystemInfo <<\n/Registry (Adobe)\n/Ordering (Identity)\n/Supplement 0\n>>\n/FontDescriptor 23 0 R\n/W [0 [1229 770.019531 633.789063 411.132813 974.121094 336.914063 317.871094 352.050781 612.792969 277.832031 277.832031 615.234375 634.765625 336.914063 684.082031 520.996094 655.761719 591.796875 633.789063 579.101563 731.933594 694.824219 557.128906 633.789063 392.089844 634.765625 520.996094 336.914063 817.871094 317.871094 591.796875 634.765625 634.765625 549.804688 611.816406 277.832031 360.839844 629.882813 636.230469 634.765625 633.789063 549.804688 686.035156 634.765625 751.953125 610.839844 603.027344 636.230469 636.230469 524.902344 634.765625 317.871094 629.882813 611.816406 277.832031]]\n/CIDToGIDMap /Identity\n>>\nendobj\n25 0 obj\n<<\n/Length 361\n/Filter /FlateDecode\n>>\nstream\nx�]R�n�0\u0010��\n�Iq�m\u0012\t!E\\C��B��R\u0000^#K� �+��#{��(\u0005�v�3;ko�v�N+��7�N=Y&�\u0016���l&b#�JGiƄ�l��Z�-����_vKK����:b,~�Y��\\�ݓXG�w�W#�(=��S��L޶oZH[�DM�\u0004�(n���eX�Şz�\u0004i���pj�[��e#��8��i\u0015�o�Df�3Eu�$ISK)e\u0013�\u0016��\u0003i��Y�$9o��-,\n\u000fU\t�<p���C�J�\u0001)�\u00110\u0001@�A\f��W��D4�,�\b�d\tz��E�|\u0000!h�D��\u00124�\n\u0011Ī`0̀3\u000e\u0002\u0007���0\u001f��:��\u0016g\u0001�\u0012I�F\u0001�\n�\u0017�U�W\u0019n\u0015Q\u001e\\�6i��Y��w���wK��ro��J�\u0019��]Wd:\u001bC����k�\u0016Bi���n��\u001f�\u001b�\u0015\nendstream\nendobj\n12 0 obj\n<<\n/Type /Font\n/Subtype /Type0\n/BaseFont /DZZZZZ+DejaVuSans\n/Encoding /Identity-H\n/DescendantFonts [24 0 R]\n/ToUnicode 25 0 R\n>>\nendobj\n4 0 obj\n<<\n>>\nendobj\n3 0 obj\n<<\n/Type /Catalog\n/Pages 1 0 R\n/Names 2 0 R\n/ViewerPreferences 5 0 R\n>>\nendobj\n1 0 obj\n<<\n/Type /Pages\n/Count 1\n/Kids [8 0 R]\n>>\nendobj\n2 0 obj\n<<\n/Dests <<\n  /Names [\n]\n>>\n>>\nendobj\n5 0 obj\n<<\n/DisplayDocTitle true\n>>\nendobj\nxref\n0 26\n0000000000 65535 f \n0000018177 00000 n \n0000018234 00000 n \n0000018090 00000 n \n0000018069 00000 n \n0000018281 00000 n \n0000000393 00000 n \n0000000234 00000 n \n0000000104 00000 n \n0000000015 00000 n \n0000000059 00000 n \n0000007682 00000 n \n0000017924 00000 n \n0000001758 00000 n \n0000001624 00000 n \n0000001652 00000 n \n0000001680 00000 n \n0000001716 00000 n \n0000001848 00000 n \n0000006676 00000 n \n0000006939 00000 n \n0000007341 00000 n \n0000007832 00000 n \n0000016418 00000 n \n0000016676 00000 n \n0000017490 00000 n \ntrailer\n<<\n/Size 26\n/Root 3 0 R\n/Info 13 0 R\n/ID [<6e73649d10d1ed840d571464d8e90d31> <6e73649d10d1ed840d571464d8e90d31>]\n>>\nstartxref\n18324\n%%EOF\n",
+          "url": "http://localhost/api/kits/0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4/pdf",
+          "responseTime": 186,
+          "duration": 186,
+          "size": 19000
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 OK",
+            "status": "pass",
+            "uid": "ie-fftG-y3gAWutsAyq5r"
+          },
+          {
+            "description": "returns application/pdf and sales-kit- attachment headers",
+            "status": "pass",
+            "uid": "C5c5IaEbKELPkIWs4SzNE"
+          },
+          {
+            "description": "body starts with %PDF- signature",
+            "status": "pass",
+            "uid": "FRy2Mqhce2HIdFee4cg-6"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.26821698,
+        "name": "05-download-pdf",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
+        "path": "e2e/05-download-pdf",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "e2e/06-video-redirect.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:3000/api/public/kits/99b14894-2021-4803-a7b9-02b5691d8e26/video",
+          "headers": {
+            "content-type": null,
+            "Cookie": "[REDACTED]"
+          }
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "application/json",
+            "date": "Wed, 02 Dec 2026 10:36:46 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked"
+          },
+          "data": {
+            "error": "Video not found"
+          },
+          "url": "http://localhost/api/public/kits/99b14894-2021-4803-a7b9-02b5691d8e26/video",
+          "responseTime": 222,
+          "duration": 222,
+          "size": 27
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "returns 200 after redirect or 302 redirect",
+            "status": "fail",
+            "error": "expected [ 200, 302 ] to include 404",
+            "uid": "PaSZe1DH99pfxIl7J1xcc"
+          },
+          {
+            "description": "redirects to Supabase Storage video URL with video/mp4",
+            "status": "fail",
+            "error": "expected 'application/json' to include 'video/mp4'",
+            "uid": "kJ41wGyDjwErLM7j6TTF_"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.371746656,
+        "name": "06-video-redirect",
+        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
+        "path": "e2e/06-video-redirect",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 7,
+      "passedRequests": 4,
+      "failedRequests": 3,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 18,
+      "passedTests": 12,
+      "failedTests": 6,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

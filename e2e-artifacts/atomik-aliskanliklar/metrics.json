@@ -1,0 +1,40 @@
+{
+  "slug": "atomik-aliskanliklar",
+  "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+  "kitId": "5db92719-b023-4833-9d29-799a161742b5",
+  "shareToken": "a6fad3fa-2fb5-49dc-bc22-e6b64b567739",
+  "status": "ready",
+  "stage": "ready",
+  "brunoPassed": true,
+  "pipelineSeconds": 59.39,
+  "totalVideoSeconds": 59.39,
+  "under180sDemoTarget": true,
+  "videoDurationSeconds": 5.042,
+  "videoIn5To8sRange": true,
+  "verifiedSourceCount": 2,
+  "competitorCount": 1,
+  "pdfBytes": 985490,
+  "pdfValidHeader": true,
+  "lifestyleBytes": 475782,
+  "videoBytes": 696817,
+  "publicShareBytes": 6159,
+  "estimatedApiCostUsd": 0.067,
+  "estimatedApiCostBreakdown": {
+    "scrapeDo": {
+      "calls": 4,
+      "usd": 0.004
+    },
+    "wiroGemini3Flash": {
+      "calls": 2,
+      "usd": 0.003
+    },
+    "falFluxDev": {
+      "generated": true,
+      "usd": 0.025
+    },
+    "falLtxVideo": {
+      "generated": true,
+      "usd": 0.035
+    }
+  }
+}

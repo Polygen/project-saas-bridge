@@ -1,0 +1,15 @@
+{
+  "id": "0b84637e-47f8-4ad9-b7f9-fb2bed40b6f4",
+  "share_token": "99b14894-2021-4803-a7b9-02b5691d8e26",
+  "title": "www.vatanbilgisayar.com",
+  "status": "failed",
+  "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+  "payload": {
+    "error": "Scrape.do request failed with HTTP 404",
+    "stage": "failed",
+    "progress": 20,
+    "stageMessage": "İşlem başarısız oldu"
+  },
+  "created_at": "2026-12-02T10:36:39.249667+00:00",
+  "updated_at": "2026-12-02T10:36:40.706278+00:00"
+}

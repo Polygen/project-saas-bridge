@@ -12,6 +12,7 @@ import {
 } from "@react-pdf/renderer";
 import { z } from "zod";
 import {
+  competitorListingSchema,
   generatedCopySchema,
   insightItemSchema,
   mediaAssetsSchema,
@@ -20,6 +21,7 @@ import {
   productIdentitySchema,
 } from "@/lib/schemas/sales-kit";
 import type {
+  CompetitorListing,
   GeneratedCopy,
   InsightItem,
   MediaAssets,
@@ -170,6 +172,7 @@ const styles = StyleSheet.create({
 });
 
 const insightsArraySchema = z.array(insightItemSchema);
+const competitorsArraySchema = z.array(competitorListingSchema);
 
 function parseSection<T>(schema: z.ZodType<T>, value: unknown): T | undefined {
   const result = schema.safeParse(value);
@@ -180,6 +183,7 @@ interface ParsedPayload {
   stage?: PipelineStage;
   error?: string;
   product?: ProductIdentity;
+  competitors: CompetitorListing[];
   pricing?: PricingAnalysis;
   insights: InsightItem[];
   copy?: GeneratedCopy;
@@ -191,6 +195,7 @@ function parsePayload(raw: Record<string, unknown>): ParsedPayload {
     stage: parseSection(pipelineStageSchema, raw.stage),
     error: typeof raw.error === "string" && raw.error.trim() ? raw.error : undefined,
     product: parseSection(productIdentitySchema, raw.product),
+    competitors: parseSection(competitorsArraySchema, raw.competitors) ?? [],
     pricing: parseSection(pricingAnalysisSchema, raw.pricing),
     insights: parseSection(insightsArraySchema, raw.insights) ?? [],
     copy: parseSection(generatedCopySchema, raw.copy),
@@ -241,6 +246,11 @@ function InsightGroup({ title, items }: { title: string; items: InsightItem[] })
           <Text>
             • {item.text} (bahsedilme: {item.count})
           </Text>
+          {item.evidence && item.evidence.length > 0 && (
+            <Text style={styles.sourceText}>
+              Kanıt: {item.evidence.map((quote) => `"${quote}"`).join(" | ")}
+            </Text>
+          )}
           {item.sourceUrls.length > 0 && (
             <Text style={styles.sourceText}>
               Kaynaklar: {item.sourceUrls.join(", ")}
@@ -274,6 +284,7 @@ export function SalesKitDocument({ kit, resolvedMedia }: SalesKitDocumentProps) 
   );
   const hasAnySection = Boolean(
     payload.product ||
+      payload.competitors.length > 0 ||
       payload.pricing ||
       payload.insights.length > 0 ||
       payload.copy ||
@@ -354,6 +365,24 @@ export function SalesKitDocument({ kit, resolvedMedia }: SalesKitDocumentProps) 
                 Kaynaklar: {payload.pricing.sourceUrls.join(", ")}
               </Text>
             )}
+          </View>
+        )}
+
+        {payload.competitors.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Rakip Fiyat ve Stok Durumu</Text>
+            {payload.competitors.map((comp, idx) => (
+              <View key={`competitor-${idx}`} style={styles.bulletItem}>
+                <Text>
+                  • {comp.title} —{" "}
+                  {comp.price !== null
+                    ? `${comp.price} ${comp.currency}`
+                    : "Fiyat yok"}{" "}
+                  ({comp.inStock ? "Stokta" : "Stok Yok"})
+                </Text>
+                <Text style={styles.sourceText}>Kaynak: {comp.sourceUrl}</Text>
+              </View>
+            ))}
           </View>
         )}
 

@@ -162,12 +162,37 @@ Returns `PublicSalesKit` (`Omit<SalesKit, "user_id" | "file_path">`):
 
 ---
 
+## 4b. Public Permanent Video Redirect — `GET /api/public/kits/[token]/video`
+
+Public permanent video link endpoint for shared kits and exported PDFs. **No authentication required.**
+
+- Validates UUID `token`.
+- Looks up the kit via `share_token` and checks `payload.media.videoPath`.
+- Generates a fresh signed Storage URL (`3600s` TTL) on each request and returns a `302` redirect.
+- Sets `Cache-Control: private, no-store`.
+
+### Path Parameters
+- `token`: `share_token` UUID.
+
+### Response — `302 Found`
+- **Headers:**
+  - `Location`: Fresh signed Supabase Storage URL for the kit's MP4 video.
+  - `Cache-Control: private, no-store`
+
+### Errors
+| Status | Cause | Body |
+| --- | --- | --- |
+| `400` | `token` is not a valid UUID | `{ "error": "Invalid share token" }` |
+| `404` | Kit not found or `payload.media.videoPath` is missing | `{ "error": "Sales kit not found" }` / `{ "error": "Video not found" }` |
+
+---
+
 ## 5. PDF Export — `GET /api/kits/[id]/pdf`
 
 Generates and downloads a Turkish UTF-8 (`DejaVuSans`, regular + bold) PDF report for the kit, including:
-- Product identity, pricing analysis, customer insights (praises/complaints), generated sales copy & FAQ
+- Product identity, pricing analysis, competitor prices & stock status (`Rakip Fiyat ve Stok Durumu`), customer insights (praises/complaints with verbatim `Kanıt:` quotes when present), generated sales copy & FAQ
 - Embedded lifestyle image (downloaded from Storage `lifestyleImagePath`)
-- Video cover image + clickable signed video link (`videoLinkUrl`) when available
+- Video cover image + clickable permanent video link (`/api/public/kits/<share_token>/video` when `share_token` is present, falling back to a signed URL otherwise) when available
 
 ### Path Parameters
 - `id`: Kit UUID.

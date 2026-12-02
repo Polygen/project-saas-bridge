@@ -1,0 +1,40 @@
+{
+  "slug": "logitech-mx-master-3s",
+  "sourceUrl": "https://www.amazon.com.tr/Logitech-Performans-KablosuzErgonomik-Bluetooth/dp/B07W5JKHFZ",
+  "kitId": "337b1a35-c5bb-433e-a9f4-50d7cbf71f68",
+  "shareToken": "16c77b9b-1910-4e81-93d1-d617ece37946",
+  "status": "ready",
+  "stage": "ready",
+  "brunoPassed": true,
+  "pipelineSeconds": 50.5,
+  "totalVideoSeconds": 132.62,
+  "under180sDemoTarget": true,
+  "videoDurationSeconds": 5.042,
+  "videoIn5To8sRange": true,
+  "verifiedSourceCount": 6,
+  "competitorCount": 5,
+  "pdfBytes": 409259,
+  "pdfValidHeader": true,
+  "lifestyleBytes": 186311,
+  "videoBytes": 1064329,
+  "publicShareBytes": 10452,
+  "estimatedApiCostUsd": 0.067,
+  "estimatedApiCostBreakdown": {
+    "scrapeDo": {
+      "calls": 4,
+      "usd": 0.004
+    },
+    "wiroGemini3Flash": {
+      "calls": 2,
+      "usd": 0.003
+    },
+    "falFluxDev": {
+      "generated": true,
+      "usd": 0.025
+    },
+    "falLtxVideo": {
+      "generated": true,
+      "usd": 0.035
+    }
+  }
+}
