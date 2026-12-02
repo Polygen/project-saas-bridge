@@ -74,6 +74,9 @@ describe("media pipeline (BE-23..BE-27)", () => {
       const callArg = vi.mocked(wiro).mock.calls[0][0];
       expect(callArg.userPrompt).toContain("AeroBrew Pro Espresso Machine");
       expect(callArg.userPrompt).toContain("15 bar");
+      expect(callArg.userPrompt).toContain("lifestyleImagePrompt");
+      expect(callArg.userPrompt).toContain("videoPrompt");
+      expect(callArg.userPrompt).toContain("durationSeconds");
       expect(prompts).toEqual({
         lifestyleImagePrompt:
           "AeroBrew Pro Espresso Machine on a warm sunlit oak kitchen counter with morning steam",
@@ -171,6 +174,54 @@ describe("media pipeline (BE-23..BE-27)", () => {
         }),
       ).rejects.toThrow(/Blocked/i);
       expect(falClient.generateImage).not.toHaveBeenCalled();
+    });
+
+    it("skips small banner/icon images (<300x300) and picks the first suitable product photo", async () => {
+      const makePngHeader = (width: number, height: number): Uint8Array => {
+        const buf = new Uint8Array(24);
+        buf.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0);
+        const view = new DataView(buf.buffer);
+        view.setUint32(16, width, false);
+        view.setUint32(20, height, false);
+        return buf;
+      };
+
+      const fetchFn = vi
+        .fn()
+        .mockResolvedValueOnce(
+          new Response(Buffer.from(makePngHeader(640, 64)), { status: 200 }),
+        )
+        .mockResolvedValueOnce(
+          new Response(Buffer.from(makePngHeader(800, 800)), { status: 200 }),
+        );
+
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.generateImage).mockResolvedValueOnce({
+        imageUrl: "https://fal.media/files/lifestyle.png",
+        contentType: "image/png",
+        requestId: "img-99",
+      });
+
+      const multiImgProduct: ProductIdentity = {
+        ...sampleProduct,
+        imageUrls: [
+          "https://cdn.example.com/banner-640x64.png",
+          "https://cdn.example.com/main-800x800.png",
+        ],
+      };
+
+      await generateLifestyleImage({
+        product: multiImgProduct,
+        prompt: "Lifestyle shot",
+        falClient,
+        fetchFn: fetchFn as unknown as typeof fetch,
+      });
+
+      expect(falClient.generateImage).toHaveBeenCalledWith(
+        expect.objectContaining({
+          imageUrl: "https://cdn.example.com/main-800x800.png",
+        }),
+      );
     });
   });
 

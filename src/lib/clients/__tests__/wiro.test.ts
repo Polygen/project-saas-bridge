@@ -304,4 +304,27 @@ describe("Wiro client", () => {
       if (prevModel !== undefined) process.env.WIRO_LLM_MODEL = prevModel;
     }
   });
+
+  it("includes systemPrompt inside payload.prompt so Wiro endpoints always receive it", async () => {
+    const fetchFn = vi.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ result: true, output: '{"ok":true}' }), {
+        status: 200,
+      }),
+    );
+
+    const client = createWiroClient({
+      apiKey: "k",
+      apiSecret: "s",
+      fetchFn,
+    });
+
+    await client.generateText("User request", {
+      systemPrompt: "Return JSON with key ok.",
+    });
+
+    const [, runInit] = fetchFn.mock.calls[0];
+    const body = JSON.parse(String(runInit?.body)) as Record<string, unknown>;
+    expect(String(body.prompt)).toContain("Return JSON with key ok.");
+    expect(String(body.prompt)).toContain("User request");
+  });
 });

@@ -180,7 +180,7 @@ describe("createFalMediaClient", () => {
         input: {
           prompt: "Slow cinematic pan around espresso machine",
           image_url: "https://fal.media/files/lifestyle-1.png",
-          duration: "6",
+          duration: "5",
         },
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });

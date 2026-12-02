@@ -230,9 +230,12 @@ export function createWiroClient(
     const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
     const deadline = Date.now() + timeoutMs;
 
+    const effectivePrompt = options.systemPrompt
+      ? `${options.systemPrompt}\n\n${prompt}`
+      : prompt;
+
     const payload: Record<string, unknown> = {
-      prompt,
-      ...(options.systemPrompt ? { systemPrompt: options.systemPrompt } : {}),
+      prompt: effectivePrompt,
       ...(options.extraParams ?? {}),
     };
 

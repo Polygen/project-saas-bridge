@@ -96,6 +96,7 @@ export async function generateMediaPrompts(
       : null,
     specsSummary ? `Specs: ${specsSummary}` : null,
     "Create: (1) a photorealistic lifestyle usage image prompt showing the product in a natural real-world setting, and (2) a 5-8 second product showcase video prompt with smooth camera motion.",
+    'Return ONLY a JSON object with keys: "lifestyleImagePrompt" (string), "videoPrompt" (string), "durationSeconds" (integer 5..8).',
   ]
     .filter(Boolean)
     .join("\n");
@@ -123,6 +124,151 @@ export async function generateMediaPrompts(
   return parsed.data;
 }
 
+const MIN_SOURCE_IMAGE_PX = 300;
+const MAX_IMAGE_PROBE_CANDIDATES = 6;
+
+interface ImageDimensions {
+  width: number;
+  height: number;
+}
+
+function parseImageDimensions(bytes: Uint8Array): ImageDimensions | null {
+  if (bytes.length < 10) return null;
+
+  // PNG: 89 50 4E 47 0D 0A 1A 0A + IHDR width/height at offsets 16..23
+  if (
+    bytes.length >= 24 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    return {
+      width: view.getUint32(16, false),
+      height: view.getUint32(20, false),
+    };
+  }
+
+  // GIF: "GIF87a" / "GIF89a"
+  if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    return {
+      width: view.getUint16(6, true),
+      height: view.getUint16(8, true),
+    };
+  }
+
+  // WebP: "RIFF....WEBP"
+  if (
+    bytes.length >= 30 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    const chunk = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (chunk === "VP8 " && bytes.length >= 30) {
+      return {
+        width: view.getUint16(26, true) & 0x3fff,
+        height: view.getUint16(28, true) & 0x3fff,
+      };
+    }
+    if (chunk === "VP8L" && bytes.length >= 25) {
+      const b0 = bytes[21];
+      const b1 = bytes[22];
+      const b2 = bytes[23];
+      const b3 = bytes[24];
+      return {
+        width: 1 + (((b1 & 0x3f) << 8) | b0),
+        height: 1 + (((b3 & 0x0f) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6)),
+      };
+    }
+    if (chunk === "VP8X" && bytes.length >= 30) {
+      return {
+        width: 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16)),
+        height: 1 + (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16)),
+      };
+    }
+  }
+
+  // JPEG: FF D8 followed by SOF0..SOF3/SOF5..SOF7/SOF9..SOF11/SOF13..SOF15
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < bytes.length) {
+      if (bytes[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = bytes[offset + 1];
+      if (marker === 0xd9 || marker === 0xda) break;
+      if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xd8) || marker === 0x01) {
+        offset += 2;
+        continue;
+      }
+      const isSof =
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf);
+      if (isSof) {
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        return {
+          height: view.getUint16(offset + 5, false),
+          width: view.getUint16(offset + 7, false),
+        };
+      }
+      const segLen = (bytes[offset + 2] << 8) | bytes[offset + 3];
+      if (segLen < 2) break;
+      offset += 2 + segLen;
+    }
+  }
+
+  return null;
+}
+
+async function selectSuitableSourceImage(
+  imageUrls: string[],
+  fetchFn: typeof fetch = globalThis.fetch,
+): Promise<string> {
+  const candidates = imageUrls.map((u) => u.trim()).filter(Boolean);
+  if (candidates.length <= 1) {
+    return candidates[0] ?? "";
+  }
+
+  for (const url of candidates.slice(0, MAX_IMAGE_PROBE_CANDIDATES)) {
+    try {
+      assertSafeExternalUrl(url);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3_000);
+      try {
+        const res = await fetchFn(url, { signal: controller.signal });
+        if (!res.ok) continue;
+        const buf = new Uint8Array(await res.arrayBuffer());
+        const dims = parseImageDimensions(buf);
+        if (
+          dims &&
+          dims.width >= MIN_SOURCE_IMAGE_PX &&
+          dims.height >= MIN_SOURCE_IMAGE_PX
+        ) {
+          return url;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      // Probe failure should not block trying remaining candidates
+    }
+  }
+
+  return candidates[0];
+}
+
 // BE-24: Generate lifestyle usage image from real product photo via fal.ai
 export async function generateLifestyleImage(params: {
   product: ProductIdentity;
@@ -131,10 +277,12 @@ export async function generateLifestyleImage(params: {
   sourceImageUrl?: string;
   strength?: number;
   timeoutMs?: number;
+  fetchFn?: typeof fetch;
 }): Promise<FalImageGenerationResult> {
-  const sourceImageUrl = (
-    params.sourceImageUrl ?? params.product.imageUrls[0]
-  )?.trim();
+  const explicitUrl = params.sourceImageUrl?.trim();
+  const sourceImageUrl = explicitUrl
+    ? explicitUrl
+    : await selectSuitableSourceImage(params.product.imageUrls, params.fetchFn);
 
   if (!sourceImageUrl) {
     throw new MediaPipelineError(
@@ -455,6 +603,7 @@ export async function runMediaPipeline(
     product: options.product,
     prompt: prompts.lifestyleImagePrompt,
     falClient: options.falClient,
+    fetchFn: options.fetchFn,
   });
 
   const imageExt = extensionForContentType(lifestyle.contentType, "png");

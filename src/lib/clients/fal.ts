@@ -281,13 +281,16 @@ export function createFalMediaClient(
       }
 
       const model = params.model ?? defaultVideoModel;
+      const apiDuration = model.includes("kling-video")
+        ? "5"
+        : String(duration);
       let queued: { request_id: string; status: string };
       try {
         queued = await sdk.queue.submit(model, {
           input: {
             prompt,
             image_url: imageUrl,
-            duration: String(duration),
+            duration: apiDuration,
           },
           ...(params.webhookUrl ? { webhookUrl: params.webhookUrl } : {}),
         });
