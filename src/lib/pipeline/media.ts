@@ -1,8 +1,9 @@
 import { z } from "zod";
-import type {
-  FalImageGenerationResult,
-  FalMediaClient,
-  VideoDurationSeconds,
+import {
+  createFalMediaClient,
+  type FalImageGenerationResult,
+  type FalMediaClient,
+  type VideoDurationSeconds,
 } from "@/lib/clients/fal";
 import { mediaAssetsSchema } from "@/lib/schemas/sales-kit";
 import { assertSafeExternalUrl } from "@/lib/security/url-guard";
@@ -673,4 +674,82 @@ export async function runMediaPipeline(
     videoPath: savedVideo.path,
     status: "ready",
   });
+}
+
+export interface SyncPendingVideoDeps {
+  falClient?: FalMediaClient;
+  supabase?: StorageClientLike;
+  fetchFn?: typeof fetch;
+  model?: string;
+}
+
+export type SyncPendingVideoResult =
+  | { updated: false }
+  | { updated: true; media: MediaAssets };
+
+/**
+ * Checks fal.ai for a kit's in-flight video job and persists the finished MP4
+ * to Storage when ready, or marks it failed if fal.ai reports failure.
+ */
+export async function syncPendingVideoMedia(
+  kit: { id: string; user_id: string; payload: Record<string, unknown> },
+  deps: SyncPendingVideoDeps = {},
+): Promise<SyncPendingVideoResult> {
+  const parsedMedia = mediaAssetsSchema.safeParse(kit.payload?.media);
+  if (
+    !parsedMedia.success ||
+    parsedMedia.data.status !== "processing" ||
+    !parsedMedia.data.videoRequestId
+  ) {
+    return { updated: false };
+  }
+
+  const media = parsedMedia.data;
+  const videoRequestId = media.videoRequestId!;
+  const falClient = deps.falClient ?? createFalMediaClient();
+  const statusResult = await falClient.getVideoStatus({
+    requestId: videoRequestId,
+    model: deps.model,
+  });
+
+  if (statusResult.status === "ready") {
+    const videoResult = await falClient.getVideoResult({
+      requestId: videoRequestId,
+      model: deps.model,
+    });
+    const videoExt = extensionForContentType(videoResult.contentType, "mp4");
+    const savedVideo = await saveMediaToStorage({
+      url: videoResult.videoUrl,
+      userId: kit.user_id,
+      kitId: kit.id,
+      filename: `showcase.${videoExt}`,
+      contentType: videoResult.contentType,
+      supabase: deps.supabase,
+      fetchFn: deps.fetchFn,
+    });
+
+    return {
+      updated: true,
+      media: mediaAssetsSchema.parse({
+        ...media,
+        videoUrl: videoResult.videoUrl,
+        videoPath: savedVideo.path,
+        status: "ready",
+      }),
+    };
+  }
+
+  if (statusResult.status === "failed") {
+    return {
+      updated: true,
+      media: mediaAssetsSchema.parse({
+        ...media,
+        videoUrl: null,
+        videoPath: null,
+        status: "failed",
+      }),
+    };
+  }
+
+  return { updated: false };
 }

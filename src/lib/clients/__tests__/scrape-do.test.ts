@@ -158,4 +158,119 @@ describe("Scrape.do client", () => {
 
     expect(result.html).toBe("<p>ok</p>");
   });
+
+  it("uses fast path (1 call, no super/render) when default request succeeds", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValue(new Response("<html>fast</html>", { status: 200 }));
+
+    const client = createScrapeDoClient({
+      apiKey: "fast-token",
+      fetchFn,
+    });
+
+    const result = await client.scrape("https://example.com/fast");
+    expect(result.html).toBe("<html>fast</html>");
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+
+    const calledUrl = new URL(String(fetchFn.mock.calls[0][0]));
+    expect(calledUrl.searchParams.has("super")).toBe(false);
+    expect(calledUrl.searchParams.has("render")).toBe(false);
+  });
+
+  it("falls back to super=true when default request returns 400 or 502", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("Bad Request", { status: 400 }))
+      .mockResolvedValueOnce(
+        new Response("<html>super ok</html>", { status: 200 }),
+      );
+
+    const client = createScrapeDoClient({
+      apiKey: "fallback-token",
+      fetchFn,
+    });
+
+    const result = await client.scrape("https://www.decathlon.com.tr/p/test");
+    expect(result.html).toBe("<html>super ok</html>");
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+
+    const firstUrl = new URL(String(fetchFn.mock.calls[0][0]));
+    const secondUrl = new URL(String(fetchFn.mock.calls[1][0]));
+    expect(firstUrl.searchParams.has("super")).toBe(false);
+    expect(secondUrl.searchParams.get("super")).toBe("true");
+    expect(secondUrl.searchParams.has("render")).toBe(false);
+  });
+
+  it("falls back to super=true&render=true when super=true also fails with retryable status", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("Bad Gateway", { status: 502 }))
+      .mockResolvedValueOnce(new Response("Forbidden", { status: 403 }))
+      .mockResolvedValueOnce(
+        new Response("<html>rendered ok</html>", { status: 200 }),
+      );
+
+    const client = createScrapeDoClient({
+      apiKey: "render-token",
+      fetchFn,
+    });
+
+    const result = await client.scrape("https://www.hepsiburada.com/p/test");
+    expect(result.html).toBe("<html>rendered ok</html>");
+    expect(fetchFn).toHaveBeenCalledTimes(3);
+
+    const thirdUrl = new URL(String(fetchFn.mock.calls[2][0]));
+    expect(thirdUrl.searchParams.get("super")).toBe("true");
+    expect(thirdUrl.searchParams.get("render")).toBe("true");
+  });
+
+  it("falls back to super=true on timeout/AbortError", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockImplementationOnce((_url: string, init?: RequestInit) => {
+        return new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            const abortErr = new Error("Aborted");
+            abortErr.name = "AbortError";
+            reject(abortErr);
+          });
+        });
+      })
+      .mockResolvedValueOnce(
+        new Response("<html>recovered</html>", { status: 200 }),
+      );
+
+    const client = createScrapeDoClient({
+      apiKey: "timeout-token",
+      timeoutMs: 25,
+      fetchFn,
+    });
+
+    const result = await client.scrape("https://example.com/slow-waf");
+    expect(result.html).toBe("<html>recovered</html>");
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    const secondUrl = new URL(String(fetchFn.mock.calls[1][0]));
+    expect(secondUrl.searchParams.get("super")).toBe("true");
+  });
+
+  it("does not retry non-retryable HTTP status like 404", async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValue(new Response("Not Found", { status: 404 }));
+
+    const client = createScrapeDoClient({
+      apiKey: "test-token",
+      fetchFn,
+    });
+
+    await expect(
+      client.scrape("https://example.com/missing"),
+    ).rejects.toMatchObject({
+      name: "ScrapeDoError",
+      code: "HTTP_ERROR",
+      status: 404,
+    });
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
 });

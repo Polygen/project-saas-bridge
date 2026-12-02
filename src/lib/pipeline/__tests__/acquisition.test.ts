@@ -134,6 +134,107 @@ describe("BE-12: identifyCompetitorUrls", () => {
       "https://comp-b.example.com/aerorun",
     ]);
   });
+
+  it("extracts and filters search candidates via scrapeClient and passes them to Wiro", async () => {
+    const ddgHtml = `
+      <html><body>
+        <a class="result__a" href="//duckduckgo.com/l/?uddg=${encodeURIComponent("https://comp-a.example.com/aerorun-pro")}&rut=abc">Comp A</a>
+        <a class="result__a" href="https://comp-b.example.com/aerorun-pro">Comp B</a>
+        <a class="result__a" href="https://shop.example.com/p/1">Original</a>
+        <a class="result__a" href="http://127.0.0.1/internal">Localhost</a>
+        <a class="result__a" href="http://169.254.169.254/latest">Metadata</a>
+        <a class="result__a" href="https://www.google.com/search?q=aerorun">Google</a>
+        <a class="result__a" href="https://www.youtube.com/watch?v=123">YouTube</a>
+        <a class="result__a" href="https://duckduckgo.com/settings">DDG Settings</a>
+      </body></html>
+    `;
+
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockResolvedValue({
+        url: "https://html.duckduckgo.com/html/?q=Aero%20AeroRun%20Pro%20fiyat",
+        html: ddgHtml,
+        status: 200,
+      }),
+    );
+
+    const generateJson = vi.fn().mockResolvedValue({
+      urls: [
+        "https://comp-a.example.com/aerorun-pro",
+        "https://comp-b.example.com/aerorun-pro",
+      ],
+    });
+    const wiroClient = createMockWiroClient(generateJson);
+
+    const urls = await identifyCompetitorUrls(
+      sampleProduct,
+      { scrapeClient, wiroClient },
+      { maxCompetitors: 5 },
+    );
+
+    expect(scrapeClient.scrape).toHaveBeenCalledTimes(1);
+    const searchUrl = String(
+      (scrapeClient.scrape as ReturnType<typeof vi.fn>).mock.calls[0][0],
+    );
+    expect(searchUrl).toContain("https://html.duckduckgo.com/html/?q=");
+    expect(decodeURIComponent(searchUrl)).toContain("Aero");
+    expect(decodeURIComponent(searchUrl)).toContain("AeroRun Pro");
+    expect(decodeURIComponent(searchUrl)).toContain("fiyat");
+
+    const wiroPrompt = String(generateJson.mock.calls[0][0]);
+    expect(wiroPrompt).toContain("https://comp-a.example.com/aerorun-pro");
+    expect(wiroPrompt).toContain("https://comp-b.example.com/aerorun-pro");
+    expect(wiroPrompt).not.toContain("127.0.0.1");
+    expect(wiroPrompt).not.toContain("169.254.169.254");
+    expect(wiroPrompt).not.toContain("google.com");
+    expect(wiroPrompt).not.toContain("youtube.com");
+
+    expect(urls).toEqual([
+      "https://comp-a.example.com/aerorun-pro",
+      "https://comp-b.example.com/aerorun-pro",
+    ]);
+  });
+
+  it("falls back gracefully to Wiro-only when search scraping fails", async () => {
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockRejectedValue(new Error("Search blocked 403")),
+    );
+    const wiroClient = createMockWiroClient(
+      vi.fn().mockResolvedValue({
+        urls: ["https://comp-fallback.example.com/aerorun"],
+      }),
+    );
+
+    const urls = await identifyCompetitorUrls(sampleProduct, {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(urls).toEqual(["https://comp-fallback.example.com/aerorun"]);
+  });
+
+  it("falls back gracefully to Wiro-only when search returns no candidate URLs", async () => {
+    const scrapeClient = createMockScrapeClient(
+      vi.fn().mockResolvedValue({
+        url: "https://html.duckduckgo.com/html/?q=test",
+        html: "<html><body><p>No results found</p></body></html>",
+        status: 200,
+      }),
+    );
+    const generateJson = vi.fn().mockResolvedValue({
+      urls: ["https://comp-wiro.example.com/aerorun"],
+    });
+    const wiroClient = createMockWiroClient(generateJson);
+
+    const urls = await identifyCompetitorUrls(sampleProduct, {
+      scrapeClient,
+      wiroClient,
+    });
+
+    expect(urls).toEqual(["https://comp-wiro.example.com/aerorun"]);
+    expect(String(generateJson.mock.calls[0][0])).not.toContain(
+      "Candidate URLs:",
+    );
+  });
 });
 
 describe("BE-13: scrapeCompetitors", () => {

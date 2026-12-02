@@ -2,7 +2,7 @@ import { createFalClient } from "@fal-ai/client";
 import type { MediaStatus } from "@/types/sales-kit";
 
 export const DEFAULT_IMAGE_MODEL = "fal-ai/flux/dev/image-to-image";
-export const DEFAULT_VIDEO_MODEL = "fal-ai/kling-video/v2/master/image-to-video";
+export const DEFAULT_VIDEO_MODEL = "fal-ai/ltx-video/image-to-video";
 
 export type FalErrorCode =
   | "MISSING_API_KEY"
@@ -193,11 +193,34 @@ function mapQueueStatus(rawStatus: string): MediaStatus {
   }
 }
 
+function buildVideoInput(
+  model: string,
+  prompt: string,
+  imageUrl: string,
+  duration: VideoDurationSeconds,
+): Record<string, unknown> {
+  const input: Record<string, unknown> = {
+    prompt,
+    image_url: imageUrl,
+  };
+  if (model.includes("ltx-video")) {
+    return input;
+  }
+  input.duration = model.includes("kling-video") ? "5" : String(duration);
+  return input;
+}
+
 export function createFalMediaClient(
   options: FalMediaClientOptions = {},
 ): FalMediaClient {
-  const defaultImageModel = options.imageModel ?? DEFAULT_IMAGE_MODEL;
-  const defaultVideoModel = options.videoModel ?? DEFAULT_VIDEO_MODEL;
+  const defaultImageModel =
+    options.imageModel?.trim() ||
+    process.env.FAL_IMAGE_MODEL?.trim() ||
+    DEFAULT_IMAGE_MODEL;
+  const defaultVideoModel =
+    options.videoModel?.trim() ||
+    process.env.FAL_VIDEO_MODEL?.trim() ||
+    DEFAULT_VIDEO_MODEL;
 
   let sdk: FalSdkLike;
   if (options.sdk) {
@@ -281,17 +304,11 @@ export function createFalMediaClient(
       }
 
       const model = params.model ?? defaultVideoModel;
-      const apiDuration = model.includes("kling-video")
-        ? "5"
-        : String(duration);
+      const input = buildVideoInput(model, prompt, imageUrl, duration);
       let queued: { request_id: string; status: string };
       try {
         queued = await sdk.queue.submit(model, {
-          input: {
-            prompt,
-            image_url: imageUrl,
-            duration: apiDuration,
-          },
+          input,
           ...(params.webhookUrl ? { webhookUrl: params.webhookUrl } : {}),
         });
       } catch (error) {

@@ -10,6 +10,7 @@ import {
   SALES_KITS_BUCKET,
   saveMediaToStorage,
   startVideoGeneration,
+  syncPendingVideoMedia,
   type StorageClientLike,
   type WiroPromptRunner,
 } from "@/lib/pipeline/media";
@@ -641,6 +642,141 @@ describe("media pipeline (BE-23..BE-27)", () => {
         videoPath: "u1/k1/showcase.mp4",
         status: "ready",
       });
+    });
+  });
+
+  describe("syncPendingVideoMedia", () => {
+    const baseKit = {
+      id: "k1",
+      user_id: "u1",
+      payload: {
+        media: {
+          lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+          lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoRequestId: "vid-req-99",
+          videoUrl: null,
+          videoPath: null,
+          status: "processing",
+        },
+      },
+    };
+
+    it("returns { updated: false } when media is not processing or has no videoRequestId", async () => {
+      const falClient = createMockFalClient();
+
+      await expect(
+        syncPendingVideoMedia(
+          {
+            id: "k1",
+            user_id: "u1",
+            payload: { media: { status: "ready", videoRequestId: "vid-1" } },
+          },
+          { falClient },
+        ),
+      ).resolves.toEqual({ updated: false });
+
+      await expect(
+        syncPendingVideoMedia(
+          {
+            id: "k1",
+            user_id: "u1",
+            payload: { media: { status: "processing", videoRequestId: null } },
+          },
+          { falClient },
+        ),
+      ).resolves.toEqual({ updated: false });
+
+      expect(falClient.getVideoStatus).not.toHaveBeenCalled();
+    });
+
+    it("returns { updated: false } when video is still processing", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-req-99",
+        model: "fal-ai/ltx-video/image-to-video",
+        rawStatus: "IN_PROGRESS",
+        status: "processing",
+      });
+
+      const result = await syncPendingVideoMedia(baseKit, { falClient });
+
+      expect(falClient.getVideoStatus).toHaveBeenCalledWith({
+        requestId: "vid-req-99",
+        model: undefined,
+      });
+      expect(result).toEqual({ updated: false });
+      expect(falClient.getVideoResult).not.toHaveBeenCalled();
+    });
+
+    it("downloads video, saves to Storage, and returns ready media when completed", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-req-99",
+        model: "fal-ai/ltx-video/image-to-video",
+        rawStatus: "COMPLETED",
+        status: "ready",
+      });
+      vi.mocked(falClient.getVideoResult).mockResolvedValueOnce({
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        contentType: "video/mp4",
+        requestId: "vid-req-99",
+      });
+
+      const { supabase, uploadMock } = createMockSupabase();
+      const fetchFn = vi.fn().mockResolvedValueOnce(
+        new Response(new Uint8Array([1, 2, 3, 4]), {
+          status: 200,
+          headers: { "content-type": "video/mp4" },
+        }),
+      );
+
+      const result = await syncPendingVideoMedia(baseKit, {
+        falClient,
+        supabase,
+        fetchFn,
+      });
+
+      expect(uploadMock).toHaveBeenCalledWith(
+        "u1/k1/showcase.mp4",
+        expect.any(Uint8Array),
+        { contentType: "video/mp4", upsert: true },
+      );
+      expect(result).toEqual({
+        updated: true,
+        media: {
+          lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+          lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoRequestId: "vid-req-99",
+          videoUrl: "https://fal.media/files/showcase.mp4",
+          videoPath: "u1/k1/showcase.mp4",
+          status: "ready",
+        },
+      });
+    });
+
+    it("returns failed media when fal reports failed status", async () => {
+      const falClient = createMockFalClient();
+      vi.mocked(falClient.getVideoStatus).mockResolvedValueOnce({
+        requestId: "vid-req-99",
+        model: "fal-ai/ltx-video/image-to-video",
+        rawStatus: "FAILED",
+        status: "failed",
+      });
+
+      const result = await syncPendingVideoMedia(baseKit, { falClient });
+
+      expect(result).toEqual({
+        updated: true,
+        media: {
+          lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+          lifestyleImagePath: "u1/k1/lifestyle.png",
+          videoRequestId: "vid-req-99",
+          videoUrl: null,
+          videoPath: null,
+          status: "failed",
+        },
+      });
+      expect(falClient.getVideoResult).not.toHaveBeenCalled();
     });
   });
 });

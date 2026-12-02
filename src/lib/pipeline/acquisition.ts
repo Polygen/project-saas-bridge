@@ -22,6 +22,26 @@ import type { CompetitorListing, ProductIdentity } from "@/types/sales-kit";
 
 const DEFAULT_MAX_COMPETITORS = 5;
 const DEFAULT_CONCURRENCY = 3;
+const MAX_SEARCH_CANDIDATES = 20;
+const IGNORED_SEARCH_DOMAINS = [
+  "duckduckgo.com",
+  "google.com",
+  "bing.com",
+  "yahoo.com",
+  "yandex.com",
+  "yandex.com.tr",
+  "w3.org",
+  "schema.org",
+  "facebook.com",
+  "instagram.com",
+  "twitter.com",
+  "x.com",
+  "youtube.com",
+  "tiktok.com",
+  "linkedin.com",
+  "pinterest.com",
+  "wikipedia.org",
+];
 
 export interface AcquisitionDeps {
   scrapeClient?: ScrapeDoClient;
@@ -89,6 +109,84 @@ const rawCompetitorListingSchema = competitorListingSchema.omit({
 
 function getScrapeClient(deps?: AcquisitionDeps): ScrapeDoClient {
   return deps?.scrapeClient ?? createScrapeDoClient();
+}
+
+function resolveOptionalScrapeClient(
+  deps?: AcquisitionDeps,
+): ScrapeDoClient | null {
+  if (deps?.scrapeClient) return deps.scrapeClient;
+  if (process.env.SCRAPE_DO_API_KEY?.trim()) return createScrapeDoClient();
+  return null;
+}
+
+function isIgnoredSearchDomain(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  return IGNORED_SEARCH_DOMAINS.some(
+    (domain) => lower === domain || lower.endsWith(`.${domain}`),
+  );
+}
+
+function buildCompetitorSearchQuery(product: ProductIdentity): string {
+  const parts: string[] = [];
+  const brand = product.brand?.trim();
+  const name = product.name.trim();
+  if (brand && !name.toLowerCase().includes(brand.toLowerCase())) {
+    parts.push(brand);
+  }
+  parts.push(name, "fiyat");
+  return parts.join(" ");
+}
+
+function extractSearchCandidateUrls(
+  html: string,
+  normalizedSourceUrl: string,
+): string[] {
+  const seen = new Set<string>([normalizedSourceUrl]);
+  const candidates: string[] = [];
+  const hrefRegex = /href=["']([^"']+)["']/gi;
+
+  for (const match of html.matchAll(hrefRegex)) {
+    if (candidates.length >= MAX_SEARCH_CANDIDATES) break;
+
+    let rawHref = match[1].replace(/&amp;/g, "&").trim();
+    if (!rawHref || rawHref.startsWith("#")) continue;
+    if (rawHref.startsWith("//")) rawHref = `https:${rawHref}`;
+
+    let candidateUrl = rawHref;
+    try {
+      const parsed = new URL(rawHref);
+      if (
+        parsed.hostname === "duckduckgo.com" ||
+        parsed.hostname.endsWith(".duckduckgo.com")
+      ) {
+        const uddg = parsed.searchParams.get("uddg");
+        if (!uddg) continue;
+        candidateUrl = uddg;
+      }
+    } catch {
+      continue;
+    }
+
+    if (!isSafeExternalUrl(candidateUrl)) continue;
+
+    const parsedCandidate = new URL(candidateUrl);
+    if (isIgnoredSearchDomain(parsedCandidate.hostname)) continue;
+    if (
+      /\.(?:css|js|png|jpe?g|gif|svg|ico|webp|woff2?|pdf)$/i.test(
+        parsedCandidate.pathname,
+      )
+    ) {
+      continue;
+    }
+
+    const normalized = parsedCandidate.toString();
+    if (seen.has(normalized)) continue;
+
+    seen.add(normalized);
+    candidates.push(normalized);
+  }
+
+  return candidates;
 }
 
 function getWiroClient(deps?: AcquisitionDeps): WiroClient {
@@ -161,7 +259,7 @@ export async function extractProductIdentity(
   });
 }
 
-// BE-12: Identify competitor URLs/sources via Wiro
+// BE-12: Identify competitor URLs/sources via search-backed discovery + Wiro
 export async function identifyCompetitorUrls(
   product: ProductIdentity,
   deps?: AcquisitionDeps,
@@ -169,26 +267,52 @@ export async function identifyCompetitorUrls(
 ): Promise<string[]> {
   const maxCompetitors = options?.maxCompetitors ?? DEFAULT_MAX_COMPETITORS;
   const wiroClient = getWiroClient(deps);
+  const normalizedSource = assertSafeExternalUrl(product.sourceUrl).toString();
 
-  const prompt = [
-    "Identify direct competitor e-commerce product listing URLs selling the same product.",
-    'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
-    `Product: ${JSON.stringify({
-      name: product.name,
-      brand: product.brand,
-      category: product.category,
-      sku: product.sku,
-      variants: product.variants,
-      sourceUrl: product.sourceUrl,
-    })}`,
-  ].join("\n");
+  let candidateUrls: string[] = [];
+  const scrapeClient = resolveOptionalScrapeClient(deps);
+  if (scrapeClient) {
+    try {
+      const query = buildCompetitorSearchQuery(product);
+      const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+      const searchResult = await scrapeClient.scrape(searchUrl);
+      candidateUrls = extractSearchCandidateUrls(
+        searchResult.html,
+        normalizedSource,
+      );
+    } catch {
+      candidateUrls = [];
+    }
+  }
+
+  const productPayload = JSON.stringify({
+    name: product.name,
+    brand: product.brand,
+    category: product.category,
+    sku: product.sku,
+    variants: product.variants,
+    sourceUrl: product.sourceUrl,
+  });
+
+  const prompt =
+    candidateUrls.length > 0
+      ? [
+          `Select up to ${maxCompetitors} direct competitor e-commerce product listing URLs from the Candidate URLs below selling the same product.`,
+          'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
+          `Product: ${productPayload}`,
+          `Candidate URLs:\n${candidateUrls.map((url) => `- ${url}`).join("\n")}`,
+        ].join("\n")
+      : [
+          "Identify direct competitor e-commerce product listing URLs selling the same product.",
+          'Return JSON with key: "urls" (string[] of full https:// product page URLs).',
+          `Product: ${productPayload}`,
+        ].join("\n");
 
   const response = await wiroClient.generateJson(
     prompt,
     competitorUrlsResponseSchema,
   );
 
-  const normalizedSource = assertSafeExternalUrl(product.sourceUrl).toString();
   const seen = new Set<string>([normalizedSource]);
   const safeUrls: string[] = [];
 

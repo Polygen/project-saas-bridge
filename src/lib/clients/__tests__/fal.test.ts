@@ -20,12 +20,24 @@ function createMockSdk(): FalSdkLike {
 
 describe("createFalMediaClient", () => {
   const originalFalKey = process.env.FAL_KEY;
+  const originalImageModel = process.env.FAL_IMAGE_MODEL;
+  const originalVideoModel = process.env.FAL_VIDEO_MODEL;
 
   afterEach(() => {
     if (originalFalKey === undefined) {
       delete process.env.FAL_KEY;
     } else {
       process.env.FAL_KEY = originalFalKey;
+    }
+    if (originalImageModel === undefined) {
+      delete process.env.FAL_IMAGE_MODEL;
+    } else {
+      process.env.FAL_IMAGE_MODEL = originalImageModel;
+    }
+    if (originalVideoModel === undefined) {
+      delete process.env.FAL_VIDEO_MODEL;
+    } else {
+      process.env.FAL_VIDEO_MODEL = originalVideoModel;
     }
     vi.restoreAllMocks();
   });
@@ -51,6 +63,38 @@ describe("createFalMediaClient", () => {
     expect(typeof client.submitVideo).toBe("function");
     expect(typeof client.getVideoStatus).toBe("function");
     expect(typeof client.getVideoResult).toBe("function");
+  });
+
+  it("uses FAL_IMAGE_MODEL and FAL_VIDEO_MODEL env overrides when options are omitted", async () => {
+    process.env.FAL_IMAGE_MODEL = "fal-ai/custom-env-image";
+    process.env.FAL_VIDEO_MODEL = "fal-ai/custom-env-video";
+
+    const sdk = createMockSdk();
+    vi.mocked(sdk.subscribe).mockResolvedValueOnce({
+      requestId: "img-env-1",
+      data: { images: [{ url: "https://fal.media/files/env.png" }] },
+    });
+    vi.mocked(sdk.queue.submit).mockResolvedValueOnce({
+      request_id: "vid-env-1",
+      status: "IN_QUEUE",
+    });
+
+    const client = createFalMediaClient({ sdk });
+    await client.generateImage({ prompt: "Env model image" });
+    const vid = await client.submitVideo({
+      prompt: "Env model video",
+      imageUrl: "https://fal.media/files/env.png",
+    });
+
+    expect(sdk.subscribe).toHaveBeenCalledWith(
+      "fal-ai/custom-env-image",
+      expect.any(Object),
+    );
+    expect(sdk.queue.submit).toHaveBeenCalledWith(
+      "fal-ai/custom-env-video",
+      expect.any(Object),
+    );
+    expect(vid.model).toBe("fal-ai/custom-env-video");
   });
 
   describe("generateImage", () => {
@@ -176,11 +220,11 @@ describe("createFalMediaClient", () => {
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });
 
+      expect(DEFAULT_VIDEO_MODEL).toBe("fal-ai/ltx-video/image-to-video");
       expect(sdk.queue.submit).toHaveBeenCalledWith(DEFAULT_VIDEO_MODEL, {
         input: {
           prompt: "Slow cinematic pan around espresso machine",
           image_url: "https://fal.media/files/lifestyle-1.png",
-          duration: "5",
         },
         webhookUrl: "https://app.example.com/api/webhooks/fal",
       });

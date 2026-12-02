@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getSalesKitById } from "@/lib/db/sales-kits";
+import { getSalesKitById, updateSalesKit } from "@/lib/db/sales-kits";
+import {
+  syncPendingVideoMedia,
+  type StorageClientLike,
+} from "@/lib/pipeline/media";
 import { createClient } from "@/lib/supabase/server";
 
 const uuidSchema = z.string().uuid();
@@ -28,6 +32,36 @@ export async function GET(
   const kit = await getSalesKitById(parsedId.data, supabase);
   if (!kit) {
     return NextResponse.json({ error: "Sales kit not found" }, { status: 404 });
+  }
+
+  const rawMedia = kit.payload?.media as
+    | { status?: unknown; videoRequestId?: unknown }
+    | undefined;
+  if (
+    rawMedia?.status === "processing" &&
+    typeof rawMedia.videoRequestId === "string" &&
+    rawMedia.videoRequestId.trim().length > 0
+  ) {
+    try {
+      const syncResult = await syncPendingVideoMedia(kit, {
+        supabase: supabase as unknown as StorageClientLike,
+      });
+      if (syncResult.updated) {
+        const updatedKit = await updateSalesKit(
+          kit.id,
+          {
+            payload: {
+              ...kit.payload,
+              media: syncResult.media,
+            },
+          },
+          supabase,
+        );
+        return NextResponse.json(updatedKit, { status: 200 });
+      }
+    } catch {
+      // Graceful degradation: transient fal.ai or storage errors still return the kit
+    }
   }
 
   return NextResponse.json(kit, { status: 200 });

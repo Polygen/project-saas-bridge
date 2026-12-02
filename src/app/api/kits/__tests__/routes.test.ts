@@ -10,8 +10,10 @@ const mockCreateClient = vi.fn(async () => ({
 
 const mockCreateSalesKit = vi.fn();
 const mockGetSalesKitById = vi.fn();
+const mockUpdateSalesKit = vi.fn();
 const mockRunSalesKitPipeline = vi.fn();
 const mockRenderSalesKitPdf = vi.fn();
+const mockSyncPendingVideoMedia = vi.fn();
 
 vi.mock("@/lib/supabase/server", () => ({
   createClient: mockCreateClient,
@@ -20,10 +22,15 @@ vi.mock("@/lib/supabase/server", () => ({
 vi.mock("@/lib/db/sales-kits", () => ({
   createSalesKit: mockCreateSalesKit,
   getSalesKitById: mockGetSalesKitById,
+  updateSalesKit: mockUpdateSalesKit,
 }));
 
 vi.mock("@/lib/pipeline/orchestrator", () => ({
   runSalesKitPipeline: mockRunSalesKitPipeline,
+}));
+
+vi.mock("@/lib/pipeline/media", () => ({
+  syncPendingVideoMedia: mockSyncPendingVideoMedia,
 }));
 
 vi.mock("@/lib/pdf/render", () => ({
@@ -231,6 +238,96 @@ describe("API routes (BE-32, BE-33, BE-37)", () => {
       });
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual(kit);
+    });
+
+    it("syncs processing video media and persists updated payload when ready", async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: "user-1" } },
+        error: null,
+      });
+      const processingKit = makeKit({
+        payload: {
+          stage: "ready",
+          media: {
+            lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+            lifestyleImagePath: "u1/k1/lifestyle.png",
+            videoRequestId: "vid-req-1",
+            videoUrl: null,
+            videoPath: null,
+            status: "processing",
+          },
+        },
+      });
+      const readyMedia = {
+        lifestyleImageUrl: "https://fal.media/files/lifestyle.png",
+        lifestyleImagePath: "u1/k1/lifestyle.png",
+        videoRequestId: "vid-req-1",
+        videoUrl: "https://fal.media/files/showcase.mp4",
+        videoPath: "u1/k1/showcase.mp4",
+        status: "ready",
+      };
+      const updatedKit = makeKit({
+        payload: {
+          stage: "ready",
+          media: readyMedia,
+        },
+      });
+
+      mockGetSalesKitById.mockResolvedValue(processingKit);
+      mockSyncPendingVideoMedia.mockResolvedValue({
+        updated: true,
+        media: readyMedia,
+      });
+      mockUpdateSalesKit.mockResolvedValue(updatedKit);
+
+      const { GET } = await import("@/app/api/kits/[id]/route");
+      const res = await GET(new Request(`http://localhost/api/kits/${KIT_ID}`), {
+        params: Promise.resolve({ id: KIT_ID }),
+      });
+
+      expect(res.status).toBe(200);
+      expect(mockSyncPendingVideoMedia).toHaveBeenCalledWith(processingKit, {
+        supabase: expect.anything(),
+      });
+      expect(mockUpdateSalesKit).toHaveBeenCalledWith(
+        KIT_ID,
+        {
+          payload: {
+            stage: "ready",
+            media: readyMedia,
+          },
+        },
+        expect.anything(),
+      );
+      expect(await res.json()).toEqual(updatedKit);
+    });
+
+    it("gracefully returns existing kit when syncPendingVideoMedia throws", async () => {
+      mockGetUser.mockResolvedValue({
+        data: { user: { id: "user-1" } },
+        error: null,
+      });
+      const processingKit = makeKit({
+        payload: {
+          stage: "ready",
+          media: {
+            videoRequestId: "vid-req-err",
+            status: "processing",
+          },
+        },
+      });
+
+      mockGetSalesKitById.mockResolvedValue(processingKit);
+      mockSyncPendingVideoMedia.mockRejectedValue(new Error("fal.ai 503"));
+
+      const { GET } = await import("@/app/api/kits/[id]/route");
+      const res = await GET(new Request(`http://localhost/api/kits/${KIT_ID}`), {
+        params: Promise.resolve({ id: KIT_ID }),
+      });
+
+      expect(res.status).toBe(200);
+      expect(mockUpdateSalesKit).not.toHaveBeenCalled();
+      expect(await res.json()).toEqual(processingKit);
     });
   });
 
