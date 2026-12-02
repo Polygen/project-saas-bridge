@@ -151,8 +151,17 @@ export function mapSalesKitToFrontend(
 
   const competitors = payload.competitors ?? [];
   const primaryCompetitor = competitors.find((c) => c.sourceUrl === primaryUrl);
+  const rawSpecPrice = Number(
+    String(payload.product?.specs?.price ?? "").replace(/[^\d.]/g, "")
+  );
+  const productSpecPrice =
+    Number.isFinite(rawSpecPrice) && rawSpecPrice > 0 ? rawSpecPrice : null;
+
   const pricedListings: MarketListing[] = competitors
-    .filter((c): c is typeof c & { price: number } => typeof c.price === "number")
+    .filter(
+      (c): c is typeof c & { price: number } =>
+        typeof c.price === "number" && Number.isFinite(c.price) && c.price > 0
+    )
     .map((c) => ({
       siteName: siteNameFromUrl(c.sourceUrl),
       variantMatched:
@@ -164,24 +173,68 @@ export function mapSalesKitToFrontend(
       isPrimarySource: c.sourceUrl === primaryUrl,
     }));
 
+  if (
+    productSpecPrice !== null &&
+    primaryUrl &&
+    !pricedListings.some((l) => l.isPrimarySource)
+  ) {
+    pricedListings.unshift({
+      siteName: siteNameFromUrl(primaryUrl),
+      variantMatched:
+        payload.product?.variants?.[0] ||
+        payload.product?.name?.slice(0, 42) ||
+        "Standart",
+      price: productSpecPrice,
+      currency: "TRY",
+      inStock: payload.product?.specs?.inStock !== "false",
+      url: primaryUrl,
+      isPrimarySource: true,
+    });
+  }
+
   const primaryPrice =
-    primaryCompetitor?.price ?? payload.pricing?.medianPrice ?? null;
+    primaryCompetitor?.price ??
+    productSpecPrice ??
+    (payload.pricing?.medianPrice && payload.pricing.medianPrice > 0
+      ? payload.pricing.medianPrice
+      : null);
+
+  const formatPositionLabel = (raw: string | undefined, listingCount: number): string => {
+    const norm = (raw ?? "").trim().toLowerCase();
+    if (norm === "budget") return "Rekabetçi / Uygun Fiyat";
+    if (norm === "mid-market") return "Pazar Ortalaması";
+    if (norm === "premium") return "Premium Segment";
+    if (!norm || norm === "insufficient_data" || norm === "unknown") {
+      return listingCount > 0 ? "Tek Kaynak Fiyatı" : "Fiyat Verisi Bekleniyor";
+    }
+    return raw!;
+  };
 
   const market =
-    payload.pricing || pricedListings.length > 0
+    pricedListings.length > 0 ||
+    (payload.pricing && payload.pricing.medianPrice > 0)
       ? (() => {
           const prices = pricedListings.map((l) => l.price);
-          const minPrice =
-            payload.pricing?.minPrice ??
-            (prices.length ? Math.min(...prices) : 0);
-          const maxPrice =
-            payload.pricing?.maxPrice ??
-            (prices.length ? Math.max(...prices) : 0);
-          const medianPrice =
-            payload.pricing?.medianPrice ??
-            (prices.length
-              ? [...prices].sort((a, b) => a - b)[Math.floor(prices.length / 2)]
-              : 0);
+          const hasPricingNumbers =
+            payload.pricing &&
+            payload.pricing.medianPrice > 0 &&
+            payload.pricing.maxPrice > 0;
+          const minPrice = hasPricingNumbers
+            ? Math.min(payload.pricing!.minPrice, ...(prices.length ? prices : [payload.pricing!.minPrice]))
+            : prices.length
+              ? Math.min(...prices)
+              : 0;
+          const maxPrice = hasPricingNumbers
+            ? Math.max(payload.pricing!.maxPrice, ...(prices.length ? prices : [payload.pricing!.maxPrice]))
+            : prices.length
+              ? Math.max(...prices)
+              : 0;
+          const sortedPrices = [...prices].sort((a, b) => a - b);
+          const medianPrice = hasPricingNumbers
+            ? payload.pricing!.medianPrice
+            : sortedPrices.length
+              ? sortedPrices[Math.floor(sortedPrices.length / 2)]
+              : 0;
           const percentilePosition =
             maxPrice > minPrice && primaryPrice !== null
               ? Math.max(
@@ -199,8 +252,10 @@ export function mapSalesKitToFrontend(
             maxPrice,
             medianPrice,
             percentilePosition,
-            positionLabel:
-              payload.pricing?.marketPosition || "Pazar Fiyat Konumu",
+            positionLabel: formatPositionLabel(
+              payload.pricing?.marketPosition,
+              pricedListings.length
+            ),
             listings: pricedListings,
           };
         })()
@@ -304,7 +359,9 @@ export function mapSalesKitToFrontend(
             payload.copy?.description?.trim() ||
             `${fallbackTitle}, doğrulanmış kullanıcı deneyimleri ve pazar verileri ışığında öne çıkan özellikleriyle günlük kullanımda yüksek performans sunar.`;
 
+          const INTERNAL_SPEC_KEYS = new Set(["price", "instock", "currency"]);
           const specsEntries = Object.entries(payload.product?.specs ?? {})
+            .filter(([k]) => !INTERNAL_SPEC_KEYS.has(k.toLowerCase()))
             .slice(0, 4)
             .map(([k, v]) => `${k}: ${v}`);
           const sentences = shortDescription
