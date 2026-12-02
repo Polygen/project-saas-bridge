@@ -1,0 +1,154 @@
+{
+  "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+  "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
+  "title": "www.vatanbilgisayar.com",
+  "status": "ready",
+  "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
+      "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla üstün ses deneyimi sunar. IP67 sertifikası sayesinde suya ve tere karşı dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilebilen Flip 6, Bluetooth bağlantısı ile kolay kullanım sunar. Siyah rengin yanı sıra Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil gibi geniş renk seçenekleri mevcuttur. 24 ay garanti süresi ile sunulan bu premium hoparlör, 178 mm genişliğinde ve 68 mm yüksekliğindedir."
+    },
+    "error": null,
+    "media": {
+      "status": "failed",
+      "lifestyleImageUrl": null,
+      "videoPosterUrl": null,
+      "videoUrl": null
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 6399,
+      "minPrice": 3290,
+      "sourceUrls": [
+        "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+        "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+        "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+        "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
+      ],
+      "medianPrice": 5490,
+      "marketPosition": "premium"
+    },
+    "product": {
+      "sku": "132145",
+      "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+      "brand": "JBL",
+      "specs": {
+        "Renk": "Siyah",
+        "USB-A": "Yok",
+        "Menşei": "Çin",
+        "Mikrofon": "Yok",
+        "Bluetooth": "Var",
+        "Genişlik": "178 mm",
+        "Model Kodu": "JBLFLIP6BLKEU",
+        "Pil Ömrü": "12 saat",
+        "Yükseklik": "68 mm",
+        "Aux girişi": "Yok",
+        "Ses Sistemi": "Taşınabilir Hoparlör",
+        "Şarj Girişi": "USB-C",
+        "Garanti Süresi": "24 Ay",
+        "Hoparlör Gücü": "20 W",
+        "Suya/Tere Dayanıklılık": "Var (IP67)"
+      },
+      "category": "Bluetooth Hoparlör",
+      "variants": [
+        "Kamuflaj",
+        "Beyaz",
+        "Siyah",
+        "Kırmızı",
+        "Gri",
+        "Mavi",
+        "Pembe",
+        "Turkuaz",
+        "Yeşil"
+      ],
+      "imageUrls": [
+        "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+        "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+        "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+        "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+        "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+      ],
+      "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+    },
+    "insights": [],
+    "progress": 100,
+    "mediaError": "fal.ai image generation failed: ",
+    "competitors": [
+      {
+        "price": 6399,
+        "title": "JBL Flip6 Bluetooth Hoparlör",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+        "variantMatch": true
+      },
+      {
+        "price": 5499,
+        "title": "JBL Flip6 Bluetooth Hoparlör",
+        "inStock": false,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+        "variantMatch": true
+      },
+      {
+        "price": 3290,
+        "title": "JBL Flip6 Bluetooth Hoparlör",
+        "inStock": false,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+        "variantMatch": true
+      },
+      {
+        "price": 5481,
+        "title": "JBL Flip6 Bluetooth Hoparlör",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 5
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html",
+      "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+      "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+      "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+      "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
+    ]
+  },
+  "created_at": "2026-12-02T12:45:44.32502+00:00",
+  "updated_at": "2026-12-02T12:46:29.524407+00:00"
+}

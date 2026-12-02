@@ -1,0 +1,164 @@
+{
+  "id": "57723054-ead4-401b-845a-c364689aee92",
+  "share_token": "50f25e46-48b9-44b3-b7b9-4641737b6132",
+  "title": "www.kitapyurdu.com",
+  "status": "ready",
+  "source_url": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Atomik Alışkanlıklar - James Clear | Pegasus Yayınları",
+      "description": "James Clear tarafından kaleme alınan ve Sevinç Seyla Tezcan tarafından Türkçeye çevrilen Atomik Alışkanlıklar (Atomic Habits), Pegasus Yayınları etiketiyle okurlara sunuluyor. 352 sayfalık bu kişisel gelişim eseri, 13.5 x 21 cm boyutlarında, karton kapaklı ve kitap kağıdı baskısıyla hazırlanmıştır. Kitabın yanı sıra Sticker Seti, Ayraç Seti, Çalışma Kitabı ve Kutulu Özel Set gibi farklı varyant seçenekleri mevcuttur. 08.05.2020 yayın tarihli bu eser, 9786052998380 ISBN kodu ile listelenmektedir."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/showcase.mp4?token=[REDACTED]",
+      "videoPath": "a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/lifestyle.jpg?token=[REDACTED]",
+      "videoRequestId": "01a236c9-68db-7b73-aeb8-c4f5bcde170d",
+      "videoPosterPath": "a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/lifestyle.jpg?token=[REDACTED]",
+      "lifestyleImagePath": "a85ad671-7388-40ab-abb5-ce1478bc903a/57723054-ead4-401b-845a-c364689aee92/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 663.9,
+      "minPrice": 269.55,
+      "sourceUrls": [
+        "https://www.kitapsec.com/Products/Atomik-Aliskanliklar-James-Clear-Pegasus-Yayinlari-434805.html?srsltid=AYCX9vK4OSvokpd7i5jIBMHATUenZ-Il_JKtytu81Y2ZG0KpdU6VqhLbqYs",
+        "https://www.faykitabevi.com.tr/atomik-aliskanliklar?srsltid=AYCX9vIYTepca5cM4nkDVgBGHTtce_A91TVApNueDrl_Lj78Fm5yLj0Is5c",
+        "https://nobelkitap.com/kitap/atomik-aliskanliklar",
+        "https://www.n11.com/urun/atomik-aliskanliklar-james-clear-pegasus-11262076?magaza=tedarikglobal",
+        "https://www.idefix.com/pegasus-yayinevi-atomik-aliskanliklar-p-1520792?vendorId=33&srsltid=AYCX9vKPX0TfEsDPOYJOrRfigvEvPs7k6az6nimgIQLvwwmCimPRdMPAp3Q"
+      ],
+      "medianPrice": 324,
+      "marketPosition": "budget"
+    },
+    "product": {
+      "sku": "540793",
+      "name": "Atomik Alışkanlıklar",
+      "brand": "PEGASUS YAYINLARI",
+      "specs": {
+        "Dil": "TÜRKÇE",
+        "ISBN": "9786052998380",
+        "Boyut": "13.5 x 21 cm",
+        "Yazar": "James Clear",
+        "price": "228.2",
+        "inStock": "true",
+        "currency": "TRY",
+        "Cilt Tipi": "Karton Kapak",
+        "Çevirmen": "Sevinç Seyla Tezcan",
+        "Ürün Kodu": "K540793",
+        "Kağıt Cinsi": "Kitap Kağıdı",
+        "Orijinal Adı": "Atomic Habits",
+        "Yayın Tarihi": "08.05.2020",
+        "Sayfa Sayısı": "352"
+      },
+      "category": "Kitap / Kişisel Gelişim",
+      "variants": [
+        "Atomik Alışkanlıklar Sticker Seti",
+        "Atomik Alışkanlıklar Ayraç Seti",
+        "Atomik Alışkanlıklar Çalışma Kitabı",
+        "Atomik Alışkanlıklar Kutulu Özel Set"
+      ],
+      "imageUrls": [
+        "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wh:d428ec94a/miw:200/mih:200",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:800/wh:d428ec94a",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11987916/wh:cf456eaf2",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11682842/wh:dec2d77ad",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11682843/wh:d8e078ec3",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12303682/wh:1acd75ef4",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11987930/wi:210/wh:ca3f802cd",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11308172/wi:210/wh:eca8b9b6b",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12275042/wi:210/wh:301f9ec86",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11652126/wi:210/wh:0b1972847",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:500/wh:d428ec94a",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12231913/wi:0/wh:99ec09552",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12292543/wi:0/wh:49a50fc6f",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12231907/wi:0/wh:585c03ab5",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12231908/wi:0/wh:ec6fad90c",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12281052/wi:0/wh:dbc467555",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12235349/wh:5a71fbff5",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11589801/wi:240/wh:ea94546ff",
+        "https://img.kitapyurdu.com/v1/getImage/fn:11221036/wi:150/wh:d428ec94a",
+        "https://img.kitapyurdu.com/v1/getImage/fn:12151618/wi:150/wh:a209d5b89"
+      ],
+      "sourceUrl": "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": 324,
+        "title": "Atomik Alışkanlıklar - Pegasus Yayınları",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.kitapsec.com/Products/Atomik-Aliskanliklar-James-Clear-Pegasus-Yayinlari-434805.html?srsltid=AYCX9vK4OSvokpd7i5jIBMHATUenZ-Il_JKtytu81Y2ZG0KpdU6VqhLbqYs",
+        "variantMatch": true
+      },
+      {
+        "price": 315,
+        "title": "Atomik Alışkanlıklar - Pegasus Yayınları",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.faykitabevi.com.tr/atomik-aliskanliklar?srsltid=AYCX9vIYTepca5cM4nkDVgBGHTtce_A91TVApNueDrl_Lj78Fm5yLj0Is5c",
+        "variantMatch": true
+      },
+      {
+        "price": 450,
+        "title": "Atomik Alışkanlıklar - Pegasus Yayınları",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://nobelkitap.com/kitap/atomik-aliskanliklar",
+        "variantMatch": true
+      },
+      {
+        "price": 663.9,
+        "title": "Atomik Alışkanlıklar - Pegasus Yayınları",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.n11.com/urun/atomik-aliskanliklar-james-clear-pegasus-11262076?magaza=tedarikglobal",
+        "variantMatch": true
+      },
+      {
+        "price": 269.55,
+        "title": "Atomik Alışkanlıklar - Pegasus Yayınları",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.idefix.com/pegasus-yayinevi-atomik-aliskanliklar-p-1520792?vendorId=33&srsltid=AYCX9vKPX0TfEsDPOYJOrRfigvEvPs7k6az6nimgIQLvwwmCimPRdMPAp3Q",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 6
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.kitapyurdu.com/kitap/atomikaliskanliklar/540793.html",
+      "https://www.kitapsec.com/Products/Atomik-Aliskanliklar-James-Clear-Pegasus-Yayinlari-434805.html?srsltid=AYCX9vK4OSvokpd7i5jIBMHATUenZ-Il_JKtytu81Y2ZG0KpdU6VqhLbqYs",
+      "https://www.faykitabevi.com.tr/atomik-aliskanliklar?srsltid=AYCX9vIYTepca5cM4nkDVgBGHTtce_A91TVApNueDrl_Lj78Fm5yLj0Is5c",
+      "https://nobelkitap.com/kitap/atomik-aliskanliklar",
+      "https://www.n11.com/urun/atomik-aliskanliklar-james-clear-pegasus-11262076?magaza=tedarikglobal",
+      "https://www.idefix.com/pegasus-yayinevi-atomik-aliskanliklar-p-1520792?vendorId=33&srsltid=AYCX9vKPX0TfEsDPOYJOrRfigvEvPs7k6az6nimgIQLvwwmCimPRdMPAp3Q"
+    ]
+  },
+  "created_at": "2026-12-02T12:43:54.074359+00:00",
+  "updated_at": "2026-12-02T12:45:18.643148+00:00"
+}

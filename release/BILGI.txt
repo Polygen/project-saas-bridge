@@ -1,0 +1,47 @@
+Proje Adı: Bakbence / Project SaaS Bridge
+Repo: https://github.com/Polygen/project-saas-bridge (Branch: main)
+
+Mimari:
+- Next.js 16 App Router (Apple Pro UI + Full-Stack API)
+- Supabase (Postgres / RLS / Anonymous Auth / Private Storage / Realtime)
+- Scrape.do (Adaptive + Google Shopping/Search + Amazon Plugin)
+- Wiro (4 DAG Workflows + code:96 semaphore)
+- fal.ai (nano-banana-2/edit + minimax/h3-max-turbo/image-to-video)
+- React-PDF (DejaVuSans UTF-8 Türkçe + gömülü görsel + kalıcı video linki)
+
+Gerekli Ortam Değişkenleri (.env.example — değerler dahil değildir):
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+- SUPABASE_SERVICE_ROLE_KEY
+- SCRAPE_DO_API_KEY
+- WIRO_API_KEY
+- WIRO_API_SECRET
+- FAL_KEY
+
+Yerel Çalıştırma & Doğrulama Komutları:
+1. Bağımlılıkları kur:
+   npm install
+2. Üretim derlemesi ve sunucu:
+   npm run build
+   npm run start
+3. Birim testleri, lint ve tip kontrolü:
+   npm test
+   npm run lint
+   npx tsc --noEmit
+4. API duman ve uçtan uca Bruno testleri (sunucu çalışırken):
+   cd bruno && bru run smoke --env local
+   cd bruno && bru run e2e --env local
+
+15 Ürünlük Canlı E2E Özeti:
+- Hazır Satış Kitleri: 14/15 (1 adet kaynak URL HTTP 404)
+- Doğrulanmış Video (ffprobe 5-8s): 13/15 (6.583s - 7.292s)
+- Ortalama Süre: 73.17s pipeline / 78.27s video dahil (<180s: 15/15)
+- Bruno Smoke: 18/18 istek, 23/23 test PASS
+- Frontend SSR: GET / (200 HTML), GET /share/<token> (200 HTML)
+
+Örnek Çıktı Konumları:
+- e2e-artifacts/       (v1 uçtan uca Bruno raporları ve örnek kit çıktıları)
+- e2e-artifacts-v2/    (15 ürünlük v2 pipeline benchmark ve medya çıktıları)
+- e2e-artifacts-sd/    (Scrape.do adaptif veri toplama benchmark çıktıları)
+- docs/API_CONTRACT.md (API & Realtime sözleşme dokümantasyonu)
+- release/AUDIT.md     (Güvenlik, kalite kapısı ve sözleşme denetim raporu)

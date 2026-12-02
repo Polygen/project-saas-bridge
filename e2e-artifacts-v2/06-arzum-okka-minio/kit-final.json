@@ -1,31 +1,46 @@
 {
-  "id": "76728ae5-0582-4d44-8fc6-201014791613",
-  "user_id": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6",
-  "share_token": "bf4e9522-90d8-48ea-93b6-5cb918dfb0ef",
+  "id": "509510ec-5ecf-49fb-89e9-8fa194eabada",
+  "user_id": "17f2ce86-0830-472f-9594-1e2e45ebc7dc",
   "title": "www.arzum.com.tr",
-  "status": "failed",
+  "status": "ready",
   "source_url": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
   "payload": {
-    "error": "Wiro run rejected: [{\"time\":1796211437,\"code\":96,\"message\":\"You have reached your concurrent task limit. With your current balance of $49.50, you can run up to 4 tasks at the same time. Add funds to increase your limit.\"}]",
-    "media": {
-      "status": "processing",
-      "videoUrl": null,
-      "videoPath": null,
-      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
-      "videoRequestId": "01a2368b-72cf-7e93-b7c6-07befa6dd79e",
-      "videoPosterPath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg",
-      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg?[REDACTED]",
-      "lifestyleImagePath": "2a5e3859-7cdf-40f7-8d5c-16389d2c3bf6/76728ae5-0582-4d44-8fc6-201014791613/lifestyle.jpg"
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Arzum Okka OK004 Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+      "description": "Arzum Okka OK004 Minio Türk Kahvesi Makinesi ile ideal kıvamda Türk kahvesi deneyimi sizi bekliyor. 480W güç ile çalışan bu makine, 4 fincan kapasitesine sahiptir. Ağır ateşte ideal pişirme özelliği sayesinde kahvenizin lezzetini korur. Güvenli kullanım için taşma önleyici sistem, emniyet sistemi, sesli ve ışıklı uyarı sistemleri ile donatılmıştır. Sorgül Buğdayı ve Bakır renk seçenekleri bulunan makine, plastik cezve materyaline ve kolay kullanım sağlayan butonlu panel tipine sahiptir."
     },
-    "stage": "failed",
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://v3b.fal.media/files/b/0ab4ce98/-riYZ_UHXxq-MhF1HX0s8_minimax-h3.mp4",
+      "videoPath": "17f2ce86-0830-472f-9594-1e2e45ebc7dc/509510ec-5ecf-49fb-89e9-8fa194eabada/showcase.mp4",
+      "videoPosterUrl": "https://v3b.fal.media/files/b/0ab4ce97/vJ4N5gHS8z2Y4G0e00KF3_nd8Qb3Fu.jpg",
+      "videoRequestId": "01a236c6-33f2-7070-8cb0-b75d7423b8a0",
+      "videoPosterPath": "17f2ce86-0830-472f-9594-1e2e45ebc7dc/509510ec-5ecf-49fb-89e9-8fa194eabada/lifestyle.jpg",
+      "lifestyleImageUrl": "https://v3b.fal.media/files/b/0ab4ce97/vJ4N5gHS8z2Y4G0e00KF3_nd8Qb3Fu.jpg",
+      "lifestyleImagePath": "17f2ce86-0830-472f-9594-1e2e45ebc7dc/509510ec-5ecf-49fb-89e9-8fa194eabada/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 0,
+      "minPrice": 0,
+      "sourceUrls": [],
+      "medianPrice": 0,
+      "marketPosition": "insufficient_data"
+    },
     "product": {
       "sku": "OK004-5400",
-      "name": "Arzum Okka OK004 Okka Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
+      "name": "Arzum Okka OK004 Minio Türk Kahvesi Makinesi - Sorgül Buğdayı",
       "brand": "Arzum Okka",
       "specs": {
         "Güç": "480W",
+        "price": "3299",
+        "inStock": "true",
+        "currency": "TRY",
         "Panel Tipi": "Buton",
-        "Özellikler": "Çift akıtma ağızlı cezve, Patentli enerji iletim tabanı",
         "Cezve Materyali": "Plastik",
         "Emniyet Sistemi": "Var",
         "Fincan Kapasitesi": "4",
@@ -41,14 +56,14 @@
       ],
       "imageUrls": [
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-O.jpg",
-        "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?[REDACTED]",
-        "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
-        "https://www.arzum.com.tr/lang/tr/tr.webp",
-        "https://www.arzum.com.tr/lang/en/en.webp",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-O.jpg",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-O.jpg",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6895-34-O.jpg",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6939-34-O.jpg",
+        "https://witcdn.arzum.com.tr/Data/meta-uploads/barista-compact.png?v=1796071733",
+        "https://www.arzum.com.tr/Data/EditorFiles/logo.png",
+        "https://www.arzum.com.tr/lang/tr/tr.webp",
+        "https://www.arzum.com.tr/lang/en/en.webp",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6180-34-K.jpg",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6179-34-K.jpg",
         "https://witcdn.arzum.com.tr/minio-turk-kahmaksorgul-2peu-turk-kahvesi-makinesi-arzum-okka-6178-34-K.jpg",
@@ -63,40 +78,23 @@
       ],
       "sourceUrl": "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
     },
-    "progress": 60,
-    "competitors": [
-      {
-        "price": 2473.5,
-        "title": "Arzum Ok004 Okka Minio Bakır Türk Kahvesi Makinesi",
-        "inStock": true,
-        "reviews": [],
-        "currency": "TRY",
-        "questions": [
-          "Cihazın toplam kaç fincan kapasitesi bulunur?",
-          "Kahve makinesinin cezve kısmı nasıl temizlenmelidir?"
-        ],
-        "sourceUrl": "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
-        "variantMatch": false
-      },
-      {
-        "price": null,
-        "title": "Arzum OK004-O Okka Minio Türk Kahve Makinası - Okyanus Garantili - Mavi",
-        "inStock": false,
-        "reviews": [],
-        "currency": "TRY",
-        "questions": [],
-        "sourceUrl": "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458",
-        "variantMatch": false
-      }
-    ],
-    "stageMessage": "İşlem başarısız oldu",
+    "insights": [],
+    "progress": 100,
+    "competitors": [],
+    "dataQuality": {
+      "hasPricing": false,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": false,
+      "verifiedSourceCount": 1
+    },
+    "stageMessage": "Satış kiti hazır",
     "verifiedSourceUrls": [
-      "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu",
-      "https://www.kozmetikara.com/product/arzum-ok004-okka-minio-bakir-turk-kahvesi-makinesi/",
-      "https://www.fiyatperformans.com.tr/kahve-makineleri/en-ucuz-arzum-ok004-o-okka-minio-turk-kahve-makinasi-okyanus-garantili-mavi,2139896458"
+      "https://www.arzum.com.tr/minio-turk-kahmaksorgul-2peu"
     ]
   },
   "file_path": null,
-  "created_at": "2026-12-02T11:36:40.814872+00:00",
-  "updated_at": "2026-12-02T11:37:18.580361+00:00"
+  "created_at": "2026-12-02T12:40:33.825718+00:00",
+  "updated_at": "2026-12-02T12:41:39.664154+00:00",
+  "share_token": "ad4a66ef-8cae-4467-9029-94ed31e2e32c"
 }

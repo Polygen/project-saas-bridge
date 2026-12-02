@@ -20,18 +20,18 @@
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
             "set-cookie": "[REDACTED]",
-            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:43 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "userId": "1aad7809-2996-4f28-ae62-19d594d69845",
+            "userId": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
             "isAnonymous": true
           },
           "url": "http://localhost/api/auth/anonymous",
-          "responseTime": 241,
-          "duration": 241,
+          "responseTime": 700,
+          "duration": 700,
           "size": 68
         },
         "error": null,
@@ -41,23 +41,23 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "A58R5batKSjRrAsP-GaH5"
+            "uid": "HR9cipjVVOs0FFpSZQERm"
           },
           {
             "description": "returns UUID userId and isAnonymous true",
             "status": "pass",
-            "uid": "Zfbv8IYOfSwDKJlYSQ_wg"
+            "uid": "K6RKYJ8Wqah1b5WAct1Ai"
           },
           {
             "description": "saves sessionCookie and anonUserId",
             "status": "pass",
-            "uid": "FhnkdJ1NUSxVB7r_MXhwn"
+            "uid": "4_EZbUS8qhQ28uc3h6k8k"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.522491322,
+        "runDuration": 0.973739092,
         "name": "01-anonymous-auth",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/01-anonymous-auth",
         "path": "e2e/01-anonymous-auth",
@@ -82,15 +82,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:44 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -100,13 +100,13 @@
               "stageMessage": "İstek sıraya alındı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:02.586164+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:44.32502+00:00"
           },
           "url": "http://localhost/api/kits",
-          "responseTime": 171,
-          "duration": 171,
-          "size": 485
+          "responseTime": 448,
+          "duration": 448,
+          "size": 483
         },
         "error": null,
         "status": "pass",
@@ -115,18 +115,18 @@
           {
             "description": "returns 202 Accepted",
             "status": "pass",
-            "uid": "1iOeurqTEslxY6PfwbJBt"
+            "uid": "KJCrISM_zkJqPdX1IT9bK"
           },
           {
             "description": "returns queued processing kit with UUID id and share_token",
             "status": "pass",
-            "uid": "xco_AYQKTotN7hW1tcq--"
+            "uid": "rrNbbkVm0v5whZYsE2m1G"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.346468112,
+        "runDuration": 0.615222472,
         "name": "02-create-kit",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/02-create-kit",
         "path": "e2e/02-create-kit",
@@ -138,7 +138,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -150,15 +150,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:02 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:45 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -169,12 +169,12 @@
               "stageMessage": "İstek sıraya alındı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:02.83599+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:44.660484+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 189,
-          "duration": 189,
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 430,
+          "duration": 430,
           "size": 497
         },
         "error": null,
@@ -184,14 +184,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "aE895R7479WltqhCsKVfy"
+            "uid": "Cv5DdHLA01_cZpvp61V_T"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.362158357,
+        "runDuration": 3.623205457,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -203,7 +203,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -215,15 +215,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:08 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:48 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -234,13 +234,13 @@
               "stageMessage": "Ürün sayfası ve rakipler taranıyor"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:45.05757+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 488,
-          "duration": 488,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 241,
+          "duration": 241,
+          "size": 515
         },
         "error": null,
         "status": "pass",
@@ -249,14 +249,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "O8FvWSjDed_rVzDSyz0zV"
+            "uid": "D9kldIqdB0cDPsn5doXa6"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.663578924,
+        "runDuration": 3.42477485,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -268,7 +268,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -280,15 +280,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:14 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:52 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -299,13 +299,13 @@
               "stageMessage": "Ürün sayfası ve rakipler taranıyor"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:45.05757+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 317,
-          "duration": 317,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 438,
+          "duration": 438,
+          "size": 515
         },
         "error": null,
         "status": "pass",
@@ -314,14 +314,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "3egOpM3DkloJ8ryHrO280"
+            "uid": "z122B7HLMNlTGuJ1ElqS1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.505662671,
+        "runDuration": 3.6063645490000003,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -333,7 +333,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -345,15 +345,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:19 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:55 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -364,13 +364,13 @@
               "stageMessage": "Ürün sayfası ve rakipler taranıyor"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:45.05757+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 421,
-          "duration": 421,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 393,
+          "duration": 393,
+          "size": 515
         },
         "error": null,
         "status": "pass",
@@ -379,14 +379,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "3xZxvELqZ8_aUqLhLkKmm"
+            "uid": "Qwd2KmUASDZtI2igwbxMp"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.605922273,
+        "runDuration": 3.551468854,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -398,7 +398,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -410,32 +410,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:25 GMT",
+            "date": "Wed, 02 Dec 2026 12:45:59 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 750,
-          "duration": 750,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 200,
+          "duration": 200,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -444,14 +501,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "uglkQ9TQqx9Zt5f7vA6V3"
+            "uid": "nvZtbyxoPgNAiWlFPGiVB"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.93902674,
+        "runDuration": 3.348570144,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -463,7 +520,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -475,32 +532,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:31 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:02 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 264,
-          "duration": 264,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 341,
+          "duration": 341,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -509,14 +623,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "kvcqqi4f5JKiZkRzJAVch"
+            "uid": "68XH1vczm5E6kXxJBqRqp"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.449171381,
+        "runDuration": 3.4910212769999998,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -528,7 +642,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -540,32 +654,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:36 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:06 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 444,
-          "duration": 444,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 399,
+          "duration": 399,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -574,14 +745,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "IgvlY7C3BQnG3sLGhB4fz"
+            "uid": "ohJCciHJ3iQ8BMwpnGnC5"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.608820553,
+        "runDuration": 3.550376061,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -593,7 +764,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -605,32 +776,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:42 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:09 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 443,
-          "duration": 443,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 331,
+          "duration": 331,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -639,14 +867,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "bYKPxK4qlnDUhJ7adQKDc"
+            "uid": "iDLkA-oC7Zf4hAUOw2pGk"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.63321832,
+        "runDuration": 3.482539622,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -658,7 +886,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -670,32 +898,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:48 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:13 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 459,
-          "duration": 459,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 372,
+          "duration": 372,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -704,14 +989,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "avhABf-sZyHMBVoYhIqSf"
+            "uid": "QpD3C_NM_T-oTqWQAsfMg"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.635312034,
+        "runDuration": 3.522807803,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -723,7 +1008,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -735,32 +1020,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:53 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:17 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 441,
-          "duration": 441,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 982,
+          "duration": 982,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -769,14 +1111,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "UC1ZGpMNNIpEC9Fe45xgz"
+            "uid": "zMfHB70hqBMnGEToN-bF1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.603876519,
+        "runDuration": 4.134331682,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -788,7 +1130,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -800,32 +1142,89 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:42:58 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:20 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
             "payload": {
               "error": null,
               "stage": "acquiring",
-              "progress": 20,
-              "stageMessage": "Ürün sayfası ve rakipler taranıyor"
+              "product": {
+                "sku": "132145",
+                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
+                "brand": "JBL",
+                "specs": {
+                  "Renk": "Siyah",
+                  "USB-A": "Yok",
+                  "Menşei": "Çin",
+                  "Mikrofon": "Yok",
+                  "Bluetooth": "Var",
+                  "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
+                  "Pil Ömrü": "12 saat",
+                  "Yükseklik": "68 mm",
+                  "Aux girişi": "Yok",
+                  "Ses Sistemi": "Taşınabilir Hoparlör",
+                  "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
+                  "Hoparlör Gücü": "20 W",
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
+                },
+                "category": "Bluetooth Hoparlör",
+                "variants": [
+                  "Kamuflaj",
+                  "Beyaz",
+                  "Siyah",
+                  "Kırmızı",
+                  "Gri",
+                  "Mavi",
+                  "Pembe",
+                  "Turkuaz",
+                  "Yeşil"
+                ],
+                "imageUrls": [
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
+                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
+                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
+                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
+                ],
+                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+              },
+              "progress": 35,
+              "stageMessage": "Ürün kimliği çıkarıldı, medya ve rakip analizi başladı"
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:42:03.028553+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:45:56.689328+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 163,
-          "duration": 163,
-          "size": 517
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 262,
+          "duration": 262,
+          "size": 2532
         },
         "error": null,
         "status": "pass",
@@ -834,14 +1233,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "RRLvgb0Nx6yO-__74Jkuc"
+            "uid": "bYYWbRYT8k6bRJwwgnhe1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.309228696,
+        "runDuration": 3.41382554,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -853,7 +1252,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -865,15 +1264,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:04 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:24 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -881,25 +1280,25 @@
               "error": null,
               "stage": "analyzing",
               "product": {
-                "sku": "JBLFLIP6BLKEU",
+                "sku": "132145",
                 "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
                 "brand": "JBL",
                 "specs": {
                   "Renk": "Siyah",
                   "USB-A": "Yok",
-                  "Garanti": "24 Ay",
                   "Menşei": "Çin",
                   "Mikrofon": "Yok",
                   "Bluetooth": "Var",
                   "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
                   "Pil Ömrü": "12 saat",
                   "Yükseklik": "68 mm",
                   "Aux girişi": "Yok",
                   "Ses Sistemi": "Taşınabilir Hoparlör",
                   "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
                   "Hoparlör Gücü": "20 W",
-                  "Koruma Sınıfı": "IP67",
-                  "Suya/Tere Dayanıklılık": "Var"
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
                 },
                 "category": "Bluetooth Hoparlör",
                 "variants": [
@@ -938,20 +1337,65 @@
                 "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
               },
               "progress": 60,
-              "competitors": [],
+              "competitors": [
+                {
+                  "price": 6399,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5499,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "variantMatch": true
+                },
+                {
+                  "price": 3290,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5481,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah",
+                  "variantMatch": true
+                }
+              ],
               "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
               "verifiedSourceUrls": [
-                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html",
+                "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
               ]
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:43:03.930049+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:46:21.972567+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 408,
-          "duration": 408,
-          "size": 2621
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 347,
+          "duration": 347,
+          "size": 3894
         },
         "error": null,
         "status": "pass",
@@ -960,14 +1404,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "x9znlMf4lP-Ae9vWpdW9O"
+            "uid": "oguiBpGZJei-NluErxuvC"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.580350786,
+        "runDuration": 3.496409728,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -979,7 +1423,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -991,15 +1435,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:09 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:27 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "processing",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -1007,25 +1451,25 @@
               "error": null,
               "stage": "analyzing",
               "product": {
-                "sku": "JBLFLIP6BLKEU",
+                "sku": "132145",
                 "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
                 "brand": "JBL",
                 "specs": {
                   "Renk": "Siyah",
                   "USB-A": "Yok",
-                  "Garanti": "24 Ay",
                   "Menşei": "Çin",
                   "Mikrofon": "Yok",
                   "Bluetooth": "Var",
                   "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
                   "Pil Ömrü": "12 saat",
                   "Yükseklik": "68 mm",
                   "Aux girişi": "Yok",
                   "Ses Sistemi": "Taşınabilir Hoparlör",
                   "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
                   "Hoparlör Gücü": "20 W",
-                  "Koruma Sınıfı": "IP67",
-                  "Suya/Tere Dayanıklılık": "Var"
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
                 },
                 "category": "Bluetooth Hoparlör",
                 "variants": [
@@ -1064,20 +1508,65 @@
                 "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
               },
               "progress": 60,
-              "competitors": [],
+              "competitors": [
+                {
+                  "price": 6399,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5499,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "variantMatch": true
+                },
+                {
+                  "price": 3290,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5481,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah",
+                  "variantMatch": true
+                }
+              ],
               "stageMessage": "Pazar ve müşteri içgörüleri analiz ediliyor",
               "verifiedSourceUrls": [
-                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html",
+                "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
               ]
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:43:03.930049+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:46:21.972567+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 218,
-          "duration": 218,
-          "size": 2621
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 239,
+          "duration": 239,
+          "size": 3894
         },
         "error": null,
         "status": "pass",
@@ -1086,14 +1575,14 @@
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "FRr1e3HopkXsQ39t-8c4r"
+            "uid": "3lP7CqbFI1_a2fOjifDvK"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "nextRequestName": "03-poll-pipeline",
         "shouldStopRunnerExecution": false,
-        "runDuration": 5.381339599,
+        "runDuration": 3.389700126,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -1105,7 +1594,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -1117,162 +1606,15 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:17 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:30 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
-            "title": "www.vatanbilgisayar.com",
-            "status": "processing",
-            "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
-            "payload": {
-              "copy": {
-                "faqAnswers": [],
-                "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
-                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
-              },
-              "error": null,
-              "stage": "generating_media",
-              "pricing": {
-                "currency": "TRY",
-                "maxPrice": 0,
-                "minPrice": 0,
-                "sourceUrls": [],
-                "medianPrice": 0,
-                "marketPosition": "insufficient_data"
-              },
-              "product": {
-                "sku": "JBLFLIP6BLKEU",
-                "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
-                "brand": "JBL",
-                "specs": {
-                  "Renk": "Siyah",
-                  "USB-A": "Yok",
-                  "Garanti": "24 Ay",
-                  "Menşei": "Çin",
-                  "Mikrofon": "Yok",
-                  "Bluetooth": "Var",
-                  "Genişlik": "178 mm",
-                  "Pil Ömrü": "12 saat",
-                  "Yükseklik": "68 mm",
-                  "Aux girişi": "Yok",
-                  "Ses Sistemi": "Taşınabilir Hoparlör",
-                  "Şarj Girişi": "USB-C",
-                  "Hoparlör Gücü": "20 W",
-                  "Koruma Sınıfı": "IP67",
-                  "Suya/Tere Dayanıklılık": "Var"
-                },
-                "category": "Bluetooth Hoparlör",
-                "variants": [
-                  "Kamuflaj",
-                  "Beyaz",
-                  "Siyah",
-                  "Kırmızı",
-                  "Gri",
-                  "Mavi",
-                  "Pembe",
-                  "Turkuaz",
-                  "Yeşil"
-                ],
-                "imageUrls": [
-                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_large.jpg",
-                  "https://cdn.vatanbilgisayar.com/Upload/PRODUCT/jbl/thumb/1_small.jpg",
-                  "https://cdn.vatanbilgisayar.com/Upload/HTML/PERMME/JBL/132148/s.jpg",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/vtn-logo-header.png",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/placeholder.gif",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/19/19.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/4/4.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/1/1.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/29/29.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/12/12.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/6/6.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/2/2.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/18/18.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/8/8.png",
-                  "https://cdn.vatanbilgisayar.com/Upload/BANKA/3/3.png",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/garanti.jpg",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/yapikredi.jpg",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/akbank.jpg",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/finansbank.jpg",
-                  "https://cdn.vatanbilgisayar.com/images/frontend/assets/checkout/isbankasi.jpg"
-                ],
-                "sourceUrl": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
-              },
-              "insights": [],
-              "progress": 80,
-              "competitors": [],
-              "dataQuality": {
-                "hasPricing": false,
-                "hasReviews": false,
-                "hasQuestions": false,
-                "hasMinimumSources": false,
-                "verifiedSourceCount": 1
-              },
-              "stageMessage": "Satış metni hazır, medya tamamlanıyor",
-              "verifiedSourceUrls": [
-                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
-              ]
-            },
-            "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:43:15.472985+00:00"
-          },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 1936,
-          "duration": 1936,
-          "size": 3443
-        },
-        "error": null,
-        "status": "pass",
-        "assertionResults": [],
-        "testResults": [
-          {
-            "description": "returns 200 OK",
-            "status": "pass",
-            "uid": "QVH-u7ZZQt5cRqL4xjrFj"
-          }
-        ],
-        "preRequestTestResults": [],
-        "postResponseTestResults": [],
-        "nextRequestName": "03-poll-pipeline",
-        "shouldStopRunnerExecution": false,
-        "runDuration": 7.093650964,
-        "name": "03-poll-pipeline",
-        "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
-        "path": "e2e/03-poll-pipeline",
-        "iterationIndex": 0
-      },
-      {
-        "test": {
-          "filename": "e2e/03-poll-pipeline.bru"
-        },
-        "request": {
-          "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "headers": {
-            "Cookie": "[REDACTED]",
-            "content-type": null
-          }
-        },
-        "response": {
-          "status": 200,
-          "statusText": "OK",
-          "headers": {
-            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
-            "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:23 GMT",
-            "connection": "keep-alive",
-            "keep-alive": "timeout=5",
-            "transfer-encoding": "chunked"
-          },
-          "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "user_id": "1aad7809-2996-4f28-ae62-19d594d69845",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "user_id": "4bf376b8-4f5f-4eab-8d02-af7a7a7409a7",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "ready",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -1280,7 +1622,7 @@
               "copy": {
                 "faqAnswers": [],
                 "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
-                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
+                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla üstün ses deneyimi sunar. IP67 sertifikası sayesinde suya ve tere karşı dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilebilen Flip 6, Bluetooth bağlantısı ile kolay kullanım sunar. Siyah rengin yanı sıra Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil gibi geniş renk seçenekleri mevcuttur. 24 ay garanti süresi ile sunulan bu premium hoparlör, 178 mm genişliğinde ve 68 mm yüksekliğindedir."
               },
               "error": null,
               "media": {
@@ -1292,32 +1634,37 @@
               "stage": "ready",
               "pricing": {
                 "currency": "TRY",
-                "maxPrice": 0,
-                "minPrice": 0,
-                "sourceUrls": [],
-                "medianPrice": 0,
-                "marketPosition": "insufficient_data"
+                "maxPrice": 6399,
+                "minPrice": 3290,
+                "sourceUrls": [
+                  "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
+                ],
+                "medianPrice": 5490,
+                "marketPosition": "premium"
               },
               "product": {
-                "sku": "JBLFLIP6BLKEU",
+                "sku": "132145",
                 "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
                 "brand": "JBL",
                 "specs": {
                   "Renk": "Siyah",
                   "USB-A": "Yok",
-                  "Garanti": "24 Ay",
                   "Menşei": "Çin",
                   "Mikrofon": "Yok",
                   "Bluetooth": "Var",
                   "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
                   "Pil Ömrü": "12 saat",
                   "Yükseklik": "68 mm",
                   "Aux girişi": "Yok",
                   "Ses Sistemi": "Taşınabilir Hoparlör",
                   "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
                   "Hoparlör Gücü": "20 W",
-                  "Koruma Sınıfı": "IP67",
-                  "Suya/Tere Dayanıklılık": "Var"
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
                 },
                 "category": "Bluetooth Hoparlör",
                 "variants": [
@@ -1358,79 +1705,123 @@
               "insights": [],
               "progress": 100,
               "mediaError": "fal.ai image generation failed: ",
-              "competitors": [],
+              "competitors": [
+                {
+                  "price": 6399,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5499,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "variantMatch": true
+                },
+                {
+                  "price": 3290,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5481,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah",
+                  "variantMatch": true
+                }
+              ],
               "dataQuality": {
-                "hasPricing": false,
+                "hasPricing": true,
                 "hasReviews": false,
                 "hasQuestions": false,
-                "hasMinimumSources": false,
-                "verifiedSourceCount": 1
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 5
               },
               "stageMessage": "Satış kiti hazır",
               "verifiedSourceUrls": [
-                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html",
+                "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
               ]
             },
             "file_path": null,
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:43:17.235891+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:46:29.524407+00:00"
           },
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-          "responseTime": 967,
-          "duration": 967,
-          "size": 3545
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+          "responseTime": 212,
+          "duration": 212,
+          "size": 5250
         },
         "error": null,
         "status": "pass",
         "assertionResults": [],
         "testResults": [
           {
-            "description": "dataQuality meets minimum verified source threshold",
-            "status": "fail",
-            "error": "expected 1 to be at least 2",
-            "uid": "ONYiAcFgqji1z9X94WHRI"
-          },
-          {
             "description": "payload.media is ready with lifestyleImageUrl and videoUrl",
             "status": "fail",
             "error": "expected 'failed' to equal 'ready'",
-            "uid": "AjQovGS_N-3Od6seC45Od"
+            "uid": "GrHWqnPrxBHam64jRfQUE"
           },
           {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "Yd2XOpfv7ZQuXY4XnabCZ"
+            "uid": "l7NGqDbOeSVW9ihIjv9aC"
           },
           {
             "description": "kit reaches ready status with 100% progress",
             "status": "pass",
-            "uid": "QpQaL5mi3-FlghP6aESZM"
+            "uid": "CqqgrNAfm9sR41s5m7E2c"
           },
           {
             "description": "totalVideoMs is within 180s demo cap",
             "status": "pass",
-            "uid": "ABoez0zUdBk5ODdW0XKge"
+            "uid": "v0ztfGSo0P51xH-XTEobR"
           },
           {
             "description": "payload.product.name is a non-empty string",
             "status": "pass",
-            "uid": "cZWfUULsXmmLRE3Fsz9xi"
+            "uid": "-7l-_o80HMqLECjFnWgmW"
+          },
+          {
+            "description": "dataQuality meets minimum verified source threshold",
+            "status": "pass",
+            "uid": "w6yebyUegTV_sdDvijAeH"
           },
           {
             "description": "payload.copy has non-empty salesTitle and description",
             "status": "pass",
-            "uid": "V9J6jKvfjZWHkPOfds8LT"
+            "uid": "q6PA1gKi0jJH9nR0qRzHW"
           },
           {
             "description": "every insight item has a non-empty sourceUrls array",
             "status": "pass",
-            "uid": "uhA8z7R4Xx-mD6QI2oInT"
+            "uid": "Snj1qpYuoSuoI5SZOeLYR"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.118760721,
+        "runDuration": 0.359137482,
         "name": "03-poll-pipeline",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/03-poll-pipeline",
         "path": "e2e/03-poll-pipeline",
@@ -1442,7 +1833,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+          "url": "http://localhost:3000/api/public/kits/33542f34-556a-4d40-963e-4c91dae8b411",
           "headers": {
             "content-type": null,
             "Cookie": "[REDACTED]"
@@ -1455,14 +1846,14 @@
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "cache-control": "private, no-store",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:23 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:31 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
           "data": {
-            "id": "657cb7b7-82bb-4cb3-92be-56c5f4aebb62",
-            "share_token": "7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
+            "id": "ce848c99-b080-4ecf-9fe0-e101718e8c4d",
+            "share_token": "33542f34-556a-4d40-963e-4c91dae8b411",
             "title": "www.vatanbilgisayar.com",
             "status": "ready",
             "source_url": "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html",
@@ -1470,7 +1861,7 @@
               "copy": {
                 "faqAnswers": [],
                 "salesTitle": "JBL Flip 6 Bluetooth Hoparlör - Siyah",
-                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar."
+                "description": "JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla üstün ses deneyimi sunar. IP67 sertifikası sayesinde suya ve tere karşı dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilebilen Flip 6, Bluetooth bağlantısı ile kolay kullanım sunar. Siyah rengin yanı sıra Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil gibi geniş renk seçenekleri mevcuttur. 24 ay garanti süresi ile sunulan bu premium hoparlör, 178 mm genişliğinde ve 68 mm yüksekliğindedir."
               },
               "error": null,
               "media": {
@@ -1482,32 +1873,37 @@
               "stage": "ready",
               "pricing": {
                 "currency": "TRY",
-                "maxPrice": 0,
-                "minPrice": 0,
-                "sourceUrls": [],
-                "medianPrice": 0,
-                "marketPosition": "insufficient_data"
+                "maxPrice": 6399,
+                "minPrice": 3290,
+                "sourceUrls": [
+                  "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
+                ],
+                "medianPrice": 5490,
+                "marketPosition": "premium"
               },
               "product": {
-                "sku": "JBLFLIP6BLKEU",
+                "sku": "132145",
                 "name": "JBL Flip 6 Bluetooth Hoparlör Siyah",
                 "brand": "JBL",
                 "specs": {
                   "Renk": "Siyah",
                   "USB-A": "Yok",
-                  "Garanti": "24 Ay",
                   "Menşei": "Çin",
                   "Mikrofon": "Yok",
                   "Bluetooth": "Var",
                   "Genişlik": "178 mm",
+                  "Model Kodu": "JBLFLIP6BLKEU",
                   "Pil Ömrü": "12 saat",
                   "Yükseklik": "68 mm",
                   "Aux girişi": "Yok",
                   "Ses Sistemi": "Taşınabilir Hoparlör",
                   "Şarj Girişi": "USB-C",
+                  "Garanti Süresi": "24 Ay",
                   "Hoparlör Gücü": "20 W",
-                  "Koruma Sınıfı": "IP67",
-                  "Suya/Tere Dayanıklılık": "Var"
+                  "Suya/Tere Dayanıklılık": "Var (IP67)"
                 },
                 "category": "Bluetooth Hoparlör",
                 "variants": [
@@ -1548,26 +1944,71 @@
               "insights": [],
               "progress": 100,
               "mediaError": "fal.ai image generation failed: ",
-              "competitors": [],
+              "competitors": [
+                {
+                  "price": 6399,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5499,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                  "variantMatch": true
+                },
+                {
+                  "price": 3290,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": false,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                  "variantMatch": true
+                },
+                {
+                  "price": 5481,
+                  "title": "JBL Flip6 Bluetooth Hoparlör",
+                  "inStock": true,
+                  "reviews": [],
+                  "currency": "TRY",
+                  "questions": [],
+                  "sourceUrl": "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah",
+                  "variantMatch": true
+                }
+              ],
               "dataQuality": {
-                "hasPricing": false,
+                "hasPricing": true,
                 "hasReviews": false,
                 "hasQuestions": false,
-                "hasMinimumSources": false,
-                "verifiedSourceCount": 1
+                "hasMinimumSources": true,
+                "verifiedSourceCount": 5
               },
               "stageMessage": "Satış kiti hazır",
               "verifiedSourceUrls": [
-                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html"
+                "https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlor-siyah.html",
+                "https://www.trendyol.com/jbl/flip6-bluetooth-hoparlor-ipx7-siyah-p-238872175",
+                "https://www.lcw.com/flip-6-bluetooth-hoparlor-ipx7-siyah-o-4569746",
+                "https://www.gurgencler.com.tr/jbl-flip-6-bluetooth-hoparlor-ip67-50167704",
+                "https://www.n11.com/urun/jbl-flip-6-su-gecirmez-bluetooth-hoparlor-3840087?magaza=gokturk-teknoloji&renk=siyah"
               ]
             },
-            "created_at": "2026-12-02T11:42:02.586164+00:00",
-            "updated_at": "2026-12-02T11:43:17.235891+00:00"
+            "created_at": "2026-12-02T12:45:44.32502+00:00",
+            "updated_at": "2026-12-02T12:46:29.524407+00:00"
           },
-          "url": "http://localhost/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f",
-          "responseTime": 376,
-          "duration": 376,
-          "size": 3479
+          "url": "http://localhost/api/public/kits/33542f34-556a-4d40-963e-4c91dae8b411",
+          "responseTime": 129,
+          "duration": 129,
+          "size": 5184
         },
         "error": null,
         "status": "pass",
@@ -1576,24 +2017,24 @@
           {
             "description": "includes verified sources and signed media URLs",
             "status": "fail",
-            "error": "expected 1 to be at least 2",
-            "uid": "x8bnYtyQIFC7KhfprJPZQ"
+            "error": "expected null to be a string",
+            "uid": "70HRrlCZoNFRD-q5vt0xB"
           },
           {
             "description": "returns 200 OK without auth cookie",
             "status": "pass",
-            "uid": "NLJJ9m_mTS6vU_aVczJHF"
+            "uid": "ratGSvuRmzrr5tNiWn3MU"
           },
           {
             "description": "matches kitId and strips private fields",
             "status": "pass",
-            "uid": "mw-6pvGq1qHjzj3hXYzVG"
+            "uid": "j1Tbis8NTC-RE0hwcossp"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.524671345,
+        "runDuration": 0.277109711,
         "name": "04-public-share",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/04-public-share",
         "path": "e2e/04-public-share",
@@ -1605,7 +2046,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62/pdf",
+          "url": "http://localhost:3000/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d/pdf",
           "headers": {
             "Cookie": "[REDACTED]",
             "content-type": null
@@ -1617,44 +2058,43 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
             "cache-control": "private, no-store",
-            "content-disposition": "attachment; filename=\"sales-kit-657cb7b7-82bb-4cb3-92be-56c5f4aebb62.pdf\"",
+            "content-disposition": "attachment; filename=\"sales-kit-ce848c99-b080-4ecf-9fe0-e101718e8c4d.pdf\"",
             "content-type": "application/pdf",
-            "date": "Wed, 02 Dec 2026 11:43:24 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:31 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
           },
-          "data": "[BINARY_TRUNCATED_28987_CHARS]",
-          "url": "http://localhost/api/kits/657cb7b7-82bb-4cb3-92be-56c5f4aebb62/pdf",
-          "responseTime": 688,
-          "duration": 688,
-          "size": 30183
+          "data": "%PDF-1.3\n%����\n9 0 obj\n<<\n/Type /ExtGState\n/CA 1\n>>\nendobj\n10 0 obj\n<<\n/Type /ExtGState\n/ca 1\n>>\nendobj\n8 0 obj\n<<\n/Type /Page\n/Parent 1 0 R\n/MediaBox [0 0 595.280029 841.890015]\n/Contents 6 0 R\n/Resources 7 0 R\n/UserUnit 1\n>>\nendobj\n7 0 obj\n<<\n/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]\n/ExtGState <<\n/Gs1 9 0 R\n/Gs2 10 0 R\n>>\n/Font <<\n/F2 11 0 R\n/F3 12 0 R\n>>\n/ColorSpace <<\n>>\n>>\nendobj\n6 0 obj\n<<\n/Length 2880\n/Filter /FlateDecode\n>>\nstream\nx��\u001dَ�8��_�\u001f\u0018��x\u0003\u000b?�\t��\u0002�i`\u001f\u0006�����d� ���/�.ʔLڞ��H��a��dJ,�ź�\n\u0014��P��\u0016uL\u0000��������\\�\u0014\u0001()\u0004�N�_\u0019/�ߏ��ƆO�T.����M}#�v�s���1�3�t]�ج������\u0005�O\u001a�Z\b���#�\\��q��7������\ntL\u0011L\"t>z\n�)�\t\\�d\u001c%�\u0018|�:^\u0000�\u0003����H�o�v��o\n�v��zZ}X��B�����/ݠ��\u0000\u0011 ���Y6\u001fW�����\u0002\r���A\u001e�(�X\u001eMz�����gH<�\u000fՓ4�����q�S��Wo~&�Q=�W��\r\u0000�|��\u001b����*>A\u0000`\u0000�\u0002���\u0007�\u0000�s�\u0004\u0000�����ʀ\u000e\u001e\u0003�<�F~�]+��]�Hn\u0018z\u0007\u0000{��Z�o��﫟�WO�C��ڒ��\u0014�|x�\f��\t�)�;�@5]m�\u0005�-��Aj�U��䏻j԰\u0001«�ި4\u0002}�2U��M�\u0018�}��\u001c\u00002뉙�\"�)�w>/�\bg:\u000b�]2�-`v^\u0010�\u000b�oerV�y\t?\r\n\u0001t�&�t\u001e�MX,���\nC�\u000b������4��C\u0004@\u0002@s�(\\Ҟ\u0016�4h�[><=�\u0005nG���Y��:$\u001fC�\u000f�\u0003@�6��\t��on\u0000p\u000b�;\u0000�K� Xa˦1\u00183\u001ab(�\u0013��%\u0019l\u0007@\u0006��\f�\u0001�\u001d�����px\u0010\u001e�?yFV�����\u0003ȸ(m�����\u0019*���ϴks?�\u001a�\u0005o��1%\u000fV\u0007�\u0017��U22�B\u0011�\u0012\u0002���1>l�;�����\u0019\r}�p�s���1b����A\u0001;��_\u001f�\u0012����5үP��>P��q2`b]�C�֠\t�l\u0002R��W��T�h�{�|�&�\u001c�{���ե����\u001f�\u000e\u0001m�\u00174![����ui\"\nM\u000ey\u0002\u0003�\u0019@�\u0006�1���(%����\u0001R�+6!�V�\u0014���s�E{\r�N)\u0001��z�X ��׮޷�H�j���\"���v\u0014�$�$��j��� O�u�#OX~���LeJ\u001b���.\u0002�xI~���hBJe�u\u0010��1k���@�Rx\u0010�\u0012����N�\bѥ�8����`���\rrև˞!ﾚбQ[\u001b��\u0007��\u0018�_E\u00144�?Y��\u0007�.SG���\rޞ���\u001a�m;\u000b阜\u0003\u0011������R\u001b\u0000�\u0002�N�{��64��`\"]�֤�V�d\u0011в23O(�\u0004S�E� �^ǔ,ʆj�S�[\u0012x\u0018�X��<2��\u00164絍v���c\u0015\baɜ�`�����YvC�G��\u0005\u0003k�)�l�h\u001f�r�|��P�E��-\u001b��m��&۩�\u0011\n2��\u0013[��\u001c;,\r�\u001c��|�����\u0007�o.�h�\u0013\u000b>�`F�~�\u001bro�38����\u0019eCuaX+t��s�\u001f\u0004�x\u0010ّ:��t:A\u0013�\n\r����6�\"1��w��I5�\u0006���\u0018�5�o\u000f;�ʨ�ab\u0014��l�V{��(HA;H�X\b΢��E#6\u0013�F������\u0018X\u001d�I��0�\u0019�-rO�x6��w�赏�\u0016fu\u0016���g�@\u0014OGޝU嗾e\u00104���a\u0004�3�'���]<z\r)zs\rj\u0007�t��B��Y\u0006�h��~X\fh\f\u0010�\u0003��\u001cڻ\\t��Bl�/�\u001e'��\u001f�\u000etP�i\u0013\u0010�Cu�3ʿ[�\u0010�7�lR%L���\u0006L@���\u0004~�\u0018�F�\u0012Q��\n63\fL���X��C|x�g���1/\u0000&�(z�8\u000e\u000f�k>٬�\t�I�F�DW\u0010+Ѳ\u0005T��8䶐m*q}Sˠ\\D��2\t=G#�~�w�ٮ��rH\u001b[x�r[£K�\u001b���z���~�}�计\u000f��L\u001d\f��吁�$�5G��\u0002u�\t>���g4�;&\u0004�\u001e\f�N`L���k*C�D\u000e�n�e�\u001c`�W8=ȹe�3b��tp&ANT�y7ll`+�����Ό�P�<�;&awV\u0017]\u0012\t��*z� Y*�\u000e)Z/�����m���]zEG�a-�;\u0003!Ŝ���pW�w\t��\u0018���.Fìq�Q�;m\u0011�=����\u001c��v\u0014��#\u0010ƖcpJ�p�\u0004��r�>!X�k�00�s\u0004d`��Ê|��� �I\u000b�K\u000e��{�\u0007�̘|8픵\u0002^W^K���\u001aԈ\u0011�5HO�l��Q�\u0004��A�b�ɼ�C�G����\u0005\u001d�\u0015��Ѭ�x���~\u001b���Z������\u001d�M8��+S\\���&f�\u001e�\u0017�\u0010u:��dZ&�]��\u0018Q�'\u0004���y��Mȼ�7@ȶ�\u001cH:ƣ��,ٺ�Wy`+2K]QB90��x����H��n1窋I�}.mӦr��x`a\u0014�;v��\b�e\u001eg��^�:h��ܔ5�8\u001c\n\r�Kt�\u0001�-�\u001d�\u001cX`�{Y\u001bu���5z@\u001c�~��A[b/v\u000bb��\u0011�\u0019\u0005�d_���\n��Q��k�k�\\��_\n�d�N�$��\rZ�\u0010\u0019\u0002\u0016\u0000,\u0013\u000e_�7��\u000fw��9_n,��F���t>���>�zQv��B��\\��W���{����j\u0001X�1_�\u0002�ӝ�iy�<V�\t \u0005\u0013�9�n\u0003`�\u001e�����*�\"(���Ԩ׆\u0018�i�\u0004��X��+�P�\u0005��r0�l�KA���C�/\u0006$�p2@8�0[/\u0004p9\u0004�%���\u0000�\u000ec)�9�0 ��<�\t�N�y�əA����H��E��y�C1\\Ŋ�\tMd�6�7�����;���\u0007�\u0001Jٕ2Xֻ%�:'�\b��M\t��;��笏a�J���Yʶ*Yzy���ܗ\u0000rG\u00148\u000e2���+\u0019�N�\u001c�J\\\u0000ʹ0�\u0012�y9CU+tw\tgd=\u0019����< \u000b��JU�%U��\u0017A-2�\u000e�[�:��*��\u0011��䊏{�;�\u0004,���W�%��ga�p��\u0019��>��\u0004\u0006��\u000b\u0017O�BZ\u0004g�0[h�}7��3\u001e��\u0001ǃ���ȤZ�$x�{�]\u0004gﯵ�����g�z8�ǌ9ck�nμ��#h���&�\u0018\u001a�c�</�*nk��\u0012����f�\u0003���\u000bθ�ե��.S\u001a�ТI7�E\b�y�\u001eZ�q�q1��6L�����WV_�-G�\u0013>�]�)u>��m\u001a|�\u0016��\u001b�&,BnL1i(��e5���$���@�Ϣ�\fk�b��+׾\u001dX{�\u001f�朝:߮Fv�\\<�v�\b\u0001q#�de�G��Ս��L��E���S\u0017[�8�_��\u0018cP��k�x<F�6\u0017q:���QCN�\"u�\u001a�S�ޗ�;�\u001e�\f�F�\f+E��\u0010��㗷(�>I�f���a&\u0017\u000f������V��%\\�#\"�Y�>jo\u001f�\u0018�w�d�Xa\u0007�!$\\R�J\"�V�Ů��[\r�����k�9�&�\u0001��V�sԎ�Ix\u000f�7�!*a\u001c\u0005�C�O�A�\u001a�א��\u001b����hh֍�5���{\n�FwK�K�\u001bŵ\"_�ӀC}���=S]�0���j�zD\r\b�>��͘0���ty\u001b�!��_\n���0�\u0000>��\u000f.UZ�\nendstream\nendobj\n15 0 obj\n<<\n/Type /Page\n/Parent 1 0 R\n/MediaBox [0 0 595.280029 841.890015]\n/Contents 13 0 R\n/Resources 14 0 R\n/UserUnit 1\n>>\nendobj\n14 0 obj\n<<\n/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]\n/ExtGState <<\n/Gs2 10 0 R\n/Gs1 9 0 R\n>>\n/Font <<\n/F3 12 0 R\n/F2 11 0 R\n>>\n/ColorSpace <<\n>>\n>>\nendobj\n13 0 obj\n<<\n/Length 2102\n/Filter /FlateDecode\n>>\nstream\nx��\\Ko�6\u0012����\u001f\b���\u0006\u0002\u001f��\u000e�C��1�� \u0007�۝\u0004�\t\u0010\u0018����*\u0015�T7e�\u0011'i\u0019�\u001eY\u0012�,��#�\"\u001a0`�B\u0003&{��\u0000`0�/����1`и��ǈ\u001a\f&YO!e�\u000f�=����ӿ>~c��;�\u001eK���C�(�b�z� �L.P�ـ\r0I\u0016����݇��d~~����4V�i�7�MS���/�\u000f�t&����ǯ\u0001���`��P\n�\u00032\u0000<\u0000�qxF\u0000�'\rw�\u0003\u0000�;\u0003?���w���}\u001ak���P\\\n\u0006n�\u0002�9X�\b�i�\u0017f�J��LA�J�I:�\u000fC&�\n�-�b�B���+\u0003)\t\u0007\u0012r\u0006��\u001d��\f@\u0004�{��w\u000e?\f-�\u0000@�\u0014/��P)�!�rK���\u001a\u0016�p\r��>wg��%��=7R2hE�\u0001�=j\u0018WpP\u001e�M�� \u0007@\\�\u0001���z�0}v\\\u0017W\u0018�(i�P��� cK6�gH��\u0013�ʑ�&\f�y\u0010W �7�\u0016w�+�6\u0004\u001fs��x\u0011�,s\u001c؂\u001by\u001c�߆U�J�s�$\u0011*��KO��xj��K1�.M��/\u001c\u0013���\t��s]�S8_\u0012v���\u000bCF\u000b\u0003�Fa81\u001fz\u001b.C]\\�E�C�$��������ez?��7�!��ʘ��e�AL\u0000��dƪ��\u0019����u��\u0001L6�\u0003� �{n�Q+\u0003�\u0016�\u000e�Kc�6\u0016��j\b��L�\u0003�?�`A������suB�\u000ba�=��2���\u0019�+n`�\u0001�\u0005r�xp�a}f��`x�O}���\u001c�j��az�O�\u001e\u0012��,�/���!K���/���:]}IK����\u0019Y�\u001b5���\u001d�\\2�B\u0018b��|0`K�DR��S\u0002�\f��?���o�y��O\u0006��b|� Zt9&�i/<+��\u0017N�\u0019�\u0001{�ʽ��\"�4*���\rbfg�DV�AEz�R�b/p\u000b\u0000\u001f�gV\u0013\u0002ʏj�8�� 8\fw���\u0015 ��R\n�`��.�Ij �P��6Y���(�H\u000eq�/\u0019�0\f�h7\u001c\u000fC\u001dx\r}K��Pi�fMe��\u0012z��mw���$e\u000b~�:�h�\u0003�4\u000b�Dҕ\u0019k¬ه���&�\\Y�\tƝ��~G�Ŕ\u0013��\u001f�>��\u000b\u0002�\u0018\u00100�`^�\u0000�y��P��3��bp����w0\\�f�P\u0000\u001d����@�'�7B�>s9���ԭ�_�]14}Ӟ\r�j���R�\u000b+����K�3��v:��X��e�\u001d�Y���d�\b&Ȭf�÷�\t7<���\u0002,Ye�E�\r\u000f�a��!\u001e�\u0019X�3��VL5��'`d��\\V�R�a�\r#�\u0019�����ٮ�Sr\u0016\u0001ǹ�K��І�oQ�m�x��k��<�����R�u�[\u001d�\r\u0017o�x[;~'k��>��}v}�\\\u0012�e��c�K \u0019)n(�\u0016M׆�7����c��ɛ�6�|���\u000eQ�b�M��wSl�\u0002��_���;>\u0002\u0014��\"��\b��.\u0002�\u000b��ߑ���,���{f7c��e��\u0016v��������w�B�F�\u001b���'T�[R�����y��9T�f�\u000f`�6x�{h�wԋ\u0011\r[\u0005�H&j��g\rS\u0006��ϒ�\u001aG��Y��{\u000e\t�m}�z���k\u0006a]\u000e\t\u0012ָ��¾.���5t�\tA�\u001c�Qc��w\t{T����w��\u0001�fK�^ۢm\u001a���\u0002\u0006�N����_�%.\u000eu��\tZ?�_�\u0004�k;�\u0005�{x�r�^��<�Q���u\t<x>ǝi|B�\n�HAM&\u000f\u000et6�rb�͌�h\u0001�)`���v6��\u0013Ǒ|8��P�:�3�+t�rR�� q���W��*\u001f���ꊄ��j���j\u001a�`�-�'�Qq�Q�5�\u0012O�ů��}nz0��ڸ*\f�$$R�C�}�����`\u0017l�>8��ii^���\tNd���P~�xx�@&\u001fs�\f\u0003\u0007t�y������W�\\렆�I�\u00052��\u001dl\u0018Y�)7UZ�J�\\&4�\u0018;e\n6r\u0012��e:��Fm�/j�+]Ҫa�tZ�I$h�iW0�D�\u001e�D`SĄE\u0018���Mm�\u0016�J_�\n��&\u001d!��t�،�\f����̳�.ϓ��\u001a�=Վw�\u0007\u000b��4\u0010)�\u0005�#�W^J��\u0016�O:Þ.A��N��b֭�褄�\u001bP��q��\b)�]S\u0014O\u0001��^��b�ǫsĞ��*��\"ҝ��6�޳Q���G�\u00062.����Ū϶�J�\u000fU;,֡28�kR��˒��ㅵ�k\u0018�S������ȦQ�/6BO�`�ra��tM�\u001e��Qi3\u001a)Z\u001fr�=�����ihL����8TMbk5F�?5I-�\u0017��\u001b�\u0011\u0017�lVk]�e4(v��OuzA��Z�V�0R�x�W���c���\u0017\u0003�\u0003�\r�\u0016\u0000�)��*S*�V�\\=[�\u0002�\u000e�΀C>� 9�e� \u000b}�\u000b�\u001e�\u0013\u0010��B��B���@\u0006\u001fu\u0001\n\u001eU���� 4�\u0000 \u0019���C�9Y��\u001f�\u0010���&��tL���kYH�$ɫOU�\f��G��M�v��ݖR�^\\/\u001e�\u0012[�J��߭Z�[f< l�\u0000i��Q��\u001fJ6s�\nendstream\nendobj\n17 0 obj\n(react-pdf)\nendobj\n18 0 obj\n(react-pdf)\nendobj\n19 0 obj\n(D:20261202124631Z)\nendobj\n20 0 obj\n(www.vatanbilgisayar.com)\nendobj\n16 0 obj\n<<\n/Producer 17 0 R\n/Creator 18 0 R\n/CreationDate 19 0 R\n/Title 20 0 R\n>>\nendobj\n21 0 obj\n<<\n/Length 9278\n/Filter /FlateDecode\n>>\nstream\nx��zy|\u0014U�����[[oU�%����Nİ��\u0000a�\u0016ك\u0018��\u0004!\u0012Y\u001apD���\u0004L\u0018G\\\u0019�!\b\u0011e�AD�\u0018x*\u00101b\u001c�e�1qg�\u0001f\u001cm��Ǡ������\u0004��{�7����[U]��9�����S\u000b�^8\u0013T�\u0001\u0004}���f@�\u0011\u0000�͞=����\u0001��\u001d�w�/\u0001@����L6ɷ\u0000\u0010�~ςp�M�\u0000tB��3;��8���;\u0016Ǔm�\u0003����s\u0017ܛl�/\u0004��㕳�&�}��. �n}��GްMu\r�\u0017�\u0014�����w����m��:\u000b\b(@�_\u0010\u0000y��\u0004�#���C��u���5��q\u0000�\u000e@\u0007\u0000�\u0000\u00006\u000e�\u0003\u0000\b@�\u0006 �\u000b �\u0005�k\u0000�\u000f\u0001�R\u0000�\u001d\u0000�\u0014\u0000�\u0017\u0000�w\u0000\u001c\f�qU�z\u0016��\u0006�\u001a\u0000�j\u0006�3\u0000��\u0000�\u0004�{=��\u0011�;\u0000��\r�7\u0005�o\u0007�\u001f\u0005�\u0001�x\u0001Rv\u0000�\u000e\u0000Hm\u0004\b,\u0000\b\\\u0000H�\u0007H�\u001e �\u000e �\u001d��\u0018@�^�`)@p\u0001@p\u001b@\b\u0000B\u000f\u0001��\u0000�\u0019\u0000�f��h�H\u001b@V\f �\u0011 {\n@v�)uK\u001a��xȃ{�\u000e\u0014t��\u0002���\u0011P��8)$qh�\u0000�!�\u0015Z1\u0004\u0014(�I���\"\u0013 \u0001\r0���2�\u0000�@�d.�\u0006�ġ�\u001d3uF\na\u001a�\u0005\u0000Q��4�~8\u0007q�����-���I\u0002\u0014.�7�\u0005^L����eCX=[��I�,dq�\f�X�\u0015ӓl#�b�Y\u0015��##���\u001c\u0007Ԓ�$\u001bji-\u0019N\u0002d8=\u0006o\u0000�8\u0019Jj� ~�\u001f�\u0016h!��\u000bv�\"���ɷ�7)#�$\u001b.�%\u0012\"�I\u0011-\"���I!���X�5����\r�\u0001��98\u0007��|\u0006$\u000e+y\u000b��-�&|\u000e\u001f�9\u0000��P\u0000�Ğ����\u000b�\u0003n�\u0004|N(o��r����� ����{�M(��MB\u0018�[�\u0018�`o��!aJ�P,�\u0010\u000e�B�b��[H-���R�,f\u0015�R\u0005\u0000\t�&}�\u001e��p\nZ���\u0014ZEk�\u0014�M�\u00137\u0000<@v�\ny\u001aK�Z����yS6p�\u001e#��Ԓǣ��\u0007.1\t.�8R�v�\u0012�(�\u0000��c%7�#c��a\u0007\u0000��*�\u0002��\u0004�\u001bɅ\u0000Q�LX�r�iH\u0010J�vɍ,�c�\u0018��FkYC^�5�*�\u0007�\u0002�\\�;ZCr@\u0000�(\u0018��\u001b��@�\u001b�\u0002�l�\u0003���sY�}�1��u=\u0004\u0007\u0000I\u0010f\u0000�L�j\u0006\u0004\u0000I:\u0004\u0001I�u&`mS�m���[[\u001f�\u00138�Y-�\u0018��:v[[\u0017q�R��e��c$\u000eb�ǀ\u0013�u�\u0001�����`\u0012p�\n\u0012;�\u0000#6�A\u000ep�\n\u0012\u001bĀYg���/\u0015k+��ښ����ů�\u0010��_��2�.��\u0011��\u0010k\u000b����q\r\n�m?��m\u0002쁭\u0002�~\u0014�a)~?\n�k�K\u0002�%���s\u0000�\u0015�O�\u0017\u0004~\u0013��\u0002�Nh�k�\t\r\u00131�՗\u001a��\u0000���\u001f���j?�B��[�o�xn���\u0013xV�\u0019�\u0015����\u0004�\u0016��V<�i*?5\u0003?M�O6\u0007�'3�㏢��V�(�\u001f���\u000f[����\u0003?�ߢ���آc�{6�\u001c��l��Q��V<���OF���v~\"\u001b���ˏ��������x̍GW���L<����\u001e��\u0005��N9�\u0000�[�މu�\u001d���;1�v\u0014�(�\u0019شJ�M\u0002���C\u0002�\u0010���@�؊����_\u001f�\u0007_K�\u0007\u000b�\u0006����\r\u0007\\���\u0003����\u000b��q�j?�'�U����e7����\u0002�\b�O��\u0002X��\u0017_H�/���\u0017���V|a������V��������9���\u001d\u0002�\u0015�]�\u001f4�&�N����N�\u001ac[6\u0007��Vܼ��7\u0007q�j?�ԊO?n�Og�S\u00027>y�o\u0014�dm9�\u0000>Y�jWFym9���\u0006�����\u000b|�\u0017�[��낱\u000e\\����\r��v\\���ה�����\u0014�z��W�q��+��{�+\u0004>&�Q��\b|X�C\u000fF�C\u0002\u001f��r�\u000f\b�]\u0001޿\u000e+p���\u0000Vkx���\u0002�\b�j�ߴ�b�����\u0017\t�g;.\\��\u0017��t�ߊw/Ż\u0004V������;[qn+�ъ�\u0016x��9\u0002gO���\u00058K`�\u0000g���L�34�\u0011cӧi|�\u001d�ix[��߶\u000e+��+|8U�[\u0005�\u000b�B\f>E��[��d��\u0010�ߒ��\u0004���\u0004N$\u0006�uL\u0014�\u001f\u0002'\u0004�f/�tc��Ԋ7\u0012��\u0018��\u001b\u0002��\u0015o\u0018o�\u001b\u00028���8������d��K�8v���5p�\u0013G�⨑^>ʇ#�8�\u0015�_���]x�\u0013�]\u001b��Z�Zb�k�\u0018\u001b��1�C�q�.�ƉC\u0006;�\u0010?\u000ev�\u00198P`�\u0017\u0007\b���~Ei�_\u0014��zyQ\u001a\u00165������b�\u001aVX`�^,��\u0002;�����\b�'\u0006�ߎ���˃={\f�=[��/�{\fļ\u0019x�\f�.�*\u001f�\u0018<7�9a�\u0006�[��cy݂�m`\u00168xV+F\\\u0018���\u0017C\u001a\u0006���\u0011��Q�pyxF\u00003^%\u0010[��\u001d�\u0016(�iK1@\f\u001e(�T�)\u0006�}Q�oE\u001f1�/��\u0019�1�-� \u00067\u0004�3��Թ˃�F���Y�\u001c���V�\u0017�Msp�\u001fm5Ls�\u0016c�@E�,P�\u001a�\u0004r\ry��V�\u0019H���@\u0002\u000eN\f\u0004\u0007�WɌ\u0007V���?>����'�\u0004yb\u001d��m� C�\u0001\u0018�\u0001\u0000��L\u0014�0eл�9�\u0007��Ds\"�cD�hĈ�\u0019�����sb����ۻ��\u0016'��\u0000r&�\u0000;�ml��)+2�d\\Qd��Mc��}9g��\u0014��W�\u0010)�Dj\u0007;�\u0004�G5NQB8mS�6MU$ΐ\u0012�\f\u000e���N�PRg�0���>ar�>\u0000�\r�t4��\u000f�\u001e�((H)�/��L��ײ�t����ۓ�H�o>-�\u0015�\"����bZL��ݡUku����:^�5�F~R;�}F?��h)~�E/ss]�e]q�^�o�!�h\u001e�.]���lQ{og\u0011\u0014��t\u0010\u001f(\r��+\u0003�C���\u0018\u001c�F�Q�h�$��&*��\t�I���8�`�x�T!W(3�\n�BZ���J�R�T\u0016h��\u0007�C���G�+��+O�W9���p;{��AyN�n�i��^V���H��0{Wj�\u001f�\u0007�c~N���7ۗ���P\u0013�K\"6\u0012\u0019M�4�F�\u001a^#S�Gb�k\rb1�hkC��hۏ���\t p\u0012�\u0016��\u0001�x\u0005vPB����D\u001f���D��I2[�'���@L\u000e�\u0003�\u0002$x/����3�I(7wH%�L�JQ�p�K\u001c)�\fd�y�&\b\u0001-o�4�(�o�f�i�I\u0016t��0ͧ1:��i\r]E7�j��F�HO�\u0013�3k�@/�\u0000\u0007J\u001c�1\u001fxH\u0006��\u001c�F�;�\u0007}I1\u0016�|e$�$cp\f�P�\u001e$\u000f��!i\u001d�#\u001bp\u0003[�k�\u001d�2ه�,ᩦ�B$NR���\u0012��\"V�֊ҏ��T���\f{�U�\u0006Qx*v�*A d�?�\u001c�69O\u0018ᣡ#\u0019��\u000f\u001b�퐝��\u000e�a\u001b\u0012B�wP�ޖh��((0��M!���v1��������b�]�\u001f\u001b�;wHxHdh����#���ȝ�;#���T�>\u0016~,�T���\u000b�\u0017\"��_��\n���낱������`E�`MhMpUhkps�>X\u0017��I9ɒ|^aA�!$jD��$;+��o�HaQߜ�,I6�!�aF�V�5�ƙ��9��{�����H�{�?���1��\u0005�7q��Ǎ\u001d~���\u001fl_�=^~d�[�f��\r�z\u0011##�\u001b���\u0001p\u001b\u001a<07���\u000b�\u0018d��\u00054ŦR��Cw;'x���:ׄ�:ݴg�ܸ-�v�F=��mpS�ےMS����)�|\u0012K\u001d\nC=&�D��2Ji)��*h\u0005��PN��\u00111��AĈd�\u0014\u0019�F�A\u000b�]b�5S^\u0015ǚ_���O�C\u001d ���w�K��\u0013\u0002�L\n\u0010�\u0005�ݬ\nR�(��`@�O�'|��=NB\u001d0�p8\\z�ޖ(�h���\u0017�&L���\b�\u0004(1�.2����\"�Y��\u001c��\u001aRX��n�ޡ�F���\u0011�$~��w\u001ez��l�8�<��δ��\u00176��*�M+?��O�:��[%/� \u0003\u0006�ҥ-�\u0013.��[�:��L�\u0000\u000es�R��#M�4\u0007�\u001c���Yk���!X\u0011��<Z�/�T�׏�0��!;+'�\u00171\"\b�\u0017/�?���j�ޅǉ&.\u001d_�w�9���ؼy�s�6=G[���WD�h\u0017��O�*�l�\"�@ݒ׊\u0011�cN�\u0014�a�PN\u001c\ftEo\u001b�(0��b\"?���\u0015j�Z�2Rnz\fs�E�f'��U��Y�O������+�\f%\u000e�/���Z�+x%�ᝏ�\u001e!yH$�3E��N�\u00182�*(��d�\u0010|G�́M��-�\u0013�aǞ�-��\u0004������äAݻ�Δ�)��\t]���6uy��\u0015W��3m\u0003��Ba�?�(b�\u0010���5����_\u0011v�QQ�\u001c�>�~�1q�؏-�\u001fKf��EÜ���\\�-1oɽ�+�,98m\n���Gr����\f�8\u0013���~E��Pڶ�vӶ��\u0001��;ΰi�\nr��X�a�N[�`(�%YQ9���B��f\u000b��\u000f��f�=�kN�d�M�������-�.���79�ri��W���9q��S�\u0001���\u0010�:��뼻+D:�6R�;w���\u0015\u001b!�[UU�T��ns�.��fOs�9S]=�^j/�������{�X\u0019�\u000e�\u0006�\u0006�\u0007:JԱ�X�X�h�\"�\"�~e��_�o�o��:%��T��Ss��;�v��=i�I\u0003��C��}^v�d���&�HQ�~�\u0005~�2�����%�\r%���{�:�륿�|�����\u001d�M�Ŷ�\u001f�!�B~~aQ^/�����={���޷�����\u000e%��\u000f�����\n����*�E�Ůse��3�݁�L��/Õ\u000b\\f�rE�\u001a�9h���\u0011��.�MU�إ2л@���Wޟ@�\u0015���\u0005\u0017\u0013����G �R,+Vh��Sh��R:�.��i\r}�\no{�\bo͝�-�\u0011\u00159�\u0012���'>�|r7�M�&��c\u0000������b�\b\u0018A��X6���fљ�r��/�\u001er<�|����\r�\r�\u001dt'�d�9�s�\u0017i�WY�Z��n����|�\u001eq\u001cq��z���ŗC��䑢~CI��IO\u0002$.��z��㕓oN�XE�B���߁�_\r,\tu�5&X\u0015\u0018�?�7��$\u00036�\u001ew\u001eV�Ț�\u0000Ew���3�l\u001f(\u001d�\u0003&5Y���ųmM�\u0015\u0000�/]i\n&z��~d��EF�Y��*������6V��3�����UA\u0000���,[q\u001eu4k[\f�%就>M\u001e�\u0000�4��� �e\u0019\u0017M���;5�:���]S���_�I�æ��\u0014�Yј57�{��u\u0013��Mx�W��I&��eϳ!�ӂ�\u0017�z�ł>�P��'>�#�C�1\u0002�eU`�\u0014�\u0019�H[ܰ�~ؽ>U\u001d�\u001a��|�����5���/��\f\r���\u00151�t6�aX[�Ƣ�K\u0017-\\�d!��\u0011�8-�\"��QX���-ϛ+\u0001�H��x�\f ^�%\u0003��|'���UA\u0014�ĺ���*�!,ɩ�O�'��ppO�G\u0006�ۮ8��^�{t(ݑ��$Cu�>�4�z�`s����P8����g��l\u0014\u001b)f�v�r�sKs+skrW徘+�\u0013K}�&�!]`#b$\u0003�O�e��\u001f�|�XO����yT���4�R�'��=?kA=n�=�����t�##mѯwlj������瞲���\n����\u0001\r\u001dg����9�\t`�P�cd!����>\"��|�}/���mJ��U�V������j�}��n�8�%��;\u0007��o\u0007B3\u0000({�p&���X�k\u0000���-����G�\u0014\u0011�P%N��\u0010?�͌��MF'#I)ΏM�s���\u0007� y\u001c�ȓ�����p\u0016�%UH��\n{5�+W˕�\u0007�ri���K\u000b� e\u0018-Q&�I�L��T�8��T�{y�R�<�W(�+�r+$\u0012�:�H\u0003YF����}0 ���E5oi?M#�C���q�{����4ҝ\u0003\u001a�.� 8e�O\r@��- �\u0006\"\u0016�L�˙�ĵLE�\u0012W�c�ɐd2T2����j�aTc�[a+$����\u0019%�Jhӛ�CH:����\tw�7����e�h5M�X����&jq�\u001a�I�R�.�\u001e�6i�k�kǵ��iMw+\u0019j�\u001eU�V��1l�ɪ�2��&�_I�q\u000e��2�/�*�\u001b��W)\u000bԇ�r�\\yX����J����O=\u0002o���\u0011��rL�\b�'�ӏ�\u0016�c��\u0019�\"\u00181\u0011?� \u001bپ}�XJ��#��Xھ�l8Jtq�����(��\u0013�t��N�\u000bz\u0012��l�\u0013Nc\u000b?��w\u001e&Ϡ����҆�\u0006�x�\u0013w$Q�ٟ�\u0005\\-Dn\u001awa�\u001f�\u0004p�M�5�~�qq�h�\u0017��jⷻ\u0017/�\u0006Z�Cb��)d\fA�dLyۻ&�3Wkl�\u0000�xVaᵌ���=l��\te��\u0019^�h�L�o��B,\u0015��Ҥ�h\u0000��y\u000b��O�B�'+2�G�b�J�i�\u001a�d�� �a�b2=M�ô>�\u000e�-ќ0�Xz��%�[�W�B\u0013��U�R\\j���\u0012R}Z\u001e\u001dJG�\u001b�8y��+:I��ͦ��y�Z�JY�>G��:-�\u0011����\u0000�ΫI\u0014\u0007�\"���p�2Q���:g�Y8S�]�p>�<�>��v�6#b�l˄�$\u0013�D�\u000f��qQ�\u0010kxK��\u0018j�c��>��\r]<a��\u0005\r\u001e�y-��\u0003�t9\u0000\u0007�?w\u0000gM\u0007P\u0011�\u0000\u000b��4H\u001e�c�[�\\*��Z.�\u001a�a�HU�C�\u0000{�?*oµ|����\u000f����\u0007*��(>V�H˕Y����h%��/Q\u001e�\u000f�G���O�'\u0015��]�.\u0012'\u001b���St�\u0018/JL���\u0012y�]�o%��Hcf�'\u001d��E��!Q�*�|��|���}ؾ>#�G\u0015�\u0003�S�kP�5s�,woF��V�<_���w��Ls��\"\u0016��\"X��'\u001d=��\u000e86>v��K�E�8!^$%$�(d�X��b�ouZ\u0018��놋D~\u001fRDR��\f\u0014��ė.�39��t��=�\u0005ȅgcWC�yS�$\u000e&o2ߛ��\r�;��'\f�\u001epz�@�U��&\u0002n�9\u0002>��3R̰e��\t��Iqfq�8T\u001c\u001e\u001b\u001c\u001b\u001a\u001b.��3�\u0004o\r�\u001a�%r{Ƽ�y�y���y�;#\u000bl\u000b�\u000b\u001cKBK�K\"�lO؟\fֆ6�k#�m���\u001d;3w\u0006w�v�wF�2y�\u0015\u00107H,��-��+!n�H\u0001cG������&-��ß�'�ߋ��\\IlK�[>����\u001d'a�\"�o\u0017M�\u0007�+\u001d|]j��h�w��WDF��~���ゑ�?ן�\u0010Mڨ\u0019�x\u000b\u0018P\u0018K1l\ne�\u001b��UX�V�Z�\u0019�ܗQ��RS��_�y*=�L��1i�9@�b;a0\u001aȲ�\u000f?��,\u0013��~q@\u001c�-m��mڴ\u000f�ۖ�7�aҏ\f\u0001j�C�-�@\u0006<\u0018+HO�\u0019�L�?53%�\u001f\r�5\u000f�V���\u0015)�ߓ�zF@\u0002�џ���߆\u0016�mnJ\u0018�)&|0��b�9Ql��N�w���\f�?��S�\u0003ii��i\u0019�|��#|#�\u0013}\u0013�����������X��#\u0001\u001a1\"a��Jr��x\"؋d�Ӌ��Y�UT�q$�xV��ai줈����[q�-��eb���~������\u000f�tW/\u0013ed~�M]~�}�[�CJ�F\u001ba\u0005#~\u0004����$\r�t�f0���'�����\u0014���U���#������Y�l志#�a҈0��L&\n��TLe)<���Q0����l\u0004\u001f+����J��)�����c�Qr�\u0007����X�Ʒ�6����\u000f[:5 \f���\u001b��\u000eJ��V��R%��\u001d����t&�?h��t�\u001f���Ȥ�O��5�����\nYzV��,F.���t\u001d$��;��\u0016�'�z�䖿.X�`�_��%\u000f�O�����0ҟ��qM���o\u0014M��M��6��\u0006�\u001dZ�a3oi8>w���y�����\u0001��\n}\u001ev2\u0002Lon�\u0003zg��G\u0017�?FO\u000b\u0013�tt��b�ɽ�9`\u0003�%\u0018<-�{r\u0001p��\u0005\u000f�\u0018��9�+[$�\t�qJ{4�AV��1�e�Ꟗ�9&��9->h��W���Wg\u000b�\u0012��\u0002sJ�\u0018��k\u0014ZN|�YR�\u0015}\"f�ʤ����\u0006�\u0002�'Q[_�}��U���;�m3V\u0010\u0018�ʋ�,��* \u0000�b�.\u0004b��{\"e�N��%\n\u001e��\u0018E\u001d��%�F\u0012��-�)[�^cr\u001c�\u0011�y���OIR���#g3�M��T��\u001a3�r��=t�쥻*'��{=�(=;g�\u0006����[��Ug�L��?y�g���Y�ϛ\u0019�K�lÚ����mߑL�\u0011�w���\u0002dBI,\u001aH��u\u0015�����e�w��[݈�3��>�B���)�\u0005M\t�m3gE�E����[ɉk����!Bʣ\u0012�b,�����u[�.ۈ��U��\u001fģb\u001ci �]K��K�[�\u001f.�\u001a<��W�l�ȑd\u000b�I搧\u0007�\u0017GF�\u0014\u001d�|-�K'Y��#���i��>1�}�l�\r+T�C&�ޓ�\u0014?�7iV��LU��1�\u001e|��٦��H�\u0011!F2�d7�j�I����\u0010�dYK�o~S�[ڿ�����\u001d\u0014S�Θq�5��\u001dg��œ�t�8Y\b�����>9/\u0016؜�b�&}e�2�:X�>5\u0018N�\u001d�tW�nr% \u001d\t\u0000~��\u0011kcW�2���b�4��i\u0012��@�j&O�\t��L6��i,�i,������rQ\u001eU�J@)��uTӀ3\u001fI�(�\u001a��@��n��i�r(�N4dx�\u001f�\u00042�lo�bE\t�m���(5�<�_h�\u0002ldql��i\u0003����`�4U�%%S�%�i:�L���c\b\u0004h&!\u0010U%\u0004��iM��\b���ޕ\"ru����D�_hj6��ev�o��>\u0006t�:��0�V\u000bq�z\u001d�So�)�4�C���Q�a\r�PW�O�*\\�OH\u001b�M�f|Q�Csy]5�Fl���q�\u0004����i�3�\f�Q�Q��\u000b��ԡ\u0016 �3����f�\fţ�\u001c�h\u001e�S�i}� 6H��;��\u0012V�\f��9�C\r]�\u001e�V*5�\u0013��ֲ\rR��N{V�����\u0015��v�\u001dW\u001a�\u000f�\u0004=�>�N+'���g�\u001b�����\u0003\\�\u0006�C�j\u0015�T�BE�\u0016w��s_�*q\u0007�!\u001eh�A<@��l���k?��\u0006�&�6��\u001a1�ą�\u001cȰ���$��h\u0010#�|�\r\\0$\u0016�Q�7q�)��?�?�sEr\u0010�\u001dtݢ?M\u00166������BL-5*�J��H&��R2�e��]$�᱗�����a���믦<(��ȶ�\u0001��[�\u0006��<�Q9�`�&��窉��I36\t�����\u0014�υ.��.�%��RG��ұɡ��.�\u0002\u0012\u0003�2Q���5wߦŭytq����x1��ʪ,�9(��\u0013�<�\\O��{2ӆ�b\u0016\u0003��Z��=�K�\u0019����\u0013x�H;Q���(\u0015l�_U5���[��Jڶ+\n\u0005�߬\u001d�쳣#��r)��\\�A+��\u0006ӱ+�\u0002\u001d�h��\u0000��\u0015\n+\u0018\u0005���:�x4�\u0014�l��K�?O�\u001f��k\u0000�v+OQ\u0018sJI\u00006\u0000�0�+]6����өX\u000e� ���ԟ\u0004��\na�j��\u0016q���ޒ��cM��@\n���Q]A\u001a�\n�k�{���b2K��M�\\_\u001a f\b���$\u0012f)~��Ke�u't�#�\u001f����_d\u001d�@�_4'\u001e�s��\u0013u�vV�vח���\u0005ɾm�L���ω�f.��r=����W���S\u000f1�)�y:;�[@����\u001a����\u0014Nd�\u0003jI�m��b\"�e�Vj��%��tc�����\r�d\u0013�ė�T��@`\n\u0000\u001b�*@��ciJ&E�fQ?�l�=��+��\u0003Iӛ��$�D˛��źN\u0019]\u0001�MO6|\u0012�(ϡqy1�G���FV\u0000]�Nt���t��r����V�\f��U��~�<����)�x\\9���3�P\u0002\u0016���ੈD\u0016���z:��OǷ\u001fa\u0015���\u001d�J�@:V�8\u001db��1��\t\u001a�!Xa�D��e��\u000b����\t\u000b��g-E瓗uG�Q�@SJ:D�-U7�e�86~�U���A�C$H���Z��\f����\u0006ݠ,�]~iW�}�c��+kc���]M\u000b`ԓ\u0016H\tu��3�~�\u0004!�\u0002����\u0017�_���d��e�>og�7R��fΜ93>s&�g��]������H@�Q|/N�7�B2b�!����\u001fzL$z��Ч����\u0005q�<L搻ɳa�moq�\u0018�/u�\u001c\f�)Q��\u0019q��7�%_�\u0018l\u001aR�/;Z��n{뫯ȣ_}�/]�d�\u0011\u000e\u0014��p���z�\u0014�:����/\u001fb�q�኷8�\u0010�0��5P f��m\u0016\u0003��\u0003&\u0011�\u001d\u000f�|Gc�<Ĭ��1t\u000eA�c\u000e�@\u001d��Ri$8`N��l28�e\nY\u0006N�\u0015�\u000f4\u001f�������kf�\u0019\b8���-tv봺uZ�h�|�0�C��\u000eA��䐢�{\n�i�B\u000b9׭�M���鶕��\u001bwK#G�\u001d;rՆ\r@�$��#\u0000����]S\u001d\u0012xT�Q����G��TQ�����\u001c]�k�������I��쬜ޤ�R�Ko\u0019ؿ�:?ޗ\u0014�\u001c\u0019xm^�kn�=u�ñ^w��*����N,��/Xu���G�����fݡ��?������\u0010�A ţ\u0007z\u0007�\u0006�Y|H�]wQ_ze�\u0001�u�\u000eսt��Kd6Y/f��b��E6��D[�+�F�W\t�H��!֊ub\u0006�Hn'�&\u001b\u0001�1��3`4jp���\u0010�C\u0019�\u0007�\u001ev����\u001eL�|?Lao���?\u0004�[��\u000eB\u0019��2e\"씪����f�.�T\b\r�R\u001f��=\u0016�9�\u00124�`\u0017�\u000be�MXc�/u�\u0006\u001e�\u0006�>)\u0000\rx\u0013�3��U�k>��_Z\rq~\n\u001a�c\u0010�G:\u0012�;���Ӄ\u001d\rR���.s\f�D�\u000bA��A�5�E��v�\u0014�ڱ���j���\u0018���1 ���W��[L�#����\u0019u�\u001b���L����fX��uPZ�X\u001c~�������Iu<�\u000e�J\u001d�f�?]��g��Ҳ��\u0011�;\u001f;�bx�\u001e%7��Ѩ�\u001a>)\u0012��c�p��k\u001d���蘊�����G�G�\u0007>��\u001c���\u0002�/0�\nendstream\nendobj\n22 0 obj\n<<\n/Type /FontDescriptor\n/FontName /CZZZZZ+DejaVuSans-Bold\n/Flags 4\n/FontBBox [-1069.335937 -415.039062 1975.097656 1175.292969]\n/ItalicAngle 0\n/Ascent 928.222656\n/Descent -235.839844\n/CapHeight 928.222656\n/XHeight 0\n/StemV 0\n/FontFile2 21 0 R\n>>\nendobj\n23 0 obj\n<<\n/Type /Font\n/Subtype /CIDFontType2\n/BaseFont /CZZZZZ+DejaVuSans-Bold\n/CIDSystemInfo <<\n/Registry (Adobe)\n/Ordering (Identity)\n/Supplement 0\n>>\n/FontDescriptor 22 0 R\n/W [0 [1229 923.828125 379.882813 651.855469 674.804688 478.027344 711.914063 715.820313 342.773438 342.773438 715.820313 595.214844 651.855469 493.164063 592.773438 687.011719 1041.992188 812.011719 711.914063 348.144531 774.902344 715.820313 773.925781 715.820313 399.902344 995.117188 665.039063 678.222656 720.214844 812.011719 770.019531 637.207031 773.925781 762.207031 415.039063 595.214844 435.058594 711.914063 711.914063 820.800781 732.910156 850.097656 724.121094 645.019531 720.214844 342.773438 836.914063 715.820313 687.011719 365.234375 682.128906 830.078125 342.773438 683.105469 582.03125 372.070313 695.800781]]\n/CIDToGIDMap /Identity\n>>\nendobj\n24 0 obj\n<<\n/Length 361\n/Filter /FlateDecode\n>>\nstream\nx�]R�n�0\u0010��\n������\"!��k(�P�UQ\n�k�\u0014\f2�����8wQ\n\u0018��\f��nX��Z���of�\u001b�L�Z\u001aZ��u4�:�\u0013&��z����.AX��f[-M�V3+����q�fc�'9w���^�$3�\u001d.U�\"�uY�i\"mY\u0014�%����zn��v\"\u0016:뱖��h��jm!�8\u001e��~��.mO��\u0003\u0005E\u0014EQY(�T\u0019�����ԩ�jVDQz*��湃���\u0003\u0011�e`ȉ\u0004�\b�\u0001��)\u0000��+\u0011\u0014\n \u001dH�\u0014 A\u0013Y�C\u001cC���@��E\u0010vᔑ�\u000e8*p�\u0012(�i�Q2\u0004\u0013g���\u0005�\u001c>q�\u0012�p�$!�~\"'���\u0013�%�r\u0018\u0014\f\t*p4�9�SL����\u000eHE����wS�*����I5��u��Nc?�Q��|�y�]��\u0001_g�t\nendstream\nendobj\n11 0 obj\n<<\n/Type /Font\n/Subtype /Type0\n/BaseFont /CZZZZZ+DejaVuSans-Bold\n/Encoding /Identity-H\n/DescendantFonts [23 0 R]\n/ToUnicode 24 0 R\n>>\nendobj\n25 0 obj\n<<\n/Length 12279\n/Filter /FlateDecode\n>>\nstream\nx�ջy|\u0014U�?|�V[oU�d�,��\u0010 !!@\u0000���l�Q!\u00124\u001a4\u0004d\u001c\t\"k��\f\t\bN�\u0012\u0014\u0011\"\u0002\" ��`�QQ�\b\u0011�\u0019�3<2\u000f�D�ǈ\u0019\u001fF�йy?�:Qtf>�����u�]]U�U��{�9����~�ᅳ@��@@�3kf\t�\u001e;\u0001`�9�f���\t\u0000�\u001e�w��w\u0000����\\R\u0016�ŷ\u0003@���\u001e���\u0018\u0000�g���e\u0000l��\u0007����տ\u0000�����#KB�c�\u0000��e�\u0013�7?\u0004�C�ĥ�i\\�ݑx�k�? N��~��谾��\u001f\u0005�8\u000b�\u000b\u0000�\u0000���\u0000���\u0018\u0000'����ۜ����\u001f\u0005�۱\u0000�\u0002�&\u0000�F\u0000�\u001c\u00007��d\u0013\u0000m\u0006`S\u0001�x\u00009\u001f@�\u0002��\u0000�\u001b\u00014\n�]\u0005�-\u0001�o\u0004�\b��\u0000�h\u0001p�\u0000�Z\u0000t\u001d�=\u0004�}7�g%�7\u0002�;\u0007��\u0017�� @\u0018\u0005\b;\u0000\u0010�\u0004\u0010�\u000f\u0010�!@�\u0001��\b���\u0000��\u0000QK\u0000��\u0002D�\u0004��\u0001�W\u0001b�\u0002��\u0003ĕ\u0001�\u001d\u0000�\u0004 �\u0004@`\u000e@B\t@B;@�T��\b��L�d\u001d y'@J\u0019@J#@j\u0004@j=@�!\u0000i�\u0000��\u0001�7\u0002��\u0003�_\u0000\u0018�\u0000\f�\u0007\u0018�[�A�\u00002\u000e\u0003d�\u0016 �=��L��2��\u0000��\u0003d�\u0003d\u0007\u0001��\r��\u0015�jY��L�t�\u0003v��Ó�\u0000P\u001f\u000e\u0003\u0005(ʁFh�Vx\u0013\u000e�N�\u001f\u001aAx�|h�:�\u0000ka!4�ۨ\u0015��\u0003�\u0015�C'���P\u0005�� \u00054\t��\u0015\u0000�3\fW�T8\n;Q.�\\Y�@o�G����^�g`\u0018]@��b�\u0000e�=���g\u0005,����p\n�\u0011]�\u0005p�|I�I3\u001dK�p��!\u0007�3r�R\u0000h�j�\u000b��\b^4\u000f*p9�\u001d��$;\u0003;`\u0007̃V8�v���\t��\u001ah�'\b�\u0013`\u0017j�7�\u0015��5d*�\u0000 ٸ\u0014��I�\u000bg�\u001av�\u0002\n�\ri�q:�\u0015�\u0007����\u00182��Y�P\u0001�0\u0015�J��WNDg-��Go�\u000ei+��Yr7�O>Fki\"=@'@u�\u0002�\u0018�Y\u001b�!�#������+\u0017Wǋi1:\b_�b�>(�wD�\u0000�(����Rh�RX,�p\u0006�Dk�z�\u0006q6\u0006�ȓh\u0006�\u0014W�W�<\u0000�Gr`.̃r8\u0002\r0��B5.\u000f�W\u001aƾ�j�I?��P�\u001e���\u00192\u0016Ҡ�^�\u0005\u0000^��F����I���3���E��%�9�?8����&�o��ﵤ3�|�؍�\u001bN�Ԓ�kIG\u0017����\u000f'_� _�˜|�E>k��}VK�\u001f����A.}��.u�O3�'�����Y俽䯵�\u0002'\u001f��� �_%���nd\u001f� m�nfm+ȹ���?E����)����\u000f9�\u0003'\u001fpr����\u001a���5���\"�8yw�����w�H\u000b'os�\u0016'orr��78y���8i��UN�\u001b��2�5q��ʫ���W�\u0015�W^%����~�̎\u0015�=�I�L�r�r-i��%N�9y��#%�\u0005'9|(�\u001d.!�\u000e�١dr�M��F�|\u00179��s���d������=N�l\u0016��$ϔ���ndu�d7'����]�<m';��d;K�S;t�T$١�'5�\u0004'�k\u001dl;'�\u000eR�؍���l��d����N���l��*��ɦ�\"��U�i%��]2�.\"�&�]2y���\u001b\u0006���l\u0018D\u001e�Lf��H֯���^��F�*�YU\t�\\k��d�� ��d�j���d�AVq���\nN̞GW�`�r�b\u0005Y^Bʧ�Xy2Y��RN�8�b;Y����<�E\u0016t�����.R��<N\u001e���\u0000�5's�<6�\u000e�\u0000'sV��F\u001e+�d\u0016'%����}��\u001cA���=vR��]���p��\n��t��\u0019\u0016���\"\u0005�L��c���T\u001f�\u0003��\br���6��n�$�Fn��_��\u0016N~��)�L��a�9�4Qg�<db��M��\u0004\u0007����d\\-\u0019��Mx ����Jn�LLN�p2�\u00067\u001b�%7�r�\u001b�d�H\u0007\u001be���H\u0007\u0019�I.'Çy��.2l�Άy��\u001c\u001b\u001b��\u001c\u001b\u0019\u0012K�\u001d$k��eq2�F23l,�A2ld�@�\r��@�\f�\"���Yz\t��f��I���KMf�n$��$%��R\\$�F�8I�$�E\u0002Hg\u00017�/!q]$6��bKH����<��$��D�H#�Er\u0012QB��\"Y8'aHga��ǉ�\u0013\u000f'n#��91�@f�\u0011}\u0005q�\u0010''\u000e{\u0018spbG:��\u0011\u001b'�NTN\u0014<�)��^\"�\u0010�tF91}\u0004\u000fd�\u0013�t�\u0007\u0012�\u0013�\u00045�������\u001b\u001e���#\u00060��ZZ��\u0002\u0001\u0019�L;�\u0006�5��\nL!��\\�`��u����\u0018\u0001#9`\u0004J)\u0004\u0017���g�Vv����R\u001a`8\u0005��Y\u001b(`� �\u00075�*T�+X׀E:���R�\u001e��a����\u000e����\u001d�\r�\u001e����\u001d\u000f�\u000e�䀵MCh�U����'���ݨ\u0001��9<��d\u0019�\u0016�\b4\b\r@���v��?�k\u0005��#=��tZ\u000e\u001e��H�OT N$U9��\u001aj�6�\u001d��݂\u0015\u0018�\u0013����\u001a\f\u0019��YW[:\fwxn��y�\u0013>��<F��\r��\u001a�cd\u001b�9N�����4._^�Bc�M/-|�=�\u0007t\u001c�{��{q���å�w�\u0003\u0002M\u001e\u0007 �h9\u0018�iz%�\f��T9\u001b�fY�\u0014Pƻ�`K�W;Zνo�s3��{v{0*B�Pb��3\u0012�l�h��\u0015\u0016N&�M\u001c�󹦦\u0011��z\u0006��Q���zw\u0003->Rz?c\u0016z=\u000e ��rH�\u0019f��V#\\ ��>{UL<i�n��e0\\�\"�\u001b�+�\u001f�D�Oԃ\u001dY�`��p�1\u00185��ꨖ�,�\u0002�'3)?�,iSR]R]�\u001bI\u0017�z�TT��或\rI�m�oz�J�ƝX���M\u000f/��������75��_��\u0010Y�|�?>��\u001b�zf��{���=O��lw\u0015->2���\u0016��N\u0000�6M�|�o:�5t?��\f\u0011\n\u0011�\u001e\u001ce�K�ʰl��ab�ٳg�rN\u0013����=�h\u0005-\u0007/DC��\u0004>�V*��yĚ��Ո&w�}�?ڇ\u0015�\u0002���5�o�a�e\u0001��jG�~E��_�\"��L\u001b\u0013S\u0016S\u0017�aLg\f\u001b\u0003c�\u0018<�7&�\r�3�\fu�6\u000f�yx�o^�Z4\u001f\u0015!_ \u0016eg\r\u001d�s�D�w��@��R�\u0015�\u0006��W枼��\u000fͯ�(-�)�\u001b�u;����\u0019��\u001c2�H�\u0001h8Ґ\u0007���ڲ��]�O�=��@Z\u000e\u001a$C��\u001a\u0019g\u000bW��|���4�+���\u0012\u001b���v\b'\u0011\u000eU��\u0011�;.E\u000fv��#+˰�WK����\u000e��+�\u0015#��\u0015}{(3&363.3>3��0&Ռ1c�83�\f�\t�1���q�������ԲԵ1U�UqU�U��\t�R�R;Sc������/\u0014�\u0016�\u0015�\u0017\u0007�b�����\u0002+cWƭ�_\u0019�(BE(A�Y��\u00064�o2�\f\u0019�\u001dȱ\\Hα�\u0007�~��yO656�i^w���\u001a��m/>6u��3��\u0013g��߷��Ѵ)ݫ\u000e��|s�k'�\u0015\u001b\u0006\r:��\u001a�\u001b�\u0019�\u0017t��p32�\t��&�lt6��$���o6ܶq1֠gY��~��Co��y�8vel],�\"Po�5�a(\u0014\u0002�V�=��#^Z��\u0003=��_�>�ܖ-\u0007\u000el��\u001c9���gǁ��h,R������˗[[/_\u0006\u00047�\u0002ZA���6�7�\nV\rpi�M\u0003p9\r\u0017�\u001c��\u0001b�th6�n�lZ�æ�`cU�5��Yw:�*\u0011P\\�e��s�뵩�땩wMo\u0002\u001b��\u000b'�{���='�\u0017��\u0018�?g�\bk���;��:�Z֕�g�{�uxVa\u00022;%`��\u0012G�\u0016��\u001d��\u001c�D�V�\u0016�\fu�6W�r�tlu�5�T���6��\u0015�|X�:\u000b׼6�=�\u0019�J�$���i<KS���Z�-ɞ�����7�A\u000e���4�\r׆چڇ;r���L�F0��MbR���)�J�:N��1�9�e\u001aS�6t\u001b�F�i>+���\u0005ʝ��4�4{��Еo��R<G{�����(W�8����c�Z�Z�z�z�zדj��ƾùõ׶�~�y�Uo���h�\u0018����9Q:���\u001a:\u0006�l\u0015e㭷l[���)S�\u0003|���\u001et��s�[�cB�TzKp\u001byP�(�(�AG�\u0018 �~\u0005�K\u0014\u0018���\u0017��g\"#�@G\u000eJ1?\b�j�$]h\u0018�\r0h�y#\u0018\b(��`�\"C#\u001a\u0018\u0018\b�d�QI\u001cT\r�)�D\u001e\u0010�\u0006�U*S\u0015Y�\u0004#P�f�ϵ���\u0018�~�㺁\u0015�ٻ�\u001b����x;BEf�\u000b��Kv).�\u000e��\f6�*#\u0005KD�a(\u0012\u0017��8�>\u001b��K�\"��<L\u0017�K�*�\u000e��?��$�4�\b�T\u0014@�(�\u0004H\"n�Wp2/�\f��i]���ژ�;�\u001c�JG\u0015|\u0015@O\u000f��\u000b�IZ�N�p\u0000]�;�-\u001bZ�`.k\u0003\r�1�)\u0006��lH\u0012#F�e�\u0014�\t�\u0017U�!*)�\u000f�&�չ\u0016��{GVxo��u����\n\u0011���ňbU\t��X?e\u0018\u001eʆ(7���&e\u001a��\u0017��l\r^Ǫ�m�)�2�IDe�\u0014M\"e�\u0011M� �X��_\u001eJ���R��i���t\\�C���b:�͖\u0017�2�\u0006���N����;�����1�{�\u001d��g��\u0005��~��G�����)\r(�\u000fE�=�\u0006\n\b\u001b\u001a��N�]�vG�(�]w�i�ֽ\u001e/�\u0010����=8d��\u0000���1C�ȟPL��YCX�[D�\u001f�\u0015���a�ď\u0000���\u0007\u0001`пK�%\u0002�\u001cnj�{y���\"%��%R2->2�����A����ǧ\u0019��\r�\u0002�>@��q�t�\u001b�XS�p*Nc�J\u0001.ų�\u0005x1[�׳�)[q-ۮ<��bT��hr?�JŘ�˦}\u000e)��'k�z��T-� ���9vL~G�H��t��i'�\u0012�\u0016��VQ\"2\u0012�7�䯺��_wv�l���\u0007Х�݇qb�_\u0001AC�%����\u0000�\fS�a\u0003V�ܨ�*��׆#?��փ��u\u0011aAD؎`Ǐ�5777\u0013\u001d��T{v{��珈Q\u0007�a\u001bZ���֑V~��?�\u0017Y[pa�ٳ�dC�n~����$\u0011'Ĝ����\u0003~x��Q\u0015�h�A(a\u0006�$O��#�W�zk\u001c�l�I�P�\u001f�dZd$5�x5�����\u0015l�0�sE��8\\�\u0010Q���\u0014��6�s\u000b\u0013\u001a�X+,,� \u0006\f1,\u0011�����8���dHF�8��J)r�����\u000eEC�x4\u001e�a\u000b�B�سNZ'?!=!�\u0015A\u0011�E�D2\b�\u000b�\u000bć��\u00122z�&y����gο1iÒ\u000b��{\b�k���-55[psئG�\u001cTQ{_�z���_\u001e?�o��R�f���8AE�`�l�q\r���OF\u0000��`�p���LS͔��d%�H\u0018?�\u000b�:��\u001c���u�\u001d�C�\u0017<0��sh���C\u001d}s��؇~9����\u0019$y�w�)\u0004\b�\u0001�o�.�\b$�d��<\u000f\u0006jV�4��b\n��v���j\t�j��eA\u0016����lx1t�/`x�F\"��JFbN��\u0016�r�v��^k�SU�v񷪻��߲c��pq5\u001a\u001d�9�y\u0001�K�-\u001c4ڌ��A�΍�5�\u001cc�m7[hh��1V����>(d�!,��X���\f\u001c`�X�5,'G\u000b��F�T�>���_�\u0012\u001e�ܖ-ω��#�v�d&o�?�\u001fx�L�U\u001f\u0018��ڼ�K\"/@*\\6G9��i�#.VQ���\u0011\u0017\u0017���b�\u000f*�z����h2hSr���_�f�����h�)+ބq�\u0004�:��n�C<R x�����+b\u0004-�w\no���\u0006H\u0015>�\u001b�����\u0001�\u0000�\u0000�Hu�6�6�n��x���i�l�=\u0019�\f_��~������\u0002I��Z���^�p�\u001e`,i��؉�8���$�D�h�1jjFژ�{�*�V�mJ�K�L�(����\u0017�tް8\u0014�|^)1!%5��\u000b9CR2� $�pV\u0018�pˁ\u0019��߷mL˾��2��\u0007Kߝ�z�C�'��A�Q:�H�~S��\u0013\u0003��O��y,1������&�'��jV�:\u001c\u001b�/���\u0006�\u0006\u0004\u0006�^�B\u0018�(\u0002$\u000f�U\u0014\u0003\"\u0019-���v\\\u001f\u0015\n\u0013Df����\u001f\u000e��ZE\u0015$�\u001eR\u000e-\u0006;�ʜȦIL�T:MS�4ͦ�i\b�l�dȊ�\f�\u0014E�\u0006�v�#\u0003���1L$\u0002o�\u0014�MS\u0015�\t\u0018c��ч`��wM�w�\u0017�x�Y�\u0016\u0004�E���S'�;�a=tXD��C�#�G\u0004�oP�OHH`�\u001e��p\u0018K�r��x\"\u001b���]�.6M��\u001e�\u000f�Rm)��KY\u0005��O�'�6�\u00197�\u000f�I�\u0007\u0016ðJ$jc�bS���}8���(\u0016�D�^��.�d\"N%\u0001��\u0012�\u00049YIU���-ўK�ҡJ�=�9\u001eO �I�z\u0011�Xu�6�f:Mg\u0001\u0014�\u0002�Ooc�K����\u001d�Tm��~(A��\\2��es���C�L�l�<�BX���\u0015d\t]��I\u0015�2�B^�,U+�rm�m��J \u001a�v؎��d'}�����bf��w;��~�\u0017�%��!����|H�k��{�\u0012y���\u001a�7�-�m�>=͖\u0016��\u0019��?J��Ă��?;��g������<-\u000e֒��y���\u0006�\u0002��\u0001�\u0011�@�x\u0005�`\u0014\t\u0011T\u0017)2#D�?\u0016$]� \u0000�\u0007Ip�L�E\u0013\b3�!X\u0002I8���\t��$F0b\u0014䐧�y��9��}?�C\b\fwd�[g\u0010���\tx..�\u0015�\u0012�ě�^��\u001b�D�r]\u0014��)���H\u001a�Wr \u0007� #h�2\u001eƣ�d\"\u001d�&H�\"Ʃ�\u0014�|�\u0014J�\u0003�\u0001:�͑����\b*'�t![&���h=YO׳J�\u0016j�v��<A�`ۥ\u0003�9�^9�\\Tz�іmUa�\u001bB\u0014���E��S��ku���s�`\u000bqX�dw�M\u0011�������v�\u001ca����\"w/�}�g\u001c�� }]�N\u0015�\t��/Nw���=��\tg�Fi|�u����\u0005\fo\u0002�����f�M��:}\t�1C\n��?j3���LӦ����\u0016�e*�r�%ռ����H���I�/E\\��z\t��v,\u0010�>c:tf�|V��X'�B\u0017y��Q��������Π�`�~0�L��Ǩ�JOX��4�$6�6�M�עbR\"A��,�����D���-�!��6���f\u001e+]�_X-\\ǁ\u001fC�\r�W\u000ep\u000b1.'���W�m߾m5�\u001a9�y���v�����\r�?\b\u0006?Xސۈox��N^��\u0015��\u0019\u0013�����q����\u0011� �F�w�Aa��=��eZ\u000e�0ƌ�J��:+\u001d�4���\u001b��Q��\u0001\u0013���`{VG_z�*�[�isE��+�7E�E3!>��>\u0005*�RQ����[����w_���_�+��\u001f��H����\u001cNO�t�̥��IIh4r\"7\u001a�����вo8L2=R�\u001b���\u0011��u\u001bq��EX\nJo��d��c\"ˡ\\��+�\n�B����+\u001c\u0015�\nW�^a���\";#��\u0014��!)��%!�J�`��C5[\u000f\u001f�ډ��J���7� \u0017/�:u���N~����;���$�E\u001e�E�E\u001b{>�\u0005����\u0005cM�\r��|�.W�נ�����L�Ձ\u0014;��-�lϵ4�\u000e�����6�0�|��(3B��B�@N�a�����\u000fL��v�G'v�|R����\u0013K�E\\�׈xw\fvb���\u0017޷��LO�\u0017(��ݟ�5{�g3\u0000�$�\u000b>\u0018f���#�jvEѩ�9%L�?\u0001�t�1\u0018L����J�`��6;pƨϳ�\u0015�JV&\n\bH� � \u0001\u0007\u0013\u0005\f�\u00192\u0014O���_��W(��������\u001c�<����\f���[^=d�eu�%Z�:�\u0006I0�L�H਴C]�T�\u000fۧ���'l�oL�'���X��\u0004⢓\u0005����n\ro{0$��\u0014Qo+��3�\f9C[Y�$�m���k{9CRB���\u0015v|^\bi���0�w������ލ�)OMy�kdï?A�w~ʻ�\u0015����<EF\u001e��̫�>��8^ژ�¿���YĿ��s�?�q�\u0014݇��0NO-/E[Y\u001b� ���0�5�\u001eVٙ\"�\n���\u0013a\u0013y��=�\u000f���e\"ӑ�0\u001d��bG�c�C\u0012c������g.�jL�C��k+����ڷ\u0000�X\\����\u0011\u000f7���P��5�U�F{!ΰ)�\u0013\u0019���\u000fc��A*��4`�s���\u0000~�p���\u0006WB\bއ�яo�\u0003Y�8�\u0002!��\u0000ڊ�>�����f��m��m܆�宕�k���k�_�S��ڰq-.��=<�l������Ʒ>���r�D�\u0006*��n��Z��\u0005�!���j!�\u001e���+�\r.\u001bBE�w-Αx���.�����Y�A>�`��>�f�e�\u0001�W��/PX�I2��j��E�E�\u001d՞\u0015��l�w��f\u001b\u0001!�\u001a�§��>ݝ 􎝸�+\u001d���\u0015Z�\u0015s$ݝ\u0002\u0001\u0000C������E�r���q�Feƍ��E�\u0001AU�%��uB*<��\u001fpl/��?\u0011\b\u0004�g��\"j\fZ\u0003ے7��\u001f\u0012�#�\u0003�HoB?�BKG�g���C���\u0015�]���!�)Lhp�!Tt,.-#��4R�KXO\u0003�\n�\u0004c����{���x��O����/��fey��/4W�(��4\n��\u0003����3l��E�ϊ�L?���23>\u001c7~ݣ\u000f-��\u0018x�л�)���\u0000�\u0019�nf��<RGq\u001d[%C���I~\u0002q�&ВKx=���%�P��\f �S�������a\u0001��$[|��I�I4�4�\u0014�{�.��8A0gq��=��\u0002�\t���\u001c\u0004>�V��U�{�|�:u�䯋ߚ�Y��{6-��\u0001�����~�S�41�¦\n�&��\u001a��ω�_�e�\u000e�ԟ_�)� S-��\u001973�$@-A��읟�U\u000b��+�1���\u001f�/�99w�{�y�dӾ#�jv=��\u001d�?��T����;�\u001cײ��&'�=8����5�\u0017�-(OJ9\u001a\u001f�ǆ�D?kE�f���]fjdT4��\u001b���t��\u0018�\u001cu��\u0014�0�\u001aF�?\\'R��o���]}�$V/�u�8\u0011��\t�_G��רޯ[n�̬i��\u0015���2�(�*R�@#i\u0014�f�G`��0jA�#��P\u0019�:ju�j�\u00018\u0010m\u0014AQr�\u0017�\u0019\n�F�_�A�\u0000��o\u0006�,@�g���s���]����/�w�]�����\u0007\u0017��#~�}��ڼ��\u001f���[w�+��_Y9�\u0004��4j\u0007�2c��8�\u0010G\u001e\u0010�\\Ǆ\u0006��\u001a�%�ڝ�\u0005A�,b6�\t���B����Fud�iM����S���m�\u001f&@!<\u0000��1��P:��t2\u0014݂n���(@�h!ZF�\"GHb&�\"\u0003���C$�\u0011��mm���a��K�L0�\u0000�C�o[>���\u0012-am\u0010\u0003���4J6*���:�[��w�:X��(�\r�#��AӥX=���L]t�w��bδ�\u0013\"�%�\\�\u001c�����\n�}I�g�)\u0006�$��n��\u0001](��������\u0019'~����/���T\u0011B��\\������#>�up汝;�%���ߍ�\u0006\u000e\f\"M;�\u0005k$B\u0005�\u0012\u001a�9�)�\u0016�\"��γ{W��\u000f�\u0013�\u0004\u0004�\u0001�Ǵ\u0018TxڌR\fL0\u0011,<Oy\u001e���L!\b(����[��B����JVo�ZB%��\u001d��9�\tޜ�o�\u0013efS\\�\b\u0012��+�$Wɴ���8�ns�r')T�\u0015�b\\J�i1�O�����h�\u0016l'�\u0013�%\u0007\u0005擹�S���\n|�{\u0016->\u0010�x�\u0001�,���\u0002�\u001c\bP\u0018`�h#���`\u0004L\u000fvX�k�4\rJ�бT�L)_*��$%�\u000b<o66�-�\u0005-\u0017�\\�s�m`�\u0010\u0003�f<�hTC�k\u0014�3�\u0011_�s��1\u0016��\u0018B�#\"mz�\u001e�\b�\u0007[B@V��sW\u0004>H6\u00029\u0001C�}Ѕ��8߻3��͏a�B�y\u001d��\u0017�\r�-H�W\u0016����\u0007�}�\rm��]q�4�$�\rz\b=9a���-�\u001f�?�?�\u000f��j R\u001ck\u0003;�a\u000e��Np�^\u0001E�Tdh���ɘ(\u0004^TlLU\u0004#�$?\u001d���:D�E4\u0015�V̿��\u0014&4�9��U@D�GŚ\u000f{e���S�x9E�׆�9�\u0003x9.��j+�jy��\t�Qd#\u001e\u0014M\u0012�\u0000���S��Q�@)Tg)s�E�Ru\u0015z�Ԡ���\u001aaՂ���~\n\rD+P\u0005\u001a�\u000e�h�\u0015-�-��\u001f��Y\\\u0010(t}b�\u001b�M\u001e���\u0007F�\u0011�F\u0017KDܺ�`*V��1�\u0012\u0011K��뢕�L��\u0017�\u001b����O��>�99 b \u0015�3��\u001f߱�q>\u001c�w\r!�s��f\u0019��RU�e�����i�\u0001@=]\u0000�K�\u00062L2�RHX6�\u001fL���ڃ����2��<�\u0006\n�\t���sb�1lx��\u00015\u000et��8Yp�2u��\u0016�\u0010:\u000fH���+��WX���6�.�j\u0010�^������K�C\u0001E�\u001e��=^��LM�\u0007SV�����4����\u001dŰ\u0017��L��2����&3���m�6e\u0016�-ފ�0\u0014E�4!s\fCÉ��Fs�\u0012R���D�%� a$\u001a�<څ�:����ںw���ݹ�$X��\u0005|!Ke��\u0014\u0018\u0003��p\u0007\u001ah�q_}S�W�T*jE��$T-\"�\u0000\u001b\bA\u001e��E\u0010EL`\f�}5��ܱ|Et�> ����f6�� k�,��\u0015�J�F\u0011E�XHA)8���d)^\u0019\u000e�(\u001b����0i\u0002�C��D:��,\u0015B�T�\u001f�\u000f�e�\b-�K�R�PZ�<\u0001ۥ�\"(\nX�_�'u�{\u0016�G����Z8��+\u001d\u0010\u001c\u0000����oF�P����:XE�`� �z���8�/aT$�鯁l��\fr�\u000f��c$�(��&�٤\u001e�%�7Z&��\u0001r��ӳ�wg����U\u0004\u0007��s���f�DȀ���\b;ԥJu�\u0003�ܛc7�>�\u0019aO���%�]��\u0017\u001dK��@t��}�tX8�\u000f{Y{�\t]Gܒ���O\u0014$!)g�P�u�\u001f��M��mڴ\u001f߷z3���E�yՖg���Ͽ�;a��[��^�\u0019����j�S�U;\n�\u001bV���/�l�Ox���\u0017_��~\u0017�|d��G\u001eY��/\u000eZ<���W�E,h\u0004�\u0005w�4!��zE�j��Y�-���Ӭ�K�1+�l��� ���w�\u001a��ƐjQ\u001e���k�8O/�s\\OzD��wG\tF�\b�\u0016i{���K!,,�J*�H\u0018jF9�q\u001e�j\f�\f\u001c�5ᛅT\u0013�L�\u001e%n�+��{|w%�+:.Z�b��!?-\u0012\nd����˫{�w\"\u001d��˥s��-�/C��ʯ�}m���O�����=���0\u0001�F��\u001c��f+�\n.Tm�D8$�\u001e��\ru��B��b��\u0017�\u000b�\u0006��XnC�?\u0013a6�|��O?���אʿ�v��T������\u0019~\u0006e�l4\u0004e��\u0005��W�\u0005\u0016\u001d_�\u001e\u0017�\u0019\u000b �\u0017�\f��\u0013YT�F\u0010��$J�\b��?�\b^�75���b\u0003X��[\tK\fk������$-^\u001b�G�!Z�6\u0005���i�V���_��Z�&��嬂��jq\r��A�\n\u0001*1` !�*��*�T����\">�S\"��3�\u0006X�\u0014/�+�j��l�w�;G�\u0011$�f�Le��k\u001b#�\u0018�&ak�\u0000˓��<�TLu��+�����\u0002�О�,ų�Lz\u001f+���b�D-�Jl�a\u0011*�K�b�\b[*-�\u0017+e�\u0012{���Y���:���U\u001f�U;����\u0017�w��ʖ���ı�\u0011(��x9��s�\u000e���knzE<�ҙ��i�u=�\u0016�Knp\b}Jz\u0002�;\u001d2\u0010�\u0004\u001e���\u0016VԮCɚ���YBH\t�S$a��\u001d���s�������k����l�.�?�/_�#?�\n������\u0003\u0010����y���L�,�'#���G\u0001�~a�՟���\u000es��XN\u001c��\u0019�������֭]�Frw�Q\u0017��G|�\u0019z��e$�\u0019Kg�?Xu�B��tdW��P\u0015lwJ�\u001a�� �Lq�lS�\"�X\u0005��uS�\u001f�MY��\u0016�\u0015ǅ|�_�\u0012:!:f��}u>A�\u0013)�e�\u001f���^��O�L��V�8���qCMh~F��I�O\u0017�3x���]:h�\u001a�\u0010�+I���\u0011�pA��\u000bh\u0004Z���w�;�\n-eSx#���\u001b�\u0004\u0014��ф��.����w���>��Y�Y\u0007��^~\u0018\b�~\u000f�#�T\u0017��\\G&�\u0005r���_������d[��R3V6D\rѐd)O\u00160Ea\u0012���\u000e�{�$KW\u000b����\u0016~X\u000b>ℴdf\u000e���\t�f�\u0001\\*�Ĳ�D\u001e��ƣ�ҝh�4\u000b= -�֢Ǥ\u001a�C�mӭl(\u0016�Y�e��k[xg��\u0016�v-�~ҕN?�\u0016\u0007\u0018V�\\�U�\u0013\",}3Q��D�\u0010Y���u�>,�N�\u001c�1Y��\u0003�XHH�;,y��jG��?\u0017�␺\u0019�\u0012�Vԉ�\u0013�\u00131oŶ��\u0007���/ݤ\b\u0015\r����c��9C�w�rB\n�K�>o�'SvN~�kDÃ�א�)\"��/�Ϧ�D�{�ϸƤ\u0014�@���Q�\u0015Lw�b��>�S���4�H��4��C�\u0012��RE!a�4%J��Y!�x�P��\ny\u001e�*g��a/9���̐���\b�X(Ȧ�'�.zS��h�*\u0016���^\u000f�V\u0017H1\be�\u0012�&.7�׿�r���65\tbE�\u0018��W^\u0014΍\u001a���H\u0000��\u0016�\r�d�g�5�A�,6�\"���1�\u0019�@3T\r��M�\u0015Y5\u0014E��d��\u0002o0��\u000e+���(���Z��>�ڻ��b�-�B+\u001c�_\b�����'4J�(��R�\u001b�`m\u001a�S���j��2�H~D{��֞���vy��Iۏ��/�}�Z���\beL�lQ��|j�-���d��-�1\u0002�al�,�}�c\"\u0019�Ʃ�l��PT\fq!��\u0015H�r�R�\u0016��\u001d�\u001cKP��)�M>�����?8.:z\u001c\u0019B��\"h[��_����q~�<z�?|\u001e��4Z�}��M��'�I8��G��O�\u0002�z�\t\u0004�`���\u0014�JT��P�Vz��5�a\r��r��j��Ꮲ~�\b�Dy�Ed�\u000b{z,{\n��B��[�\u000f��+߉B�\u0019#77\\D���2mY<)J��%z\u0012s�\f\u001d�~�A\t��BN$;�\u000fU������\u00193r��<x��3�ysv��\t3�g�*��9ڼc��{\u0006\u0017>4�����oힲ�� #'�7j��iΣb�1�ӻ\u000e�\u0001;���*\fQH\u0014�Ɩ�\u001f�\u0010�Y�\u0019���I�\u001c�\u0014x͊\u000b��NP!\u0013�1k\u001d�i�4܆�R��݆Z\t�/�'#I�\f\u000b�aDPeLl\fT�\u0010\u001b\u001b\u0013\u001f�\u0003������|$�kx4Y��jx<\u001aF�@�\u0014��\u0019\u001e�+��m*�@�%�|N�_�T\u0013�^��-is�F�G\u001bds�0��KuƒA�Ԁ�py\u0002�\u001d�\u000fփ\u001d-�Ή�!�.�m�\u0005��!����,q�]1\"���:\u001d�R����1�����?̈́\u001fe�,\u0011�\u001bd\u001bKP���Gq8��\u001f��\u0014�\b\u0018�\u001ek�\u0007\n�\fm�{FԌ���ٱ��\u0014�@O��J�m��&�&�Ɂq�M�+�=��/\u0002G���H{����}a1qY�����DwOo?_F�Hu�;�3&k�:�;�7>�֬\u00024C-�Os\u0017z7k��\u0001�8k!Zj_fl��h;�a;��ne���m�}SV]V}V�Xk�D�uN\u0015�Fò%,�����<tX�R\u001aK��\u00023���i����?�����<�}N\u0011\n\u000fV�i_�w�Aeef�7ޱoڝ��>�f$I���[�\u001ac���\u001f\n[\u001f�-��K[\u000b�D�?����1+F�y')�X��yӳg\u0003B��d-\r�\rܯ�'�]�\u001b���\"�Z-\t-�A�/<����\u0015+\u000e��\u000e-_q�p�����\u0013/�r2~\u001e(���+���\u001f��K7�8���\u0016�F�C5�r���8:B��M�\u0019}kDf��\b�vEHE�EME�ɥ\t�\u0014��8�4�`]g>_(���\u0014�\u000fqy\u0010I\u001f�D�\u0010�\t\u0000\u001e�3���9�W\u0002\u000f�D��\u0017�Yrdƹ`�;73𯋘R��aC�,\u001atgz¤����\u0007�~ ��.�}���\u001c\u0014{�\r���l<I�tk^o\u0011��\u0007\u0014�(�\u0004X\tU�\u000b��2�Q\u001dY�\u0010�\u0004Bd�W����AN�\u0012\u001e�Xω������k����{\r�\u0010re1+��P\u0019.ce�R$2�\bp���V���U�O�>-��$K#��\u0004p�����Iex�)\u0017(�@@�\u000e��WG��\u0010�V\u0005�wZ-q���%\u0010jɏ)�5q&���x�C�\u001dɶ~\u0016qr�m�\u0005ŎEڮ͛wI\u0013&O�4�z��m�\u0019(���\u0014s�\u00112\t�˭p\u001c7@'� ��0�^�r���\u0019n�\r�����t���X�9N��q�14�j8E\u0017���D\u0018Ƽp\\|\u000e7\u0000H\u001b�\u0000o���5�q�\u000bo��u�R�O?��8��c|\tJ�\u0006\u0019,\u001c���=�l\u0005��;��D��\f�B\u0015\u000b�OX8�d�P�¡���.�\u0001v�l�.�)e�\u0002�2��g�\u0014���E/�\u0004Y-,\u0010�f�p���\u0006|7�bN8e\u001d\u000f�*�K\u0018K⠞��^�GȐ��_G�t� �b�J��6�H:\u0006�JG�t\u0003���([\u0001(\u0011v��\u001f�\u0012)��)��W�\u0010�\u0001�z=N�XRo�6=�����\u0001�؍���zȯw,�o��ɟN�Ya=�דd��&'~�N~2p����������^u\\�؁\u0003&�1�\u001e'�������\u0001��Z��M�Yr=K�X\\\u001f������\u0012G<��\u001a1��\u0001�U�\u0012\nendstream\nendobj\n26 0 obj\n<<\n/Type /FontDescriptor\n/FontName /DZZZZZ+DejaVuSans\n/Flags 4\n/FontBBox [-1020.507812 -462.890625 1793.457031 1232.421875]\n/ItalicAngle 0\n/Ascent 928.222656\n/Descent -235.839844\n/CapHeight 928.222656\n/XHeight 0\n/StemV 0\n/FontFile2 25 0 R\n>>\nendobj\n27 0 obj\n<<\n/Type /Font\n/Subtype /CIDFontType2\n/BaseFont /DZZZZZ+DejaVuSans\n/CIDSystemInfo <<\n/Registry (Adobe)\n/Ordering (Identity)\n/Supplement 0\n>>\n/FontDescriptor 26 0 R\n/W [0 [1229 770.019531 633.789063 411.132813 974.121094 336.914063 317.871094 615.234375 612.792969 634.765625 591.796875 336.914063 684.082031 520.996094 655.761719 633.789063 579.101563 731.933594 694.824219 557.128906 633.789063 392.089844 634.765625 520.996094 336.914063 817.871094 317.871094 591.796875 634.765625 277.832031 277.832031 634.765625 549.804688 611.816406 277.832031 360.839844 629.882813 636.230469 294.921875 686.035156 575.195313 751.953125 611.816406 634.765625 636.230469 636.230469 636.230469 636.230469 636.230469 317.871094 524.902344 277.832031 774.902344 862.792969 603.027344 610.839844 610.839844 698.242188 684.082031 636.230469 636.230469 294.921875 631.835938 698.242188 636.230469 988.769531 390.136719 390.136719 352.050781 787.109375 500 748.046875 636.230469 629.882813 591.796875 530.761719 837.890625 779.785156 589.84375 1000 633.789063 634.765625 549.804688]]\n/CIDToGIDMap /Identity\n>>\nendobj\n28 0 obj\n<<\n/Length 426\n/Filter /FlateDecode\n>>\nstream\nx�]S=o�0\u0010��+8�C �_j\u0001A@�,\u001a�\u0016Q2\u0015\u001dd�h\b�)��\u0007���|�\u0013d�\u000fG�����X�������?a33E�Vo\u0003��K0�\u000et\\}�rfW\u0013K���i٫z����9�i�nc}_1V��q=�pe\u000f?�v�o��w�\u0014Vd\u000fo�O�˾�Ӊ|dM5\f̒���y�-'bu�>N�|\\���m�?\u0010�ם\u0018�y\u000bKf�t�\u0017Ca�G���i��wι�\"o�|.����f}�(>��\u001f��9t\n��m\u000ebɁ\u0003�\u0001�-B��@0\u0010��Z�\u001d�$\u0004dJ�]$\bx�;T�&�u\u0002�!�u� �i��]��E\fH\r�\u0006]�VИ��\u000e\u0017��\u0000��\u001cC��(0\u0000Q2\u0010\u0004�\u000bt�!�eͶ\u0010$|IXP�6�S��\u0000�PO \u00130!\u0001�� K��R�\u0003$/�(=`\u0000�;���\r��P�\u0010d\u0001��K�4x�S��ia����\u0016H�i�n��V1=����K\b�c~[y��R����o���ʿ�IK�p\nendstream\nendobj\n12 0 obj\n<<\n/Type /Font\n/Subtype /Type0\n/BaseFont /DZZZZZ+DejaVuSans\n/Encoding /Identity-H\n/DescendantFonts [27 0 R]\n/ToUnicode 28 0 R\n>>\nendobj\n4 0 obj\n<<\n>>\nendobj\n3 0 obj\n<<\n/Type /Catalog\n/Pages 1 0 R\n/Names 2 0 R\n/ViewerPreferences 5 0 R\n>>\nendobj\n1 0 obj\n<<\n/Type /Pages\n/Count 2\n/Kids [8 0 R 15 0 R]\n>>\nendobj\n2 0 obj\n<<\n/Dests <<\n  /Names [\n]\n>>\n>>\nendobj\n5 0 obj\n<<\n/DisplayDocTitle true\n>>\nendobj\nxref\n0 29\n0000000000 65535 f \n0000031551 00000 n \n0000031615 00000 n \n0000031464 00000 n \n0000031443 00000 n \n0000031662 00000 n \n0000000393 00000 n \n0000000234 00000 n \n0000000104 00000 n \n0000000015 00000 n \n0000000059 00000 n \n0000016929 00000 n \n0000031298 00000 n \n0000003639 00000 n \n0000003479 00000 n \n0000003346 00000 n \n0000005949 00000 n \n0000005815 00000 n \n0000005843 00000 n \n0000005871 00000 n \n0000005907 00000 n \n0000006039 00000 n \n0000015391 00000 n \n0000015654 00000 n \n0000016495 00000 n \n0000017079 00000 n \n0000029433 00000 n \n0000029691 00000 n \n0000030799 00000 n \ntrailer\n<<\n/Size 29\n/Root 3 0 R\n/Info 16 0 R\n/ID [<40b91a743cc1ceeb2a14f985141ba38e> <40b91a743cc1ceeb2a14f985141ba38e>]\n>>\nstartxref\n31705\n%%EOF\n",
+          "url": "http://localhost/api/kits/ce848c99-b080-4ecf-9fe0-e101718e8c4d/pdf",
+          "responseTime": 747,
+          "duration": 747,
+          "size": 32441
         },
         "error": null,
         "status": "pass",
         "assertionResults": [],
         "testResults": [
           {
-            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
-            "status": "fail",
-            "error": "expected 586 to be above 10000",
-            "uid": "qPjbyM0DHCchW2RxgOZ0a"
-          },
-          {
             "description": "returns 200 OK",
             "status": "pass",
-            "uid": "bqc7M9Gcxv6z2UW0avG88"
+            "uid": "JPH2phMtHqxAx_ViGqa73"
           },
           {
             "description": "returns application/pdf and sales-kit- attachment headers",
             "status": "pass",
-            "uid": "PvWqU74LiETPFrAGEMZd1"
+            "uid": "0S0Yvof7LGnyqva8XzKFw"
+          },
+          {
+            "description": "body starts with %PDF- signature and exceeds 10000 bytes",
+            "status": "pass",
+            "uid": "X4GE6HEr9zI8PUc74EKv5"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.767147739,
+        "runDuration": 0.822903378,
         "name": "05-download-pdf",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/05-download-pdf",
         "path": "e2e/05-download-pdf",
@@ -1666,7 +2106,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "http://localhost:3000/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f/video",
+          "url": "http://localhost:3000/api/public/kits/33542f34-556a-4d40-963e-4c91dae8b411/video",
           "headers": {
             "content-type": null,
             "Cookie": "[REDACTED]"
@@ -1678,7 +2118,7 @@
           "headers": {
             "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
             "content-type": "application/json",
-            "date": "Wed, 02 Dec 2026 11:43:24 GMT",
+            "date": "Wed, 02 Dec 2026 12:46:32 GMT",
             "connection": "keep-alive",
             "keep-alive": "timeout=5",
             "transfer-encoding": "chunked"
@@ -1686,9 +2126,9 @@
           "data": {
             "error": "Video not found"
           },
-          "url": "http://localhost/api/public/kits/7c18744d-1d6a-4d9c-8f5d-ea4ffe8fc64f/video",
-          "responseTime": 116,
-          "duration": 116,
+          "url": "http://localhost/api/public/kits/33542f34-556a-4d40-963e-4c91dae8b411/video",
+          "responseTime": 148,
+          "duration": 148,
           "size": 27
         },
         "error": null,
@@ -1699,19 +2139,19 @@
             "description": "returns 200 after redirect or 302 redirect",
             "status": "fail",
             "error": "expected [ 200, 302 ] to include 404",
-            "uid": "VBPB2PtER2QvaSXxfFQQS"
+            "uid": "L7vNaN387-YHsBa0UrNDx"
           },
           {
             "description": "redirects to Supabase Storage video URL with video/mp4 (> 50000 bytes)",
             "status": "fail",
             "error": "expected 'application/json' to include 'video/mp4'",
-            "uid": "j2Miof4CxNH3ZKXMpiQX3"
+            "uid": "1i1xCfo8-_gn71OwXjQVg"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.278372338,
+        "runDuration": 0.298142243,
         "name": "06-video-redirect",
         "suitename": "/home/ali/.gemini/antigravity/scratch/project-saas-bridge/bruno/e2e/06-video-redirect",
         "path": "e2e/06-video-redirect",
@@ -1719,18 +2159,18 @@
       }
     ],
     "summary": {
-      "totalRequests": 20,
+      "totalRequests": 19,
       "passedRequests": 16,
-      "failedRequests": 4,
+      "failedRequests": 3,
       "errorRequests": 0,
       "skippedRequests": 0,
       "skippedByBail": 0,
       "totalAssertions": 0,
       "passedAssertions": 0,
       "failedAssertions": 0,
-      "totalTests": 35,
-      "passedTests": 29,
-      "failedTests": 6,
+      "totalTests": 34,
+      "passedTests": 30,
+      "failedTests": 4,
       "totalPreRequestTests": 0,
       "passedPreRequestTests": 0,
       "failedPreRequestTests": 0,

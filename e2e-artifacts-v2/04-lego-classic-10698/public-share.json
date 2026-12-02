@@ -1,0 +1,15 @@
+{
+  "id": "e1a4ab17-f632-41c1-913f-21ab2d1aebc9",
+  "share_token": "0507c3f3-43b7-4bb8-966c-a4b0fcb28587",
+  "title": "www.toyzzshop.com",
+  "status": "failed",
+  "source_url": "https://www.toyzzshop.com/legoclassic-yaratici-yapim-kutusu-10698",
+  "payload": {
+    "error": "Scrape.do request failed with HTTP 404",
+    "stage": "failed",
+    "progress": 20,
+    "stageMessage": "İşlem başarısız oldu"
+  },
+  "created_at": "2026-12-02T12:39:14.277486+00:00",
+  "updated_at": "2026-12-02T12:40:10.23304+00:00"
+}

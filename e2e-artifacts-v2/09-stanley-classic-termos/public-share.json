@@ -1,0 +1,97 @@
+{
+  "id": "7ed738d4-28be-4f5e-81e4-59c542c34686",
+  "share_token": "cebd062b-5106-4363-b481-eb3f37297902",
+  "title": "www.hepsiburada.com",
+  "status": "ready",
+  "source_url": "https://www.hepsiburada.com/stanley-classic-termos-1-l-yesil-pmHBC00006Q7YW3",
+  "payload": {
+    "copy": {
+      "faqAnswers": [],
+      "salesTitle": "Klasik Vakumlu Paslanmaz Çelik Termos - 1 L, Çift Duvar Yalıtımlı, Açık Beyaz",
+      "description": "Mutfak gereçlerinizin vazgeçilmezi olacak bu 1 litrelik Klasik Vakumlu Paslanmaz Çelik Termos, dayanıklı 201 paslanmaz çelik materyali ve çift duvar yalıtımı ile öne çıkıyor. 11.7 cm genişlik ve 35.8 cm yükseklik ölçülerine sahip olan bu şık açık beyaz termos, kullanım kolaylığı sağlayan makinede yıkanabilir özelliğiyle hijyenik bir deneyim sunar."
+    },
+    "error": null,
+    "media": {
+      "error": null,
+      "status": "ready",
+      "videoUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/showcase.mp4?token=[REDACTED]",
+      "videoPath": "63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/showcase.mp4",
+      "videoPosterUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/lifestyle.jpg?token=[REDACTED]",
+      "videoRequestId": "01a236c7-b0cc-7f80-8979-862b6106b474",
+      "videoPosterPath": "63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/lifestyle.jpg",
+      "lifestyleImageUrl": "https://qtyuqwesuppjulvnvqqr.supabase.co/storage/v1/object/sign/sales-kits/63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/lifestyle.jpg?token=[REDACTED]",
+      "lifestyleImagePath": "63569743-f77f-49bb-92d1-8e93dc21dc9e/7ed738d4-28be-4f5e-81e4-59c542c34686/lifestyle.jpg"
+    },
+    "stage": "ready",
+    "pricing": {
+      "currency": "TRY",
+      "maxPrice": 2469,
+      "minPrice": 2469,
+      "sourceUrls": [
+        "https://www.ciceksepeti.com/stanley-klasik-vakumlu-0-47-lt-celik-termos-teshir-kcm95294802"
+      ],
+      "medianPrice": 2469,
+      "marketPosition": "mid-market"
+    },
+    "product": {
+      "sku": "127395395347",
+      "name": "Klasik Vakumlu Paslanmaz Çelik Termos, Yeşil, 1 L, Çift Duvar Yalıtımı, Makinede Yıkanabilir, 11.7w X 35.8h Cm Açık Beyaz",
+      "brand": "Diğer",
+      "specs": {
+        "Renk": "Açık Beyaz",
+        "Boyut": "11.7w X 35.8h Cm",
+        "Hacim": "1 L",
+        "price": "6413.39",
+        "inStock": "true",
+        "Materyal": "201 Paslanmaz Çelik",
+        "currency": "TRY",
+        "Özellik": "Makinede Yıkanabilir",
+        "Yalıtım": "Çift Duvar Yalıtımı"
+      },
+      "category": "Ev & Yaşam > Mutfak Gereçleri > Saklama Kapları & Düzenleme > Termos",
+      "variants": [
+        "Açık Beyaz"
+      ],
+      "imageUrls": [
+        "https://n11scdn2-im.akamaized.net/a1/640/20/09/21/84/44/56/86/11/27/49/86/67/01624004745729654692.jpg",
+        "https://n11scdn.akamaized.net/a1/400_570/16/98/05/54/IMG-5884679017165579612.jpg",
+        "https://n11scdn.akamaized.net/a1/400_570/11/39/73/46/IMG-185384091325377524.jpg",
+        "https://n11scdn.akamaized.net/a1/400_570/03/01/23/51/IMG-6895452729532798373.jpg",
+        "https://n11scdn.akamaized.net/a1/60_86/16/98/05/54/IMG-5884679017165579612.jpg",
+        "https://n11scdn.akamaized.net/a1/60_86/11/39/73/46/IMG-185384091325377524.jpg",
+        "https://n11scdn.akamaized.net/a1/60_86/03/01/23/51/IMG-6895452729532798373.jpg",
+        "https://n11scdn.akamaized.net/a1/org/26/02/10/88/23/47/76/52/13/36/26/11/74752436612177413424.png",
+        "https://n11scdn.akamaized.net/a1/216/16/98/05/54/IMG-5884679017165579612.jpg"
+      ],
+      "sourceUrl": "https://www.n11.com/urun/klasik-vakumlu-paslanmaz-celik-termos-yesil-1-l-cift-duvar-yalitimi-makinede-yikanabilir-117w-x-358h-cm-acik-beyaz-130558980"
+    },
+    "insights": [],
+    "progress": 100,
+    "competitors": [
+      {
+        "price": 2469,
+        "title": "Stanley Klasik Vakumlu 0.47 Lt Çelik Termos Teşhir",
+        "inStock": true,
+        "reviews": [],
+        "currency": "TRY",
+        "questions": [],
+        "sourceUrl": "https://www.ciceksepeti.com/stanley-klasik-vakumlu-0-47-lt-celik-termos-teshir-kcm95294802",
+        "variantMatch": true
+      }
+    ],
+    "dataQuality": {
+      "hasPricing": true,
+      "hasReviews": false,
+      "hasQuestions": false,
+      "hasMinimumSources": true,
+      "verifiedSourceCount": 2
+    },
+    "stageMessage": "Satış kiti hazır",
+    "verifiedSourceUrls": [
+      "https://www.n11.com/urun/klasik-vakumlu-paslanmaz-celik-termos-yesil-1-l-cift-duvar-yalitimi-makinede-yikanabilir-117w-x-358h-cm-acik-beyaz-130558980",
+      "https://www.ciceksepeti.com/stanley-klasik-vakumlu-0-47-lt-celik-termos-teshir-kcm95294802"
+    ]
+  },
+  "created_at": "2026-12-02T12:41:54.592338+00:00",
+  "updated_at": "2026-12-02T12:43:21.10797+00:00"
+}

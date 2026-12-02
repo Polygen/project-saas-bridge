@@ -1,18 +1,12 @@
 # JBL Flip 6 Bluetooth Hoparlör - Siyah
 
-- **Kit ID:** `657cb7b7-82bb-4cb3-92be-56c5f4aebb62`
+- **Kit ID:** `ce848c99-b080-4ecf-9fe0-e101718e8c4d`
+- **Share Token:** `33542f34-556a-4d40-963e-4c91dae8b411`
 - **Status:** `ready`
 - **Source URL:** https://www.vatanbilgisayar.com/jbl-flip6-bluetooth-hoparlorsiyah.html
-- **Market Price:** 0 - 0 TRY (median: 0, position: insufficient_data)
 
-## Description
+## Satış Açıklaması
 
-JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla yüksek kaliteli ses deneyimi sunar. IP67 koruma sınıfı sayesinde suya ve tere dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilen ve Bluetooth bağlantısı bulunan bu hoparlör, 24 ay garanti kapsamındadır. Siyah, Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil renk seçenekleriyle her tarza uyum sağlar.
+JBL Flip 6, 20 W hoparlör gücü ve taşınabilir tasarımıyla üstün ses deneyimi sunar. IP67 sertifikası sayesinde suya ve tere karşı dayanıklı olan bu cihaz, 12 saate kadar pil ömrü ile kesintisiz müzik keyfi sağlar. USB-C üzerinden şarj edilebilen Flip 6, Bluetooth bağlantısı ile kolay kullanım sunar. Siyah rengin yanı sıra Kamuflaj, Beyaz, Kırmızı, Gri, Mavi, Pembe, Turkuaz ve Yeşil gibi geniş renk seçenekleri mevcuttur. 24 ay garanti süresi ile sunulan bu premium hoparlör, 178 mm genişliğinde ve 68 mm yüksekliğindedir.
 
-## Customer Insights
-
-_No insights._
-
-## FAQ Answers
-
-_No FAQs._
+## Sık Sorulan Sorular (SSS)
